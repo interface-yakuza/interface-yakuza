@@ -11,6 +11,15 @@ if not os.path.isfile(os.path.join(AQUI, "pck.py")):
         sys.path.insert(0, _tema)
 
 
+# Nomes de dispositivo do Windows: um arquivo com esse nome (com ou sem extensão) não é um arquivo comum.
+NOMES_RESERVADOS = {"con", "prn", "aux", "nul", "conin$", "conout$"} | {f"{p}{i}" for p in ("com", "lpt") for i in range(10)}
+
+
+def nome_reservado(parte):
+    """True se a parte de um caminho é um nome de dispositivo do Windows (CON, NUL, COM1, LPT1.txt...)."""
+    return parte.split(".")[0].strip().lower() in NOMES_RESERVADOS
+
+
 class ErroMotor(Exception):
     """Erro com mensagem para o jogador. codigo identifica o caso para a tela."""
 

@@ -52,6 +52,12 @@ def main():
     ok(not ED.verificar(pk1, msg1, sig1[:32] + s.to_bytes(32, "little")), "S >= L é recusado")
     ok(not ED.verificar(pk1[:31], msg1, sig1) and not ED.verificar(pk1, msg1, sig1[:63]), "tamanhos errados são recusados")
     ok(not ED.verificar(b"\xff" * 32, msg1, sig1), "chave pública inválida é recusada")
+    # revisão de segurança v1.2.0: R com y >= P (codificação não canônica) e a "assinatura" identidade com S = 0
+    y_grande = (ED.P + 1).to_bytes(32, "little")
+    ok(not ED.verificar(pk1, msg1, y_grande + sig1[32:]), "R não canônico (y >= P) é recusado")
+    identidade = (1).to_bytes(32, "little")
+    ok(not ED.verificar(pk1, msg1, identidade + bytes(32)), "R = identidade com S = 0 é recusado")
+    ok(not ED.verificar(pk1, msg1, bytes(64)), "assinatura toda zerada é recusada")
     print(f"\n{'TUDO CERTO' if not falhas else f'{len(falhas)} FALHAS'}")
     return 1 if falhas else 0
 

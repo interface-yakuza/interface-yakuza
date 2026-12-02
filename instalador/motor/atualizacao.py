@@ -19,7 +19,7 @@ import re
 import shutil
 import zipfile
 
-from _base import ErroMotor
+from _base import ErroMotor, nome_reservado
 import ed25519 as ED
 
 FORMATO = 1
@@ -74,7 +74,7 @@ def caminho_seguro(rel):
     if any(c in rel for c in '<>"|?*\0') or any(ord(c) < 32 for c in rel):
         return None
     partes = rel.split("/")
-    if any(p in ("", ".", "..") or p != p.strip() or p.endswith(".") for p in partes):
+    if any(p in ("", ".", "..") or p != p.strip() or p.endswith(".") or nome_reservado(p) for p in partes):
         return None
     if len(partes) == 1:
         return rel if rel in RAIZ_PROGRAMA else None

@@ -33,7 +33,7 @@ import stat
 import zipfile
 import zlib
 
-from _base import ErroMotor
+from _base import ErroMotor, nome_reservado
 import camadas as C
 import conteudo as CT
 import ed25519 as ED
@@ -56,6 +56,9 @@ PROIBIDOS = (".py", ".pyc", ".pyd", ".pyw", ".dll", ".exe", ".bat", ".cmd", ".ps
 RE_ID = re.compile(r"[a-z][a-z0-9_]{1,31}")
 RE_VERSAO = re.compile(r"\d{1,4}(\.\d{1,4}){0,3}")
 RE_NOME_DADO = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_.-]{0,99}")
+# arquivos soltos de uma extensão: só formatos de dados do jogo (lista de permitidos, revisão de segurança v1.2.0)
+PERMITIDOS_SOLTO = (".gfx", ".tga", ".dds", ".bmp", ".png", ".jpg", ".jpeg", ".ecm", ".smd", ".ski", ".bon", ".stck",
+                    ".att", ".sdr", ".txt", ".wav", ".ogg", ".mp3", ".fx", ".mox", ".umd", ".chf", ".spt", ".bin")
 CHAVE_PUBLICA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "chave_extensoes.pub")
 ALTERADA = "extensão alterada ou de outra origem"
 ABAS_INSTALADOR = ("interface", "efeitos", "skins")
@@ -100,9 +103,9 @@ def destino_seguro(d):
     if d.startswith("\\") or ":" in d or any(c in d for c in '<>"|?*\0') or any(ord(c) < 32 for c in d):
         return None
     partes = d.split("\\")
-    if any(p in ("", ".", "..") or p != p.strip() or p.endswith(".") for p in partes):
+    if any(p in ("", ".", "..") or p != p.strip() or p.endswith(".") or nome_reservado(p) for p in partes):
         return None
-    if os.path.splitext(d)[1].lower() in PROIBIDOS + (".pck", ".ini", ".data"):
+    if os.path.splitext(d)[1].lower() not in PERMITIDOS_SOLTO:
         return None
     return d
 
@@ -424,7 +427,7 @@ def _validar_manifesto(m):
     if f > FORMATO:
         raise ErroExtensao("instalador_velho", f"Extensão recusada: ela exige o formato {f} e este instalador conhece "
                                                f"até o {FORMATO}. Baixe o instalador mais novo. Nada foi copiado.")
-    if not isinstance(m.get("id"), str) or not RE_ID.fullmatch(m["id"]):
+    if not isinstance(m.get("id"), str) or not RE_ID.fullmatch(m["id"]) or nome_reservado(m["id"]):
         recusar("id inválido")
     if not isinstance(m.get("nome"), str) or not 1 <= len(m["nome"]) <= 60:
         recusar("nome inválido")
@@ -436,7 +439,7 @@ def _validar_manifesto(m):
     if not isinstance(m.get("arquivos"), dict) or len(m["arquivos"]) > MAX_ARQUIVOS:
         recusar("lista de arquivos inválida")
     for n, a in m["arquivos"].items():
-        if not RE_NOME_DADO.fullmatch(n) or n in (MANIFESTO, ASSINATURA) \
+        if not RE_NOME_DADO.fullmatch(n) or nome_reservado(n) or n in (MANIFESTO, ASSINATURA) \
                 or os.path.splitext(n)[1].lower() in PROIBIDOS:
             recusar(f"arquivo de dados não aceito: {n!r}")
         if not isinstance(a, dict) or type(a.get("tamanho")) is not int or not isinstance(a.get("sha256"), str):
@@ -592,7 +595,7 @@ def importar(pasta, arquivo, aceitar=False, chave=None):
 
 
 def remover(pasta, id_):
-    if not isinstance(id_, str) or not RE_ID.fullmatch(id_):
+    if not isinstance(id_, str) or not RE_ID.fullmatch(id_) or nome_reservado(id_):
         raise ErroExtensao("extensao_recusada", f"Id de extensão inválido: {id_!r}.")
     p = os.path.join(pasta, id_ + SUFIXO)
     if not os.path.isfile(p):
