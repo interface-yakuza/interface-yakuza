@@ -1,0 +1,10 @@
+{
+  "slot": "personagem_clean",
+  "versao": 3,
+  "variante": "marca",
+  "provedor": "openai",
+  "modelo": "gpt-image-2",
+  "tamanho": "1024x1536",
+  "prompt": "Original illustration in anime / Japanese sumi-e ink style, very high contrast. Deep pure black background, vivid blood red as the ONLY accent color, white used only for ink brush strokes and highlights. Japanese yakuza mood. The scene has ONE clear main subject, supported only by the secondary elements named in the scene description, which stay smaller and less prominent; do not add other motifs. Use the attached image ONLY as a style and color reference; do not copy its composition, its subjects or its logo.\n\nCLEAN version of a game UI panel background: much calmer and more neutral than a full illustration. Most of the area is empty deep black and dark charcoal, with only a very subtle ink-wash texture, so that item icons, text and lists drawn on top stay perfectly readable. No bright areas in the middle. The motif of the panel as a very faint, large silhouette at low contrast, like a dark shadow barely visible over near-black: a hooded swordsman in front of a huge moon, katana on the shoulder. No bright highlights, no red fills, only thin dark red outlines.\n\nAbsolutely no text, no letters, no kanji, no numbers, no signatures, no watermarks, no logos. No characters from existing franchises (no anime characters, no characters or logos from the Sega 'Yakuza' games, no esports team logos). No demons, no oni, no hannya, no monsters, no horned creatures, no horned helmets, no fierce or demonic masks, no masks used as decoration. No green, blue, yellow or purple tones.",
+  "data": "2026-11-26T14:41:36"
+}

@@ -1,0 +1,13 @@
+{
+  "slot": "carregamento_08",
+  "versao": 2,
+  "variante": "sem_oni",
+  "provedor": "openai",
+  "modelo": "gpt-image-2",
+  "tamanho": "1536x1024",
+  "prompt": "Edit the attached image and keep it exactly the same: same word YAKUZA, armored samurai body, dragon, red moon, torii, sakura, waves, composition, line work, colors and ink texture. Change only three things. First, remove the horned mask at the far left and draw swirling black and white sumi-e ink clouds with a few red petals in its place. Second, remove the horned mask at the far right and draw swirling black and white ink clouds with a few red petals in its place. Third, remove the two curved horns on top of the central samurai's helmet: his helmet becomes a plain rounded black helmet with no horns and no crest, and the red moon and torii behind it stay the same.\n\nWide cinematic composition with the main subject centered and kept inside the central 60% of the width, so the image can be cropped to 4:3, 5:4 and 16:9. The bottom 22% of the image must be a calm, almost black area with no important details (it will be covered by a banner).\n\nThe ONLY text allowed in the whole image is the single word \"YAKUZA\", spelled exactly, written once; no other letters, no kanji, no numbers, no signatures, no watermarks. The word must be original brush calligraphy, not imitating any existing game or brand logo (especially not the Sega 'Yakuza' game logo). No characters from existing franchises (no anime characters, no esports team logos). No demons, no oni, no hannya, no monsters, no horned creatures, no horned helmets, no fierce or demonic masks, no masks used as decoration. No green, blue, yellow or purple tones.",
+  "data": "2026-11-05T02:04:28",
+  "arte_origem": "carregamento_18_v4",
+  "nota": "Título atual sem máscaras (carregamento_18_v4), colocado na tela 8 a pedido do usuário.",
+  "aprovada_em": "2026-11-05T02:04:28"
+}

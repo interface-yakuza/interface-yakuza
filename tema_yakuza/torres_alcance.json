@@ -1,0 +1,107 @@
+{
+  "nota": "Anel de alcance das torres da TW (torres.py). Só na distribuição com extras, junto com as skins. Raios calibrados numa TW real em 07/11/2026 (linha = attack_range/aggro_range do elements.data, sem somar o tamanho dos corpos); não mudar sem nova medição. 'ativo': false deixa o elements.data e a distribuição com extras como se a receita não existisse.",
+  "ativo": true,
+  "nota_aneis": "Nível 1: [30.0] = só o anel de agressão (onde a torre começa a atirar); [30.0, 35.0] = agressão + ataque (até onde continua atirando em quem já é alvo). Ver DOCUMENTACAO.md, seção 10.5. Em teste desde 08/11/2026: só 30 m.",
+  "pacote_apoio": "shaders.pck",
+  "pasta_apoio": "shaders\\npcs\\alcance_yakuza",
+  "pasta_modelos": "models\\npcs\\npc\\城战相关\\箭塔",
+  "efeito": {
+    "nota": "Decal em grade v103 (o ElementClient.exe só lê .gfx até a v103). GfxScale = raio / raio_linha; raio_linha = meia largura da grade (4,875) x posição da linha na textura (0,90). Cores ARGB em hexadecimal; o alfa C8 deixa o anel discreto.",
+    "modelo": "torres\\anel_modelo.gfx",
+    "textura": "torres\\anel_fino.tga",
+    "pasta_gfx": "gfx\\yakuza_alcance",
+    "pasta_textura": "gfx\\textures\\yakuza_alcance",
+    "raio_linha": 4.3875,
+    "cores": {
+      "vermelho": "C8FF3A2A",
+      "azul": "C82A8CFF"
+    }
+  },
+  "nota_variantes": "Desde 24/11/2026. A variante ativa escolhe o estilo do papel 'agressao' (1º raio de cada modelo: 30, 47 e 35 m) e do 'ataque' (2º raio, só o 35 m do nível 1). 'linha' = desenho da v1.0.0, byte a byte. Estilo: textura e raio_linha (padrão = os do efeito), mistura 'aditiva' (5/2) ou 'alfa' (5/6), alfa da cor (2 dígitos hex; padrão = o das cores), fade [início, fim] em metros além do raio (FadeByDist) e razao [agressão, ataque] para texturas que só servem a um par de raios. Texturas geradas por torres\\gerar_textura.py. Um papel pode ter uma lista de estilos (camadas desenhadas na ordem). O FadeByDist é medido da CÂMERA (rodada 16, 13/11/2026), por isso o fade soma uma margem para o recuo da câmera.",
+  "nota_tracejadas": "Opções para testar (13/11/2026): tracejada_perto = a aprovada na cidade (fade raio+25→35); tracejada_margem = opção A, margem para o zoom máximo (raio+40→50, estimativa até medir o zoom máximo); tracejada_degrade = opção B, degradê longo sem corte seco (raio+20→70; era raio+10→60); tracejada_camadas = opção C, linha fraca que nunca some + o reforço com fade da tracejada_perto. APROVADA na TW (22/11/2026): tracejada_degrade (B), raio+20→70 m, alfa 8C; é a variante ativa. As outras ficam guardadas, inativas.",
+  "variante_ativa": "tracejada_degrade",
+  "estilos": {
+    "linha": {"mistura": "aditiva"},
+    "area_borda": {"textura": "torres\\area_borda.tga", "mistura": "alfa"},
+    "area_franja": {"textura": "torres\\area_franja.tga", "mistura": "alfa", "razao": [30.0, 35.0]},
+    "linha_perto": {"mistura": "alfa", "fade": [25.0, 35.0]},
+    "tracejada_perto": {"textura": "torres\\anel_tracejado.tga", "mistura": "alfa", "fade": [25.0, 35.0]},
+    "linha_margem": {"mistura": "alfa", "fade": [40.0, 50.0]},
+    "tracejada_margem": {"textura": "torres\\anel_tracejado.tga", "mistura": "alfa", "fade": [40.0, 50.0]},
+    "linha_degrade": {"mistura": "alfa", "alfa": "8C", "fade": [20.0, 70.0]},
+    "tracejada_degrade": {"textura": "torres\\anel_tracejado.tga", "mistura": "alfa", "alfa": "8C", "fade": [20.0, 70.0]},
+    "linha_base": {"mistura": "alfa", "alfa": "50"},
+    "tracejada_base": {"textura": "torres\\anel_tracejado.tga", "mistura": "alfa", "alfa": "50"}
+  },
+  "variantes": {
+    "linha": {"agressao": "linha", "ataque": "linha"},
+    "area": {"agressao": "area_borda", "ataque": "area_franja"},
+    "tracejada_perto": {"agressao": "linha_perto", "ataque": "tracejada_perto"},
+    "tracejada_margem": {"agressao": "linha_margem", "ataque": "tracejada_margem"},
+    "tracejada_degrade": {"agressao": "linha_degrade", "ataque": "tracejada_degrade"},
+    "tracejada_camadas": {"agressao": ["linha_base", "linha_perto"], "ataque": ["tracejada_base", "tracejada_perto"]}
+  },
+  "modelos": [
+    {
+      "nome": "箭塔红一级",
+      "pasta": "箭塔一级",
+      "time": "vermelho",
+      "raios": [30.0, 35.0],
+      "torres": [
+        {"id": 10021, "ataque": 35.0, "agressao": 30.0},
+        {"id": 57641, "ataque": 35.0, "agressao": 30.0},
+        {"id": 59980, "ataque": 35.0, "agressao": 30.0},
+        {"id": 59277, "ataque": 35.0, "agressao": 30.0}
+      ]
+    },
+    {
+      "nome": "箭塔蓝一级",
+      "pasta": "箭塔一级",
+      "time": "azul",
+      "raios": [30.0, 35.0],
+      "torres": [
+        {"id": 10024, "ataque": 35.0, "agressao": 30.0},
+        {"id": 57642, "ataque": 35.0, "agressao": 30.0},
+        {"id": 59981, "ataque": 35.0, "agressao": 30.0},
+        {"id": 59278, "ataque": 35.0, "agressao": 30.0}
+      ]
+    },
+    {
+      "nome": "箭塔红二级",
+      "pasta": "箭塔二级",
+      "time": "vermelho",
+      "raios": [47.0],
+      "torres": [
+        {"id": 10022, "ataque": 47.0, "agressao": 47.0},
+        {"id": 43277, "ataque": 47.0, "agressao": 47.0}
+      ]
+    },
+    {
+      "nome": "箭塔蓝二级",
+      "pasta": "箭塔二级",
+      "time": "azul",
+      "raios": [47.0],
+      "torres": [
+        {"id": 10025, "ataque": 47.0, "agressao": 47.0}
+      ]
+    },
+    {
+      "nome": "箭塔红三级",
+      "pasta": "箭塔三级",
+      "time": "vermelho",
+      "raios": [35.0],
+      "torres": [
+        {"id": 10023, "ataque": 35.0, "agressao": 35.0}
+      ]
+    },
+    {
+      "nome": "箭塔蓝三级",
+      "pasta": "箭塔三级",
+      "time": "azul",
+      "raios": [35.0],
+      "torres": [
+        {"id": 10026, "ataque": 35.0, "agressao": 35.0}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "slot": "icone_chi",
+  "versao": 1,
+  "provedor": "openai",
+  "modelo": "gpt-image-2",
+  "tamanho": "1024x1024",
+  "prompt": "Original illustration in anime / Japanese sumi-e ink style, very high contrast. Deep pure black background, vivid blood red as the ONLY accent color, white used only for ink brush strokes and highlights. Japanese yakuza mood: scaled black dragon, red sakura blossoms with petals in the wind, torii gate, pagoda, huge red moon, swirling sumi-e ink clouds, oni and hannya masks, katanas. Use the attached image ONLY as a style and color reference; do not copy its composition or its logo.\n\nGame icon: a single glowing red magatama (comma-shaped bead) wrapped in a small red flame, thick black outline, simple bold shape readable at 40 pixels.\n\nIsolated subject on a perfectly flat, solid pure green (#00FF00) background, no gradient, no shadow, no texture on the background, and no green anywhere on the subject itself.\n\nAbsolutely no text, no letters, no kanji, no numbers, no signatures, no watermarks, no logos. No characters from existing franchises (no anime characters, no characters or logos from the Sega 'Yakuza' games, no esports team logos). No green, blue, yellow or purple tones.",
+  "data": "2026-11-02T02:09:35",
+  "aprovada_em": "2026-11-02T03:18:03"
+}

@@ -1,0 +1,1418 @@
+{
+  "slots": [
+    {
+      "id": "carregamento_01",
+      "grupo": "carregamento",
+      "tamanho_geracao": "1536x1024",
+      "fundo": "opaco",
+      "cupom": true,
+      "referencia": "exe",
+      "prompt": "Loading screen artwork. Main subject: a colossal scaled black dragon coiling around a huge red full moon. Secondary element: one small red torii gate far below.",
+      "alvos": [
+        {
+          "caminho": "surfaces\\载入1024-1.jpg",
+          "largura": 1024,
+          "altura": 768,
+          "alpha": false,
+          "formato": "jpg",
+          "ajuste": "cobrir"
+        },
+        {
+          "caminho": "surfaces\\载入1280-1.jpg",
+          "largura": 1280,
+          "altura": 1024,
+          "alpha": false,
+          "formato": "jpg",
+          "ajuste": "cobrir"
+        },
+        {
+          "caminho": "surfaces\\载入16-9-1.jpg",
+          "largura": 1280,
+          "altura": 720,
+          "alpha": false,
+          "formato": "jpg",
+          "ajuste": "cobrir"
+        }
+      ]
+    },
+    {
+      "id": "carregamento_02",
+      "grupo": "carregamento",
+      "tamanho_geracao": "1536x1024",
+      "fundo": "opaco",
+      "cupom": true,
+      "referencia": "exe",
+      "prompt": "Loading screen artwork. Main subject: a lone ronin in a black kimono and a wide straw hat, katana at the waist, standing on an arched wooden bridge. Secondary elements: a red full moon behind him, a storm of red sakura petals, the faint silhouette of a distant pagoda.",
+      "variantes": [
+        {
+          "id": "estilo_09",
+          "imagem_ref": "arte\\gerada\\carregamento_09_v2.png",
+          "prompt": "Loading screen artwork. Main subject: a lone ronin in a black kimono and a wide straw hat, katana at the waist, standing on an arched wooden bridge. Secondary elements: a red full moon behind him, a storm of red sakura petals, the faint silhouette of a distant pagoda."
+        }
+      ],
+      "alvos": [
+        {
+          "caminho": "surfaces\\载入1024-2.jpg",
+          "largura": 1024,
+          "altura": 768,
+          "alpha": false,
+          "formato": "jpg",
+          "ajuste": "cobrir"
+        },
+        {
+          "caminho": "surfaces\\载入1280-2.jpg",
+          "largura": 1280,
+          "altura": 1024,
+          "alpha": false,
+          "formato": "jpg",
+          "ajuste": "cobrir"
+        },
+        {
+          "caminho": "surfaces\\载入16-9-2.jpg",
+          "largura": 1280,
+          "altura": 720,
+          "alpha": false,
+          "formato": "jpg",
+          "ajuste": "cobrir"
+        }
+      ]
+    },
+    {
+      "id": "carregamento_03",
+      "grupo": "carregamento",
+      "tamanho_geracao": "1536x1024",
+      "fundo": "opaco",
+      "cupom": true,
+      "referencia": "exe",
+      "prompt": "Loading screen artwork. Main subject: a samurai warrior in black lacquered armor, front view, centered, standing firm with both hands resting on a katana planted in the ground. He wears a wide round jingasa war hat with no crest, and his human face is bare, stern and partly in shadow, with no face guard. Secondary elements: a huge red moon behind his shoulders, drifting red petals, swirling black ink clouds.",
+      "variantes": [
+        {
+          "id": "arqueira_bambu",
+          "imagem_ref": "arte\\gerada\\carregamento_09_v2.png",
+          "prompt": "Loading screen artwork. Main subject: an original adult fantasy archer from an oriental wuxia MMORPG world with a yakuza theme, a woman facing the viewer in a dynamic front view, drawing a tall black and red bow aimed slightly past the viewer, focused human face, long black braided hair, small white feathered wings, a fully covering black and red hunting robe with long sleeves and light armor, a black and red irezumi dragon tattoo on the back of one hand. Setting: a dense bamboo forest at night in thick white mist. Secondary elements: red leaves blowing in the wind and a few glowing arrows of red light. She faces the viewer; her back is not shown. No moon and no sun disc in the sky."
+        }
+      ],
+      "alvos": [
+        {
+          "caminho": "surfaces\\载入1024-3.jpg",
+          "largura": 1024,
+          "altura": 768,
+          "alpha": false,
+          "formato": "jpg",
+          "ajuste": "cobrir"
+        },
+        {
+          "caminho": "surfaces\\载入1280-3.jpg",
+          "largura": 1280,
+          "altura": 1024,
+          "alpha": false,
+          "formato": "jpg",
+          "ajuste": "cobrir"
+        },
+        {
+          "caminho": "surfaces\\载入16-9-3.jpg",
+          "largura": 1280,
+          "altura": 720,
+          "alpha": false,
+          "formato": "jpg",
+          "ajuste": "cobrir"
+        }
+      ]
+    },
+    {
+      "id": "carregamento_04",
+      "grupo": "carregamento",
+      "tamanho_geracao": "1536x1024",
+      "fundo": "opaco",
+      "cupom": true,
+      "referencia": "exe",
+      "prompt": "Loading screen artwork: a dark pagoda on a cliff at night, a red moon behind it and a black dragon flying through the clouds.",
+      "variantes": [
+        {
+          "id": "sem_oni",
+          "fiel": true,
+          "imagem_ref": "arte\\gerada\\carregamento_04_v1.png",
+          "regioes": [[85, 385, 275, 705], [1170, 465, 1400, 745]],
+          "prompt": "Edit the attached image and keep it exactly the same: same pagoda, red moon, dragon, torii, cliff, sakura tree, katana, clouds, petals, composition, line work, colors and ink texture. Change only one thing: remove the two pale horned masks, one at the left and one at the lower right beside the katana. At the left, draw swirling black and white sumi-e ink clouds with a few red sakura blossoms and petals that continue the tree above. At the lower right, draw swirling black and white ink clouds that continue the surrounding smoke, with a few red petals; the katana stays in place."
+        }
+      ],
+      "alvos": [
+        {
+          "caminho": "surfaces\\载入1024-4.jpg",
+          "largura": 1024,
+          "altura": 768,
+          "alpha": false,
+          "formato": "jpg",
+          "ajuste": "cobrir"
+        },
+        {
+          "caminho": "surfaces\\载入1280-4.jpg",
+          "largura": 1280,
+          "altura": 1024,
+          "alpha": false,
+          "formato": "jpg",
+          "ajuste": "cobrir"
+        },
+        {
+          "caminho": "surfaces\\载入16-9-4.jpg",
+          "largura": 1280,
+          "altura": 720,
+          "alpha": false,
+          "formato": "jpg",
+          "ajuste": "cobrir"
+        }
+      ]
+    },
+    {
+      "id": "carregamento_05",
+      "grupo": "carregamento",
+      "tamanho_geracao": "1536x1024",
+      "fundo": "opaco",
+      "cupom": true,
+      "referencia": "exe",
+      "prompt": "Loading screen artwork: two crossed katanas planted in rocky ground, red sakura petals swirling around them, red moon glow behind.",
+      "variantes": [
+        {
+          "id": "alada_voo",
+          "imagem_ref": "arte\\gerada\\carregamento_09_v2.png",
+          "prompt": "Loading screen artwork. Main subject: an original adult fantasy swordswoman from an oriental wuxia MMORPG world with a yakuza theme, flying in the sky seen from the front, large white feathered wings fully spread within the central part of the image, long black hair and a long ornate black and red kimono-style armored robe with long sleeves flowing in the wind, a black and red irezumi dragon tattoo on one forearm, holding a slender katana, calm and determined human face. Secondary elements: a huge red moon behind her, a few small floating rock islands in the distance, wisps of sumi-e ink clouds."
+        },
+        {
+          "id": "sacerdotisa_templo",
+          "imagem_ref": "arte\\gerada\\cla_clean_v12.png",
+          "prompt": "Loading screen artwork. Main subject: an original adult fantasy priestess from an oriental wuxia MMORPG world with a yakuza theme, the same character design as the attached image (use it only as a reference for the character and the ink style, not for the composition): long flowing pure white hair, a calm and serene human face, a long ornate dark kimono-style priestess robe with red patterns and long sleeves, holding a tall ornate silver staff with a red tassel. Two large white feathered wings clearly grow out of her own back, attached behind her shoulder blades, the wing roots visible just behind and above her shoulders, spreading outward symmetrically, connected to her body, not floating behind her. Muted pale grey feathers. She stands on the stone steps of a dark mountain shrine above stormy sumi-e ink waves, seen from the front, whole figure visible, wings spread. Secondary elements: a red moon glow behind her, drifting red sakura petals, mist."
+        },
+        {
+          "id": "sacerdotisa_torii",
+          "imagem_ref": "arte\\gerada\\cla_clean_v12.png",
+          "prompt": "Loading screen artwork. Main subject: an original adult fantasy priestess from an oriental wuxia MMORPG world with a yakuza theme, the same character design as the attached image (use it only as a reference for the character and the ink style, not for the composition): long flowing pure white hair, a calm and serene human face, a long ornate dark kimono-style priestess robe with red patterns and long sleeves, holding a tall ornate silver staff with a red tassel. Two large white feathered wings clearly grow out of her own back, attached behind her shoulder blades, the wing roots visible just behind and above her shoulders, spreading outward symmetrically, connected to her body, not floating behind her. Muted pale grey feathers. She stands in front of a large red torii gate at night, seen from the front, whole figure visible, wings half spread, the staff planted beside her. Secondary elements: rows of red paper lanterns, a sakura branch, swirling black ink clouds and falling petals."
+        }
+      ],
+      "alvos": [
+        {
+          "caminho": "surfaces\\载入1024-5.jpg",
+          "largura": 1024,
+          "altura": 768,
+          "alpha": false,
+          "formato": "jpg",
+          "ajuste": "cobrir"
+        },
+        {
+          "caminho": "surfaces\\载入1280-5.jpg",
+          "largura": 1280,
+          "altura": 1024,
+          "alpha": false,
+          "formato": "jpg",
+          "ajuste": "cobrir"
+        },
+        {
+          "caminho": "surfaces\\载入16-9-5.jpg",
+          "largura": 1280,
+          "altura": 720,
+          "alpha": false,
+          "formato": "jpg",
+          "ajuste": "cobrir"
+        }
+      ]
+    },
+    {
+      "id": "carregamento_06",
+      "grupo": "carregamento",
+      "tamanho_geracao": "1536x1024",
+      "fundo": "opaco",
+      "cupom": true,
+      "referencia": "exe",
+      "prompt": "Loading screen artwork: an endless corridor of red torii gates disappearing into black mist, petals drifting.",
+      "variantes": [
+        {
+          "id": "sem_oni",
+          "fiel": true,
+          "imagem_ref": "arte\\gerada\\carregamento_06_v1.png",
+          "regioes": [[175, 240, 625, 805], [1020, 240, 1465, 805]],
+          "prompt": "Edit the attached image and keep it exactly the same: same torii corridor, dragon, red moon, pagoda, sakura, clouds, composition, line work, colors and ink texture. Change only one thing: remove the two pale horned masks at the left and at the right of the first torii gate. In their place, draw swirling black and white sumi-e ink clouds that continue the surrounding clouds, with a few red sakura blossoms and petals. Do not add any character or any other object."
+        },
+        {
+          "id": "sakazuki_mangas",
+          "fiel": true,
+          "imagem_ref": "arte\\gerada\\carregamento_06_v3.png",
+          "regioes": [[215, 335, 410, 640]],
+          "prompt": "Edit the attached image and keep it exactly the same: same three people, faces, poses, hands resting on the thighs, folding screen with the dragon, lanterns, tatami, composition, line work, colors and ink texture. Change only one thing: the man on the far left has one bare tattooed arm while his other arm is covered, which looks wrong. Cover his bare arm and shoulder with the same long dark formal kimono sleeve that covers his other arm, with the same wide shape, folds and pattern, so both sides of his kimono match. Only near his wrist, just above his hand, a small part of a black and red irezumi dragon tattoo is visible below the sleeve. His hand stays in the same place."
+        },
+        {
+          "id": "sakazuki",
+          "imagem_ref": "arte\\gerada\\carregamento_09_v2.png",
+          "prompt": "Loading screen artwork. Main subject: an original yakuza clan oath ceremony in an oriental wuxia fantasy world, seen from the front: three adults kneeling in a row on tatami, all facing the viewer. In the center, a stern older clan boss with silver hair and a dark formal kimono raises a small red sake cup; on his left, a young man with a black and red irezumi dragon tattoo on his forearm; on his right, a woman in a black kimono with a red sakura pattern and hair pinned up. All wear fully covering formal clothes and have human faces. Setting: a dark wooden hall lit by rows of red paper lanterns, with a large folding screen painted with a black ink dragon behind them. Secondary elements: incense smoke and a few red petals. Everyone faces the viewer; no back views. No moon and no sun disc."
+        },
+        {
+          "id": "dois_personagens",
+          "fiel": true,
+          "imagem_ref": "arte\\gerada\\carregamento_06_v1.png",
+          "regioes": [[175, 240, 625, 805], [1020, 240, 1465, 805]],
+          "prompt": "Edit the attached image and keep it exactly the same: same torii corridor, dragon, red moon, pagoda, sakura, clouds, composition, line work, colors and ink texture. Change only one thing: remove the two pale horned masks and replace them with two original fantasy characters from an oriental wuxia MMORPG world with a yakuza theme, standing in the foreground on either side of the first torii gate, drawn in the same ink style, whole figure visible from head to feet, calm and confident, feet at the base of the torii pillars. On the left, where the left mask is: an adult swordswoman with long black hair, white feathered wings folded close behind her, an ornate black kimono-style armored robe with long sleeves and red accents, a black and red irezumi dragon tattoo on one forearm, holding a katana. On the right, where the right mask is: an adult male warrior with long silver-white hair tied back, slightly pointed elf-like ears, ornate black and silver fantasy armor over a dark kimono, a black and red irezumi dragon tattoo on one arm, one hand on a sheathed katana. Keep both characters' faces human and attractive, with no masks and no horns."
+        }
+      ],
+      "alvos": [
+        {
+          "caminho": "surfaces\\载入1024-6.jpg",
+          "largura": 1024,
+          "altura": 768,
+          "alpha": false,
+          "formato": "jpg",
+          "ajuste": "cobrir"
+        },
+        {
+          "caminho": "surfaces\\载入1280-6.jpg",
+          "largura": 1280,
+          "altura": 1024,
+          "alpha": false,
+          "formato": "jpg",
+          "ajuste": "cobrir"
+        },
+        {
+          "caminho": "surfaces\\载入16-9-6.jpg",
+          "largura": 1280,
+          "altura": 720,
+          "alpha": false,
+          "formato": "jpg",
+          "ajuste": "cobrir"
+        }
+      ]
+    },
+    {
+      "id": "carregamento_07",
+      "grupo": "carregamento",
+      "tamanho_geracao": "1536x1024",
+      "fundo": "opaco",
+      "cupom": true,
+      "referencia": "exe",
+      "prompt": "Loading screen artwork: close-up of a roaring black dragon head with glowing red eyes, explosive red and white ink splashes.",
+      "variantes": [
+        {
+          "id": "casal_yakuza",
+          "imagem_ref": "arte\\gerada\\carregamento_09_v2.png",
+          "prompt": "Loading screen artwork. Main subject: an original adult yakuza couple standing close together, back to back, heads turned slightly toward each other, calm, confident and loyal. The man has short black hair and wears a dark kimono with long sleeves, with a black and red irezumi dragon tattoo visible on his forearm, one hand on a sheathed katana. The woman has long black hair pinned up with red ornaments and wears an elegant black kimono with long sleeves and a red sakura pattern, with a small black and red irezumi tattoo on her forearm. Secondary elements: a red full moon behind them, a few glowing red paper lanterns, drifting red sakura petals."
+        }
+      ],
+      "alvos": [
+        {
+          "caminho": "surfaces\\载入1024-7.jpg",
+          "largura": 1024,
+          "altura": 768,
+          "alpha": false,
+          "formato": "jpg",
+          "ajuste": "cobrir"
+        },
+        {
+          "caminho": "surfaces\\载入1280-7.jpg",
+          "largura": 1280,
+          "altura": 1024,
+          "alpha": false,
+          "formato": "jpg",
+          "ajuste": "cobrir"
+        },
+        {
+          "caminho": "surfaces\\载入16-9-7.jpg",
+          "largura": 1280,
+          "altura": 720,
+          "alpha": false,
+          "formato": "jpg",
+          "ajuste": "cobrir"
+        }
+      ]
+    },
+    {
+      "id": "carregamento_08",
+      "grupo": "carregamento",
+      "tamanho_geracao": "1536x1024",
+      "fundo": "opaco",
+      "cupom": true,
+      "referencia": "exe",
+      "prompt": "Loading screen artwork: a red koi transforming into a black dragon while climbing a waterfall made of black ink.",
+      "alvos": [
+        {
+          "caminho": "surfaces\\载入1024-8.jpg",
+          "largura": 1024,
+          "altura": 768,
+          "alpha": false,
+          "formato": "jpg",
+          "ajuste": "cobrir"
+        },
+        {
+          "caminho": "surfaces\\载入1280-8.jpg",
+          "largura": 1280,
+          "altura": 1024,
+          "alpha": false,
+          "formato": "jpg",
+          "ajuste": "cobrir"
+        },
+        {
+          "caminho": "surfaces\\载入16-9-8.jpg",
+          "largura": 1280,
+          "altura": 720,
+          "alpha": false,
+          "formato": "jpg",
+          "ajuste": "cobrir"
+        }
+      ]
+    },
+    {
+      "id": "carregamento_09",
+      "grupo": "carregamento",
+      "tamanho_geracao": "1536x1024",
+      "fundo": "opaco",
+      "cupom": true,
+      "referencia": "exe",
+      "prompt": "Loading screen artwork. Main subject: an original adult fantasy swordswoman from an oriental wuxia MMORPG world with a yakuza theme, three-quarter view, calm and confident human face, long black hair, large white feathered angelic wings, ornate black silk kimono-style armor with one sleeve lowered to show a black and red irezumi dragon tattoo on her arm, holding a slender katana. Secondary elements: red sakura branches and a few glowing red paper lanterns.",
+      "variantes": [
+        {
+          "id": "sem_resto_asa",
+          "fiel": true,
+          "imagem_ref": "arte\\gerada\\carregamento_09_v5.png",
+          "regioes": [[485, 305, 705, 610], [670, 330, 725, 450], [665, 540, 765, 650]],
+          "prompt": "Edit the attached image and keep it exactly the same: same woman, face, black kimono, dragon tattoo, katana, red sakura, lanterns, composition, line work, colors and ink texture. Change only one thing: there is a leftover bright white and gray patch behind her long black hair, between the hair and her back, and another small white patch near her waist, left over from a removed wing. Remove all of that white completely: the area behind the hair becomes the same deep pure black night background as the rest of the image, with no feathers and no white shapes. Keep her long black hair strands flowing there, drawn with fine thin white ink highlights on black, and keep the black kimono with its embroidered pattern and red sash intact."
+        },
+        {
+          "id": "sem_asas",
+          "fiel": true,
+          "imagem_ref": "arte\\gerada\\carregamento_09_v2.png",
+          "regioes": [[110, -30, 610, 570], [380, 330, 640, 560], [560, 400, 740, 600], [860, -30, 1570, 570], [870, 330, 1200, 570]],
+          "prompt": "Edit the attached image and keep it exactly the same: same woman, face, long black hair, black kimono, dragon tattoo on the arm, katana, red sakura branches, red paper lanterns, composition, line work, colors and ink texture. Change only one thing: remove both white wings completely, so she is an ordinary human swordswoman with no wings and no feathers anywhere. Where the wings were, show only the deep black night background with a few very subtle, dark sumi-e ink clouds and a few small red petals. Her long black hair flows naturally against the dark background, and the sakura branches and lanterns stay in place."
+        },
+        {
+          "id": "asas_nas_costas",
+          "fiel": true,
+          "imagem_ref": "arte\\gerada\\carregamento_09_v2.png",
+          "regioes": [[440, 300, 1100, 620]],
+          "prompt": "Edit the attached image and keep it exactly the same: same woman, face, hair, black kimono, dragon tattoo on the arm, katana, sakura, lanterns, composition, line work, colors and ink texture, and the same outer part of both white wings. Change only one thing, the anatomy of how the wings attach: the woman has her back toward the viewer, so both wings must clearly grow out of her upper back, from her two shoulder blades, drawn IN FRONT of her back and her long hair, not hidden behind her body. Show the feathered wing roots starting on her upper back, spreading outward and connecting smoothly to the existing outer wings on the left and on the right. Her back stays covered by the wing roots and the kimono."
+        }
+      ],
+      "alvos": [
+        {
+          "caminho": "surfaces\\载入1024-9.jpg",
+          "largura": 1024,
+          "altura": 768,
+          "alpha": false,
+          "formato": "jpg",
+          "ajuste": "cobrir"
+        },
+        {
+          "caminho": "surfaces\\载入1280-9.jpg",
+          "largura": 1280,
+          "altura": 1024,
+          "alpha": false,
+          "formato": "jpg",
+          "ajuste": "cobrir"
+        },
+        {
+          "caminho": "surfaces\\载入16-9-9.jpg",
+          "largura": 1280,
+          "altura": 720,
+          "alpha": false,
+          "formato": "jpg",
+          "ajuste": "cobrir"
+        }
+      ]
+    },
+    {
+      "id": "carregamento_10",
+      "grupo": "carregamento",
+      "tamanho_geracao": "1536x1024",
+      "fundo": "opaco",
+      "cupom": true,
+      "referencia": "exe",
+      "prompt": "Loading screen artwork. Main subject: a black-and-white ink tiger facing a black dragon. Secondary elements: a red moon between them, curling black ink waves.",
+      "variantes": [
+        {
+          "id": "rosto_unico",
+          "fiel": true,
+          "imagem_ref": "arte\\aprovada\\carregamento_10.png",
+          "regioes": [[688, 168, 832, 312]],
+          "prompt": "Edit the attached image and keep it exactly the same: same woman, same hair, hair ornaments, earrings, forehead jewel, robe, raised hand, red flames, petals, temple, pillars, composition, line work, colors and ink texture. Change only one thing: redraw her face as one single, clean, calm and beautiful human face, front view, with exactly one pair of natural dark gray eyes, one nose and one mouth, crisp clear outlines and smooth skin shading. There must be no doubled, ghosted, blurred or overlapping facial features and no second face outline. Keep the same face size, position, angle and expression."
+        },
+        {
+          "id": "mao_natural",
+          "fiel": true,
+          "imagem_ref": "arte\\gerada\\carregamento_10_v4.png",
+          "regioes": [[330, 250, 580, 600]],
+          "prompt": "Edit the attached image and keep it exactly the same: same woman, face, hair, robe, red flames, temple, composition, line work, colors and ink texture. Change only one thing: redraw her raised left hand, wrist and forearm as one solid, fully opaque human arm coming out of the long black and red sleeve, palm up, with natural fingers and short rounded nails, a black and red irezumi dragon tattoo on the forearm. The hand and wrist must not be transparent or ghostly. A swirl of vivid red flames and bright red sakura petals rises from her palm toward the upper left, joining the existing flames."
+        },
+        {
+          "id": "olhos_unhas",
+          "fiel": true,
+          "imagem_ref": "arte\\gerada\\carregamento_10_v3.png",
+          "regioes": [[680, 165, 835, 270], [365, 280, 540, 440]],
+          "prompt": "Edit the attached image and keep it exactly the same: same woman, same face shape, hair, hair ornaments, robe, red flames, petals, temple, composition, line work, colors and ink texture. Change only two things so she looks gentle and human, not sinister. First, her eyes become natural human eyes with dark gray irises and normal white sclera, no red in the eyes, no red glow and no dark red eye shadow. Second, her raised hand has natural human fingers with short rounded natural nails, not long, not pointed, not painted dark, and not claw-like."
+        },
+        {
+          "id": "maga_chamas",
+          "imagem_ref": "arte\\gerada\\carregamento_09_v2.png",
+          "prompt": "Loading screen artwork. Main subject: an original adult sorceress from an oriental wuxia MMORPG world with a yakuza theme, front view, facing the viewer, calm and powerful human face, long silver hair lifted by magic, an ornate high-collared black and red robe with long wide sleeves, one hand raised and conjuring a spiral of red flames and red sakura petals, a black and red irezumi dragon tattoo on her wrist. Setting: the ruined stone courtyard of an old temple at night, with broken pillars and black ink smoke. Secondary element: small embers floating around her. She faces the viewer; her back is not shown. No moon and no sun disc in the sky."
+        }
+      ],
+      "alvos": [
+        {
+          "caminho": "surfaces\\载入1024-10.jpg",
+          "largura": 1024,
+          "altura": 768,
+          "alpha": false,
+          "formato": "jpg",
+          "ajuste": "cobrir"
+        },
+        {
+          "caminho": "surfaces\\载入1280-10.jpg",
+          "largura": 1280,
+          "altura": 1024,
+          "alpha": false,
+          "formato": "jpg",
+          "ajuste": "cobrir"
+        },
+        {
+          "caminho": "surfaces\\载入16-9-10.jpg",
+          "largura": 1280,
+          "altura": 720,
+          "alpha": false,
+          "formato": "jpg",
+          "ajuste": "cobrir"
+        }
+      ]
+    },
+    {
+      "id": "carregamento_11",
+      "grupo": "carregamento",
+      "tamanho_geracao": "1536x1024",
+      "fundo": "opaco",
+      "cupom": true,
+      "referencia": "exe",
+      "prompt": "Loading screen artwork: a giant ancient cherry tree with red blossoms over a still black lake that reflects a red moon.",
+      "alvos": [
+        {
+          "caminho": "surfaces\\载入1024-11.jpg",
+          "largura": 1024,
+          "altura": 768,
+          "alpha": false,
+          "formato": "jpg",
+          "ajuste": "cobrir"
+        },
+        {
+          "caminho": "surfaces\\载入1280-11.jpg",
+          "largura": 1280,
+          "altura": 1024,
+          "alpha": false,
+          "formato": "jpg",
+          "ajuste": "cobrir"
+        },
+        {
+          "caminho": "surfaces\\载入16-9-11.jpg",
+          "largura": 1280,
+          "altura": 720,
+          "alpha": false,
+          "formato": "jpg",
+          "ajuste": "cobrir"
+        }
+      ]
+    },
+    {
+      "id": "carregamento_12",
+      "grupo": "carregamento",
+      "tamanho_geracao": "1536x1024",
+      "fundo": "opaco",
+      "cupom": true,
+      "referencia": "exe",
+      "prompt": "Loading screen artwork: old Japanese rooftops at night with rows of red lanterns, a black dragon gliding through the clouds above.",
+      "variantes": [
+        {
+          "id": "alada_torii",
+          "imagem_ref": "arte\\gerada\\carregamento_09_v2.png",
+          "prompt": "Loading screen artwork. Main subject: an original adult fantasy swordswoman from an oriental wuxia MMORPG world with a yakuza theme, kneeling on one knee on old stone temple steps, head slightly bowed in a solemn oath, both hands resting on a katana planted in front of her, long silver-white hair with small feather ornaments, white feathered wings folded around her shoulders, an ornate black kimono-style armored robe with long sleeves and red cords, a black and red irezumi dragon tattoo on one forearm. Secondary elements: a red torii gate behind her and a rain of red sakura petals."
+        }
+      ],
+      "alvos": [
+        {
+          "caminho": "surfaces\\载入1024-12.jpg",
+          "largura": 1024,
+          "altura": 768,
+          "alpha": false,
+          "formato": "jpg",
+          "ajuste": "cobrir"
+        },
+        {
+          "caminho": "surfaces\\载入1280-12.jpg",
+          "largura": 1280,
+          "altura": 1024,
+          "alpha": false,
+          "formato": "jpg",
+          "ajuste": "cobrir"
+        },
+        {
+          "caminho": "surfaces\\载入16-9-12.jpg",
+          "largura": 1280,
+          "altura": 720,
+          "alpha": false,
+          "formato": "jpg",
+          "ajuste": "cobrir"
+        }
+      ]
+    },
+    {
+      "id": "carregamento_13",
+      "grupo": "carregamento",
+      "tamanho_geracao": "1536x1024",
+      "fundo": "opaco",
+      "cupom": true,
+      "referencia": "exe",
+      "prompt": "Loading screen artwork. Main subject: an original male fantasy warrior from an oriental wuxia MMORPG world, seen from behind, with long flowing silver-white hair tied back, slightly pointed elf-like ears and small feather hair ornaments. His ornate black and silver fantasy armor and dark kimono are lowered to the waist, showing a large black and red irezumi dragon yakuza tattoo across his back; a long katana hangs at his side. Secondary elements: red sakura branches with falling petals, a small torii gate in the distance.",
+      "variantes": [
+        {
+          "id": "sem_oni",
+          "fiel": true,
+          "imagem_ref": "arte\\gerada\\carregamento_13_v1.png",
+          "regioes": [[25, 170, 335, 560], [1255, 215, 1525, 565]],
+          "prompt": "Edit the attached image and keep it exactly the same: same tattooed warrior, red moon, torii, pagoda, sakura, katanas, clouds, composition, line work, colors and ink texture. Change only one thing: remove the two horned masks at the far left and the far right. At the far left, draw swirling black and white sumi-e ink clouds with red sakura blossoms that continue the branch above. At the far right, draw swirling black and white ink clouds with a few red petals."
+        },
+        {
+          "id": "estilo_09",
+          "imagem_ref": "arte\\gerada\\carregamento_09_v2.png",
+          "prompt": "Loading screen artwork. Main subject: an original male fantasy warrior from an oriental wuxia MMORPG world, seen from behind, with long flowing silver-white hair tied back, slightly pointed elf-like ears and small feather hair ornaments. His ornate black and silver fantasy armor and dark kimono are lowered to the waist, showing a large black and red irezumi dragon yakuza tattoo across his back; a long katana hangs at his side. Secondary elements: red sakura branches with falling petals, a small torii gate in the distance."
+        }
+      ],
+      "alvos": [
+        {
+          "caminho": "surfaces\\载入1024-13.jpg",
+          "largura": 1024,
+          "altura": 768,
+          "alpha": false,
+          "formato": "jpg",
+          "ajuste": "cobrir"
+        },
+        {
+          "caminho": "surfaces\\载入1280-13.jpg",
+          "largura": 1280,
+          "altura": 1024,
+          "alpha": false,
+          "formato": "jpg",
+          "ajuste": "cobrir"
+        },
+        {
+          "caminho": "surfaces\\载入16-9-13.jpg",
+          "largura": 1280,
+          "altura": 720,
+          "alpha": false,
+          "formato": "jpg",
+          "ajuste": "cobrir"
+        }
+      ]
+    },
+    {
+      "id": "carregamento_14",
+      "grupo": "carregamento",
+      "tamanho_geracao": "1536x1024",
+      "fundo": "opaco",
+      "cupom": true,
+      "referencia": "exe",
+      "prompt": "Loading screen artwork: a large bronze temple bell under a red moon, a violent wind of red sakura petals.",
+      "variantes": [
+        {
+          "id": "asas_e_espadas",
+          "fiel": true,
+          "imagem_ref": "arte\\gerada\\carregamento_14_v2.png",
+          "regioes": [[-60, -40, 500, 400], [1100, -40, 1590, 470], [790, 130, 945, 325]],
+          "prompt": "Edit the attached image and keep it exactly the same: same two fighters, faces, hair, robes, armor, hands, red moon, burst of sparks, petals, composition, line work, colors and ink texture. Change only three things. First, the wing on the left, behind the black-haired swordswoman, becomes a BLACK feathered bird wing with the same shape and size, dark feathers with thin white ink highlights. Second, the wing on the right, behind the silver-haired swordsman, becomes a WHITE feathered bird wing with the same shape and size, bright white feathers with soft gray ink shading. Both are noble feathered wings, never bat-like or demonic. Third, the short katana blade that comes from the hands of the swordswoman on the left and crosses the sparks toward the upper right is too short: extend it in a perfectly straight line along the same angle, past the sparks and over the red moon, as a long slender steel katana blade with a sharp tip, ending before the silver hair of the swordsman on the right. It must match the length and look of the other long blade."
+        },
+        {
+          "id": "aladas_duelo",
+          "imagem_ref": "arte\\gerada\\carregamento_09_v2.png",
+          "prompt": "Loading screen artwork. Main subject: two original adult winged fantasy sword fighters from an oriental wuxia MMORPG world with a yakuza theme, locked in a dynamic mid-air duel in the center of the image, their katanas crossing with a burst of red sparks. On the left: a swordswoman with long black hair, large white feathered wings and an ornate black kimono-style armored robe with long sleeves and red accents. On the right: a swordsman with long silver-white hair, large black feathered bird wings and ornate black and silver armor over a dark kimono, with a black and red irezumi dragon tattoo on one forearm. Both have human faces, determined expressions, no horns, no masks, and both look like noble warriors, not demons. Secondary elements: a huge red moon behind them and red sakura petals swirling in the wind."
+        }
+      ],
+      "alvos": [
+        {
+          "caminho": "surfaces\\载入1024-14.jpg",
+          "largura": 1024,
+          "altura": 768,
+          "alpha": false,
+          "formato": "jpg",
+          "ajuste": "cobrir"
+        },
+        {
+          "caminho": "surfaces\\载入1280-14.jpg",
+          "largura": 1280,
+          "altura": 1024,
+          "alpha": false,
+          "formato": "jpg",
+          "ajuste": "cobrir"
+        },
+        {
+          "caminho": "surfaces\\载入16-9-14.jpg",
+          "largura": 1280,
+          "altura": 720,
+          "alpha": false,
+          "formato": "jpg",
+          "ajuste": "cobrir"
+        }
+      ]
+    },
+    {
+      "id": "carregamento_15",
+      "grupo": "carregamento",
+      "tamanho_geracao": "1536x1024",
+      "fundo": "opaco",
+      "cupom": true,
+      "referencia": "exe",
+      "prompt": "Loading screen artwork: red-crowned cranes in black ink flying in front of an enormous red moon over ink mountains.",
+      "variantes": [
+        {
+          "id": "guerreiro_ajustes",
+          "fiel": true,
+          "imagem_ref": "arte\\gerada\\carregamento_18_v7.png",
+          "regioes": [[265, 540, 485, 805], [675, 85, 855, 305], [860, 350, 1035, 550]],
+          "prompt": "Edit the attached image and keep it exactly the same: same warrior, same face shape and expression, hair, sword, fur coat, armor, white tiger, mountains, banners, snow, composition, line work and ink texture. Change only three things. First, remove the striped animal tail at the lower left completely: he has no tail, and that area shows only the snowy rocks and mountains that continue the surrounding background. Second, the warrior has a warm medium-brown skin tone on his face and neck, a light brown mixed-race complexion, with natural shading and white ink highlights, keeping the same handsome human features. Third, the tattoo on his forearm becomes a black and red irezumi dragon tattoo, a coiled scaled Japanese dragon wrapping around the arm, with no tiger in the tattoo; the skin of that arm has the same warm medium-brown tone. The white tiger beside him stays unchanged."
+        },
+        {
+          "id": "sem_orelhas",
+          "fiel": true,
+          "imagem_ref": "arte\\gerada\\carregamento_15_v2.png",
+          "regioes": [[655, -25, 880, 118]],
+          "prompt": "Edit the attached image and keep it exactly the same: same warrior, face, sword, fur coat, white tiger, mountains, banners, snow, composition, line work, colors and ink texture. Change only one thing: remove the two furry animal ears from the top of the warrior's head completely. He has only messy short black human hair on top of his head, continuing the existing hair, with falling snow and the dark sky around it."
+        },
+        {
+          "id": "festival_fogos",
+          "imagem_ref": "arte\\gerada\\carregamento_09_v2.png",
+          "prompt": "Loading screen artwork. Main subject: three original adult friends from a yakuza clan in an oriental wuxia fantasy world, walking side by side toward the viewer through a night festival, front view, all facing the viewer, smiling and relaxed, human faces. In the center, a woman with black hair pinned up with red ornaments, in a fully covering black kimono with a red sakura pattern, holding a small red paper fan. On her left, a man with short black hair in a dark kimono, with a black and red irezumi dragon tattoo on his forearm. On her right, a man with long silver-white hair tied back and slightly pointed elf-like ears, in a dark kimono, holding a red paper lantern. Setting: a festival street lined with wooden stalls with blank signs and strings of glowing red lanterns. Secondary elements: large red and white fireworks bursting in the black night sky above them, and sparks drifting down. Everyone faces the viewer; no back views. No moon and no sun disc. Any signs or banners are blank, with no writing."
+        },
+        {
+          "id": "guerreiro_fera_neve",
+          "imagem_ref": "arte\\gerada\\carregamento_09_v2.png",
+          "prompt": "Loading screen artwork. Main subject: an original adult beast-folk warrior from an oriental wuxia MMORPG world with a yakuza theme, a big muscular man with a human face, short black hair, furry tiger ears and a striped tiger tail, front view, facing the viewer, confident half-smile, a heavy black fur-lined coat over dark armor, a black and red irezumi tiger tattoo on his forearm, resting a huge two-handed sword on his shoulder. Beside him sits a large white tiger companion, also facing the viewer. Setting: a snowy mountain pass during a blizzard. Secondary elements: tattered plain red war banners with no writing and falling snow. He faces the viewer; his back is not shown. No moon and no sun disc in the sky."
+        }
+      ],
+      "alvos": [
+        {
+          "caminho": "surfaces\\载入1024-15.jpg",
+          "largura": 1024,
+          "altura": 768,
+          "alpha": false,
+          "formato": "jpg",
+          "ajuste": "cobrir"
+        },
+        {
+          "caminho": "surfaces\\载入1280-15.jpg",
+          "largura": 1280,
+          "altura": 1024,
+          "alpha": false,
+          "formato": "jpg",
+          "ajuste": "cobrir"
+        },
+        {
+          "caminho": "surfaces\\载入16-9-15.jpg",
+          "largura": 1280,
+          "altura": 720,
+          "alpha": false,
+          "formato": "jpg",
+          "ajuste": "cobrir"
+        }
+      ]
+    },
+    {
+      "id": "carregamento_16",
+      "grupo": "carregamento",
+      "tamanho_geracao": "1536x1024",
+      "fundo": "opaco",
+      "cupom": true,
+      "referencia": "exe",
+      "prompt": "Loading screen artwork: a sacred mountain under a red sun with huge black ink waves curling in the foreground in ukiyo-e style.",
+      "variantes": [
+        {
+          "id": "sombrinha_chuva",
+          "imagem_ref": "arte\\gerada\\carregamento_09_v2.png",
+          "prompt": "Loading screen artwork. Main subject: an original adult yakuza swordswoman from an oriental wuxia fantasy world, walking toward the viewer down a narrow old Japanese street in heavy rain, front view, serene human face, black hair pinned up with red ornaments, an elegant fully covering black kimono with a red sakura pattern, holding a red paper umbrella in one hand and a sheathed katana low in the other, a black and red irezumi dragon tattoo on her forearm. Secondary elements: rows of glowing red lanterns on wooden houses, reflections on the wet stone ground and streaks of rain drawn with white ink. She faces the viewer; her back is not shown. No moon and no sun disc in the sky."
+        }
+      ],
+      "alvos": [
+        {
+          "caminho": "surfaces\\载入1024-16.jpg",
+          "largura": 1024,
+          "altura": 768,
+          "alpha": false,
+          "formato": "jpg",
+          "ajuste": "cobrir"
+        },
+        {
+          "caminho": "surfaces\\载入1280-16.jpg",
+          "largura": 1280,
+          "altura": 1024,
+          "alpha": false,
+          "formato": "jpg",
+          "ajuste": "cobrir"
+        },
+        {
+          "caminho": "surfaces\\载入16-9-16.jpg",
+          "largura": 1280,
+          "altura": 720,
+          "alpha": false,
+          "formato": "jpg",
+          "ajuste": "cobrir"
+        }
+      ]
+    },
+    {
+      "id": "carregamento_17",
+      "grupo": "carregamento",
+      "tamanho_geracao": "1536x1024",
+      "fundo": "opaco",
+      "cupom": true,
+      "referencia": "exe",
+      "prompt": "Loading screen artwork. Main subject: an abandoned samurai kabuto helmet with no horns, no crest and no face guard, and a broken katana on a misty battlefield. Secondary element: red petals falling.",
+      "alvos": [
+        {
+          "caminho": "surfaces\\载入1024-17.jpg",
+          "largura": 1024,
+          "altura": 768,
+          "alpha": false,
+          "formato": "jpg",
+          "ajuste": "cobrir"
+        },
+        {
+          "caminho": "surfaces\\载入1280-17.jpg",
+          "largura": 1280,
+          "altura": 1024,
+          "alpha": false,
+          "formato": "jpg",
+          "ajuste": "cobrir"
+        },
+        {
+          "caminho": "surfaces\\载入16-9-17.jpg",
+          "largura": 1280,
+          "altura": 720,
+          "alpha": false,
+          "formato": "jpg",
+          "ajuste": "cobrir"
+        }
+      ]
+    },
+    {
+      "id": "carregamento_18",
+      "grupo": "carregamento",
+      "tamanho_geracao": "1536x1024",
+      "fundo": "opaco",
+      "cupom": true,
+      "referencia": "exe",
+      "titulo": "YAKUZA",
+      "prompt": "Loading screen title artwork for a clan called YAKUZA: the single word \"YAKUZA\" written large in the exact center in bold, rough white Japanese brush-stroke (sumi-e calligraphy style) Latin capital letters with a thin red outline, perfectly legible and spelled exactly Y-A-K-U-Z-A. Around and behind the word: a scaled black dragon with glowing red eyes coiling around the scene as the main subject, with a huge red moon, a small red torii gate and red sakura petals in the wind as secondary elements. The word must fit inside the central 55% of the image width.",
+      "variantes": [
+        {
+          "id": "feiticeira_gato",
+          "fiel": true,
+          "imagem_ref": "arte\\gerada\\carregamento_18_v5.png",
+          "regioes": [[735, 70, 1095, 600], [745, 300, 1085, 610]],
+          "prompt": "Edit the attached image and keep it exactly the same: same word YAKUZA, same swordswoman, same silver-haired warrior, same archer, ink clouds, sakura, composition, line work, colors and ink texture. Change only one thing: replace the big man with the tiger head and fur coat, the third figure from the left, with an original adult fantasy sorceress in the same position and at the same size, from the waist up and facing the viewer, with a fully human gentle face and natural dark gray eyes, long wavy jet-black hair with one white streak, two small black cat ears on top of her head, a high-collared fully covering black and red robe with long sleeves, and one hand holding a small red flame. The word YAKUZA stays in front of her, unchanged."
+        },
+        {
+          "id": "guerreiro_negro",
+          "fiel": true,
+          "imagem_ref": "arte\\gerada\\carregamento_18_v8.png",
+          "regioes": [[675, 85, 855, 305], [860, 350, 1035, 550]],
+          "prompt": "Edit the attached image and keep it exactly the same: same pose, expression, hair, sword, fur coat, armor, white tiger, mountains, banners, snow, composition, line work and ink texture. Change only one thing: the warrior is a Black man, with the facial features of a handsome Black man on his face, and his skin on the face, neck and forearm is drawn strictly in monochrome: deep charcoal gray ink tones with lighter gray and white highlights, with no brown, no orange and no warm color at all, matching the black, white and gray ink rendering of the rest of the image. The black and red irezumi dragon tattoo on his forearm stays, and stays clearly visible on the dark gray skin. The white tiger stays unchanged."
+        },
+        {
+          "id": "cla_reunido",
+          "imagem_ref": "arte\\gerada\\carregamento_09_v2.png",
+          "prompt": "Loading screen title artwork for a clan called YAKUZA: the single word \"YAKUZA\" written large in bold, rough white Japanese brush-stroke (sumi-e calligraphy style) Latin capital letters with a thin red outline, perfectly legible and spelled exactly Y-A-K-U-Z-A, placed across the lower middle of the image and fitting inside the central 60% of the width. Behind and above the word: an original group of four adult fantasy heroes from an oriental wuxia MMORPG world with a yakuza theme, shown from the waist up, standing side by side, all facing the viewer with confident human faces: a black-haired swordswoman with white feathered wings in a fully covering black kimono-style armored robe, a silver-haired warrior with slightly pointed elf-like ears in black and silver armor, a muscular beast-folk man with furry tiger ears in a dark fur-lined coat, and an archer with a tall bow in a black and red robe. Secondary elements: red sakura branches at both sides and swirling black and white ink clouds behind them. Everyone faces the viewer; no back views. No moon and no sun disc."
+        },
+        {
+          "id": "sem_oni",
+          "fiel": true,
+          "imagem_ref": "arte\\gerada\\carregamento_18_v1.png",
+          "regioes": [[-30, 290, 320, 760], [180, 295, 320, 470], [1275, 235, 1560, 640], [685, 135, 835, 300]],
+          "prompt": "Edit the attached image and keep it exactly the same: same word YAKUZA, armored samurai body, dragon, red moon, torii, sakura, waves, composition, line work, colors and ink texture. Change only three things. First, remove the horned mask at the far left and draw swirling black and white sumi-e ink clouds with a few red petals in its place. Second, remove the horned mask at the far right and draw swirling black and white ink clouds with a few red petals in its place. Third, remove the two curved horns on top of the central samurai's helmet: his helmet becomes a plain rounded black helmet with no horns and no crest, and the red moon and torii behind it stay the same."
+        }
+      ],
+      "alvos": [
+        {
+          "caminho": "surfaces\\载入1024-18.jpg",
+          "largura": 1024,
+          "altura": 768,
+          "alpha": false,
+          "formato": "jpg",
+          "ajuste": "cobrir"
+        },
+        {
+          "caminho": "surfaces\\载入1280-18.jpg",
+          "largura": 1280,
+          "altura": 1024,
+          "alpha": false,
+          "formato": "jpg",
+          "ajuste": "cobrir"
+        },
+        {
+          "caminho": "surfaces\\载入16-9-18.jpg",
+          "largura": 1280,
+          "altura": 720,
+          "alpha": false,
+          "formato": "jpg",
+          "ajuste": "cobrir"
+        }
+      ]
+    },
+    {
+      "id": "inventario",
+      "grupo": "painel",
+      "tamanho_geracao": "1024x1536",
+      "fundo": "opaco",
+      "cupom": false,
+      "prompt": "Vertical background panel: a black dragon descending from the top among red sakura branches, dark and subdued so item icons stay readable on top of it; most detail in the upper half, the lower half fades into black.",
+      "variantes": [
+        {
+          "id": "sem_oni",
+          "fiel": true,
+          "imagem_ref": "arte\\gerada\\inventario_v1.png",
+          "regioes": [[560, 300, 1000, 790]],
+          "prompt": "Edit the attached image and keep it exactly the same: same dragon, moon, torii, pagoda, katanas, waves, petals, composition, line work, colors and texture. Change only one thing: remove the two pale masks with red horns on the right side, just below the torii. Fill that area with swirling black and white sumi-e ink clouds that continue the surrounding ink waves, plus a few small red sakura petals."
+        }
+      ],
+      "alvos": [
+        {
+          "caminho": "surfaces\\0zig\\bag\\b_background.tga",
+          "largura": 335,
+          "altura": 400,
+          "alpha": false,
+          "formato": "tga",
+          "ajuste": "cobrir"
+        }
+      ]
+    },
+    {
+      "id": "personagem",
+      "grupo": "painel",
+      "tamanho_geracao": "1024x1536",
+      "fundo": "opaco",
+      "cupom": false,
+      "prompt": "Vertical background panel: a hooded anonymous yakuza swordsman in black, face hidden in shadow, standing in front of a huge red moon, katana on the shoulder, ink brush texture.",
+      "variantes": [
+        {
+          "id": "sem_oni",
+          "fiel": true,
+          "imagem_ref": "arte\\gerada\\personagem_v1.png",
+          "regioes": [[-30, 780, 310, 1400], [640, 1040, 990, 1450], [890, 1075, 985, 1175]],
+          "prompt": "Edit the attached image and keep it exactly the same: same hooded swordsman, robe, katana, moon, dragon, pagoda, sakura branch, composition, line work, colors and texture. Change only one thing: remove the two pale horned masks at the bottom, one at the lower left and one at the lower right. At the lower left, draw swirling black and white sumi-e ink clouds with a small red sakura branch. At the lower right, draw curling black and white ink waves with a few red petals."
+        }
+      ],
+      "alvos": [
+        {
+          "caminho": "surfaces\\0zig\\c\\c_background.tga",
+          "largura": 347,
+          "altura": 413,
+          "alpha": false,
+          "formato": "tga",
+          "ajuste": "cobrir"
+        }
+      ]
+    },
+    {
+      "id": "habilidades",
+      "grupo": "painel",
+      "tamanho_geracao": "1536x1024",
+      "fundo": "opaco",
+      "cupom": false,
+      "prompt": "Wide background panel: a black dragon and an ink tiger clashing in a burst of red energy and ink splashes, dramatic but not too busy, darker edges.",
+      "variantes": [
+        {
+          "id": "sem_oni",
+          "fiel": true,
+          "imagem_ref": "arte\\gerada\\habilidades_v1.png",
+          "regioes": [[20, 480, 305, 990], [255, 640, 345, 770], [1200, 470, 1550, 960]],
+          "prompt": "Edit the attached image and keep it exactly the same: same dragon, tiger, red burst, moon, torii, pagoda, sakura, katanas, composition, line work, colors and texture. Change only one thing: remove the two horned masks at the lower left and the lower right. At the lower left, draw swirling dark sumi-e ink clouds with a small red sakura branch. At the lower right, draw swirling black and white ink clouds with a few red petals."
+        }
+      ],
+      "alvos": [
+        {
+          "caminho": "surfaces\\0zig\\e\\e_background.tga",
+          "largura": 748,
+          "altura": 545,
+          "alpha": false,
+          "formato": "tga",
+          "ajuste": "cobrir"
+        }
+      ]
+    },
+    {
+      "id": "cla",
+      "grupo": "painel",
+      "tamanho_geracao": "1536x1024",
+      "fundo": "opaco",
+      "cupom": false,
+      "prompt": "Panoramic banner background: a red torii gate in the center with a black dragon wrapped around it, red moon behind, sakura branches on both sides; keep the main subject inside a horizontal band through the middle of the image.",
+      "variantes": [
+        {
+          "id": "equipe_ajustes",
+          "fiel": true,
+          "imagem_ref": "arte\\gerada\\cla_v7.png",
+          "regioes": [[570, 190, 705, 385], [745, 175, 905, 420], [845, 460, 935, 615], [405, 205, 565, 480], [280, 265, 380, 345], [-20, 85, 140, 850]],
+          "prompt": "Edit the attached image and keep it exactly the same: same six characters, same poses, faces, hair, clothes, swords, red accents, ink waves, sakura, composition, line work and ink texture. Change only three things. First, remove the white feathered wings completely from behind the black-haired swordswoman in the center, including the white wing pieces beside her head and the piece behind the silver-haired warrior: she has no wings, and the background there is plain black. Second, the big man in the fur coat holding the huge sword on his shoulder is a Black man with naturally dark brown-black skin on his face, neck, chest, abdomen and hand, with the same handsome human features, short dark hair and no animal ears, drawn with respectful natural shading and white ink highlights; his fur coat and sword stay the same. Third, the archer at the far left must hold an unmistakable traditional longbow: a smooth, thin, evenly curved wooden bow, tall and vertical, with a clearly visible thin straight bowstring connecting both tips, held at the middle by her left hand. It must not look like a blade or a sword."
+        },
+        {
+          "id": "equipe_sem_orelhas",
+          "fiel": true,
+          "imagem_ref": "arte\\gerada\\cla_v5.png",
+          "regioes": [[400, 120, 575, 240]],
+          "prompt": "Edit the attached image and keep it exactly the same: same six characters, same man with the fur coat and face, same sword, composition, line work, colors and ink texture. Change only one thing: remove the two furry animal ears from the top of that man's head completely. He has only messy dark brown human hair on top of his head, continuing the existing hair, against the plain black background."
+        },
+        {
+          "id": "equipe",
+          "imagem_ref": "arte\\gerada\\carregamento_09_v2.png",
+          "prompt": "Panoramic banner background: an original team of six adult fantasy heroes from an oriental wuxia MMORPG world with a yakuza theme, standing side by side in one wide row, shoulder to shoulder, all facing the viewer, shown from the knees up, confident and united, with human faces. From left to right: an archer woman in a black and red robe with a tall bow; a muscular beast-folk man with furry tiger ears in a dark fur-lined coat with a huge sword on his shoulder; a black-haired swordswoman with white feathered wings in a fully covering black kimono-style armored robe; a silver-haired warrior with slightly pointed elf-like ears in black and silver armor, with a katana; a sorceress with long silver hair and a high-collared black and red robe, holding a small red flame; a young man in a dark kimono with a black and red irezumi dragon tattoo on his forearm, with a sheathed katana. All six are equally prominent and fill the whole width. Keep all faces and the whole group inside a horizontal band through the middle of the image, leaving the top and bottom edges dark. Secondary elements: red sakura branches at both far ends and low swirling black and white ink clouds at their feet, over a plain black background. Everyone faces the viewer; no back views. No moon and no sun disc."
+        },
+        {
+          "id": "dois_personagens",
+          "fiel": true,
+          "imagem_ref": "arte\\gerada\\cla_v1.png",
+          "regioes": [[-40, 395, 345, 860], [1195, 390, 1580, 865]],
+          "prompt": "Edit the attached image and keep it exactly the same: same torii, dragon, red moon, pagoda, stone lanterns, sakura, katana, clouds, composition, line work, colors and ink texture. Change only one thing: remove the two pale horned masks and replace them with two original fantasy characters from an oriental wuxia MMORPG world with a yakuza theme, drawn in the same ink style, shown from the waist up and rising from the swirling ink clouds, both turned slightly toward the torii, calm and confident. Each character must be small and fit entirely in the space the mask occupied: the top of each head is at the height of the lower crossbar of the torii, level with the top of the old mask, the face is fully visible and sharp, and no sakura branch crosses the face. At the far left, where the left mask is: an adult swordswoman with long black hair, small white feathered wings folded close behind her shoulders, an ornate black kimono-style armored robe with long sleeves and red accents, holding a katana upright. At the far right, where the right mask is: an adult male warrior with long silver-white hair tied back, slightly pointed elf-like ears, ornate black and silver fantasy armor over a dark kimono, a black and red irezumi dragon tattoo on one arm, one hand on a katana hilt. Keep both characters' faces human and attractive, with no masks and no horns."
+        }
+      ],
+      "alvos": [
+        {
+          "caminho": "surfaces\\0zig\\g\\g_background.tga",
+          "largura": 605,
+          "altura": 297,
+          "alpha": false,
+          "formato": "tga",
+          "ajuste": "cobrir"
+        }
+      ]
+    },
+    {
+      "id": "equipe_fundo",
+      "grupo": "painel",
+      "tamanho_geracao": "1024x1536",
+      "fundo": "opaco",
+      "cupom": false,
+      "prompt": "Vertical background panel: a lone cherry tree with red blossoms on a tiny island in a misty black lake, its reflection in the water, red moon low in the sky, calm and atmospheric.",
+      "nota": "Fundo da janela de grupo (T). v1.0.0: arte nova com o centro escuro e calmo; as listas de nicks ocupam de ~20% a ~95% da largura e de ~14% a ~70% da altura, os ícones de classe ficam na faixa esquerda e as caixas de seleção no rodapé.",
+      "variantes": [
+        {
+          "id": "sakura_cantos",
+          "prompt": "Vertical background panel for a game window, very dark and calm. Only two small accents: a thin branch of red sakura blossoms entering from the top-left corner and a few fallen red petals in the bottom-right corner. Everything else is near-black with a subtle dark gray sumi-e ink wash texture, low contrast, so white text placed anywhere on it stays perfectly readable. Large empty dark center."
+        },
+        {
+          "id": "dragao_sombra",
+          "prompt": "Vertical background panel for a game window, very dark and calm: the faint silhouette of a black ink dragon coiling along the left and bottom edges, drawn in dark charcoal gray on black, barely visible, low contrast. Only tiny red accents: the dragon's eye and a few small embers. The center and the right side are an empty, smooth, near-black ink wash, so white text placed anywhere on it stays perfectly readable."
+        },
+        {
+          "id": "lua_nevoa",
+          "prompt": "Vertical background panel for a game window, very dark and calm: a dim red moon partly hidden behind black mist in the lower left corner, soft dark gray fog drifting across the bottom, the rest of the panel a smooth near-black night sky with a subtle ink texture and no other elements. Low contrast everywhere except the small moon, so white text placed anywhere on it stays perfectly readable."
+        },
+        {
+          "id": "irezumi_tecido",
+          "prompt": "Vertical background panel for a game window: dark black silk fabric with a very faint, low-contrast tone-on-tone irezumi pattern of waves and a dragon scale motif, slightly darker toward the center, thin dark red embroidered trim along the outer border only. Uniformly dark and calm, so white text placed anywhere on it stays perfectly readable."
+        }
+      ],
+      "alvos": [
+        {
+          "caminho": "surfaces\\0zig\\t\\t_fundo.tga",
+          "largura": 330,
+          "altura": 460,
+          "alpha": false,
+          "formato": "tga",
+          "ajuste": "cobrir"
+        }
+      ]
+    },
+    {
+      "id": "quadro_alvo",
+      "grupo": "painel",
+      "tamanho_geracao": "1536x1024",
+      "fundo": "opaco",
+      "cupom": false,
+      "prompt": "Extreme horizontal close-up of a pair of fierce glowing red eyes of an anonymous warrior wearing a black cloth mask, only the eye band visible, centered in the image, everything else pure black.",
+      "alvos": [
+        {
+          "caminho": "surfaces\\0zig\\tg\\tg_2.tga",
+          "largura": 280,
+          "altura": 89,
+          "alpha": true,
+          "formato": "tga",
+          "ajuste": "janela",
+          "regiao": [
+            84,
+            34,
+            222,
+            62
+          ],
+          "recorte": [
+            0.1,
+            0.35,
+            0.9,
+            0.59
+          ]
+        },
+        {
+          "caminho": "surfaces\\0zig\\tg\\tg.tga",
+          "largura": 328,
+          "altura": 89,
+          "alpha": true,
+          "formato": "tga",
+          "ajuste": "janela",
+          "regiao": [
+            100,
+            38,
+            276,
+            72
+          ],
+          "referencia": "nenhuma",
+          "recorte": [
+            0.1,
+            0.35,
+            0.9,
+            0.59
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grupo_mascote",
+      "grupo": "icone",
+      "tamanho_geracao": "1536x1024",
+      "fundo": "chroma",
+      "cupom": false,
+      "prompt": "Small cute chibi black dragon curled up and resting on top of a long red lacquered wooden beam; the beam spans the full width at the bottom of the image, the dragon sits on its left third. Clean bold outlines, readable at very small size.",
+      "alvos": [
+        {
+          "caminho": "surfaces\\0zig\\grupo\\layout_grupo.tga",
+          "largura": 207,
+          "altura": 113,
+          "alpha": true,
+          "formato": "tga",
+          "ajuste": "conter",
+          "regiao": "auto",
+          "alinhar": "base"
+        }
+      ],
+      "variantes": [
+        {
+          "id": "tatuagem",
+          "imagem_ref": "arte\\aprovada\\carregamento_13.png",
+          "prompt": "Chibi version of the warrior from the attached image: seen from behind, from the waist up, kimono lowered, showing the black and red irezumi dragon tattoo on the back, resting on a long red lacquered wooden beam that spans the full width at the bottom of the image; the subject sits on the left third, the rest of the beam stays clear. Clean bold outlines, readable at very small size."
+        },
+        {
+          "id": "katanas",
+          "prompt": "Two crossed katanas with a small sakura branch, resting on a long red lacquered wooden beam that spans the full width at the bottom of the image; the subject sits on the left third, the rest of the beam stays clear. Clean bold outlines, readable at very small size."
+        },
+        {
+          "id": "koi",
+          "prompt": "A black and red koi fish leaping over small stylized waves, resting on a long red lacquered wooden beam that spans the full width at the bottom of the image; the subject sits on the left third, the rest of the beam stays clear. Clean bold outlines, readable at very small size."
+        },
+        {
+          "id": "torii",
+          "prompt": "A small black torii gate in front of a red full moon, resting on a long red lacquered wooden beam that spans the full width at the bottom of the image; the subject sits on the left third, the rest of the beam stays clear. Clean bold outlines, readable at very small size."
+        },
+        {
+          "id": "lanterna",
+          "prompt": "A small black dragon coiled around a glowing red paper lantern, resting on a long red lacquered wooden beam that spans the full width at the bottom of the image; the subject sits on the left third, the rest of the beam stays clear. Clean bold outlines, readable at very small size."
+        },
+        {
+          "id": "dragao_katana",
+          "prompt": "A black dragon coiled around a katana lying horizontally, resting on a long red lacquered wooden beam that spans the full width at the bottom of the image. Keep the subject LOW and WIDE (much wider than tall) so it reads well in a short wide strip. Clean bold outlines, readable at very small size."
+        },
+        {
+          "id": "tres_membros",
+          "prompt": "Three yakuza members seen from behind, side by side shoulder to shoulder as one group, black suits, one with a red dragon tattoo visible on the neck, resting on a long red lacquered wooden beam that spans the full width at the bottom of the image. Keep the subject LOW and WIDE (much wider than tall) so it reads well in a short wide strip. Clean bold outlines, readable at very small size."
+        },
+        {
+          "id": "katana_simples",
+          "prompt": "Minimalist: a single sheathed katana lying horizontally with a red tassel, very few elements, resting on a long red lacquered wooden beam that spans the full width at the bottom of the image. Keep the subject LOW and WIDE (much wider than tall) so it reads well in a short wide strip. Clean bold outlines, readable at very small size."
+        },
+        {
+          "id": "lua_simples",
+          "prompt": "Minimalist: a small red full moon with one black crow silhouette flying across it, very few elements, resting on a long red lacquered wooden beam that spans the full width at the bottom of the image. Keep the subject LOW and WIDE (much wider than tall) so it reads well in a short wide strip. Clean bold outlines, readable at very small size."
+        },
+        {
+          "id": "torii_minimalista",
+          "prompt": "Minimalist: one single bold red torii gate, flat solid shapes, thick black outline, no other elements (no moon, no flowers, no masks, no dragon), standing on a long red lacquered wooden beam that spans the full width at the bottom of the image. The torii is WIDE and LOW: its width is about three times its height, so it fills a short wide strip and stays readable at 70 pixels tall."
+        },
+        {
+          "id": "torii_vermelho",
+          "prompt": "A bold red torii gate as the main subject, with a few subtle details only: some black ink shading on the pillars and two or three small falling sakura petals. No moon, no masks, no dragon, no extra objects. The torii stands on a long red lacquered wooden beam that spans the full width at the bottom of the image. Wide and low composition: the torii is about twice as wide as it is tall, so it reads well in a short wide strip about 70 pixels tall. Clean bold outlines."
+        }
+      ]
+    },
+    {
+      "id": "icone_chi",
+      "grupo": "icone",
+      "tamanho_geracao": "1024x1024",
+      "fundo": "chroma",
+      "cupom": false,
+      "prompt": "Game icon: a single glowing red magatama (comma-shaped bead) wrapped in a small red flame, thick black outline, simple bold shape readable at 40 pixels.",
+      "alvos": [
+        {
+          "caminho": "surfaces\\0zig\\tg\\chi_on.tga",
+          "largura": 60,
+          "altura": 360,
+          "alpha": true,
+          "formato": "tga",
+          "ajuste": "quadros",
+          "quadros": 6,
+          "margem": 6,
+          "escala_desenho": 0.6
+        },
+        {
+          "caminho": "surfaces\\0zig\\tg\\chi_off.tga",
+          "largura": 40,
+          "altura": 40,
+          "alpha": true,
+          "formato": "tga",
+          "ajuste": "conter",
+          "regiao": "auto",
+          "cinza": true
+        }
+      ],
+      "variantes": [
+        {
+          "id": "tomoe",
+          "prompt": "Game icon: a single glowing red tomoe (comma-shaped swirl) inside a thin glowing red ring, thick black outline, simple bold shape readable at 25 pixels."
+        },
+        {
+          "id": "chama",
+          "prompt": "Game icon: a single red flame shaped like a teardrop, glowing, thick black outline, simple bold shape readable at 25 pixels."
+        },
+        {
+          "id": "perola",
+          "prompt": "Game icon: a glowing red dragon pearl (sphere) with a small white swirl highlight, thick black outline, readable at 25 pixels."
+        },
+        {
+          "id": "sakura",
+          "prompt": "Game icon: a single glowing red sakura blossom with five petals, thick black outline, readable at 25 pixels."
+        },
+        {
+          "id": "mitsudomoe",
+          "prompt": "Game icon: a red mitsudomoe (three comma swirls) disc, glowing, thick black outline, readable at 25 pixels."
+        }
+      ]
+    },
+    {
+      "id": "icone_email",
+      "grupo": "icone",
+      "tamanho_geracao": "1024x1024",
+      "fundo": "chroma",
+      "cupom": false,
+      "prompt": "Icon of a closed black envelope with a thick white outline and a round red wax seal in the middle. Nothing else.",
+      "alvos": [
+        {
+          "caminho": "surfaces\\0zig\\mapa\\email.tga",
+          "largura": 165,
+          "altura": 270,
+          "alpha": true,
+          "formato": "tga",
+          "ajuste": "conter",
+          "regiao": "auto"
+        }
+      ],
+      "estilo": "icone"
+    },
+    {
+      "id": "icone_lider",
+      "grupo": "icone",
+      "tamanho_geracao": "1024x1024",
+      "fundo": "opaco",
+      "cupom": false,
+      "prompt": "Round badge filling the whole square image: a vivid red disc with a thick black rim and, in the center, a simple bold black silhouette of a dragon head in profile. Very few details. Nothing else.",
+      "alvos": [
+        {
+          "caminho": "surfaces\\0zig\\grupo\\leadermark.tga",
+          "largura": 40,
+          "altura": 40,
+          "alpha": true,
+          "formato": "tga",
+          "ajuste": "mascara"
+        }
+      ],
+      "estilo": "icone"
+    },
+    {
+      "id": "selo",
+      "grupo": "painel",
+      "tamanho_geracao": "1024x1024",
+      "fundo": "chroma",
+      "cupom": false,
+      "referencia": "exe",
+      "estilo": "icone",
+      "prompt": "Emblem: the head of a roaring black dragon in profile in front of a solid red full moon disc, compact round badge shape.",
+      "nota": "Selo 'INTERFACE CLÃ YAKUZA / Desenvolvida por Arki' nos mapas. O texto é desenhado por código (tema.json -> selo). v1.0.0: world.dds e journeymap*.dds vêm do servidor, com o logo 'The Classic PW 1.2.6' coberto por arte de IA aprovada (slots cobertura_mapa_m e cobertura_teleporte; 'ia' = slot + recorte). O guildmap continua coberto com trechos dos mapas de teleporte da versão base (fonte_pacote = base). surfaces\\ingame\\guildmap.png ficou de fora: é outra imagem (mapa russo) e não é usado por nenhum layout.",
+      "alvos": [
+        {
+          "caminho": "surfaces\\ingame\\world.dds",
+          "largura": 1024,
+          "altura": 1024,
+          "alpha": false,
+          "formato": "dds",
+          "ajuste": "editar",
+          "cobrir": [
+            {
+              "ret": [755, 645, 975, 862],
+              "ia": {"slot": "cobertura_mapa_m", "recorte": [700, 590, 1000, 890]},
+              "transicao": 6
+            }
+          ],
+          "selo": {
+            "centro": [865, 760],
+            "escala": 0.9
+          }
+        },
+        {
+          "caminho": "surfaces\\ingame\\journeymap.dds",
+          "largura": 1024,
+          "altura": 1024,
+          "alpha": false,
+          "formato": "dds",
+          "ajuste": "editar",
+          "cobrir": [
+            {
+              "ret": [22, 648, 240, 880],
+              "ia": {"slot": "cobertura_teleporte", "recorte": [0, 600, 300, 900]},
+              "transicao": 16
+            }
+          ],
+          "selo": {
+            "centro": [163, 764],
+            "escala": 0.9
+          }
+        },
+        {
+          "caminho": "surfaces\\ingame\\journeymap_new.dds",
+          "largura": 1024,
+          "altura": 1024,
+          "alpha": false,
+          "formato": "dds",
+          "ajuste": "editar",
+          "cobrir": [
+            {
+              "ret": [22, 648, 240, 880],
+              "ia": {"slot": "cobertura_teleporte", "recorte": [0, 600, 300, 900]},
+              "transicao": 16
+            }
+          ],
+          "selo": {
+            "centro": [163, 764],
+            "escala": 0.9
+          }
+        },
+        {
+          "caminho": "surfaces\\ingame\\guildmap.dds",
+          "largura": 1024,
+          "altura": 1024,
+          "alpha": false,
+          "formato": "dds",
+          "ajuste": "editar",
+          "cobrir": [
+            {
+              "ret": [30, 674, 222, 866],
+              "fonte": "surfaces\\ingame\\journeymap_new.dds",
+              "fonte_pacote": "base"
+            },
+            {
+              "ret": [938, 814, 1024, 904],
+              "fonte": "surfaces\\ingame\\journeymap.dds",
+              "fonte_pacote": "base"
+            }
+          ],
+          "selo": {
+            "centro": [888, 821],
+            "escala": 0.85
+          }
+        }
+      ]
+    },
+    {
+      "id": "cobertura_mapa_m",
+      "grupo": "painel",
+      "tamanho_geracao": "1024x1024",
+      "fundo": "opaco",
+      "cupom": false,
+      "nota": "Cobre o logo 'The Classic PW 1.2.6' do canto inferior direito do world.dds do servidor (v1.0.0). Referência: mapas\\coberturas\\cobertura_mapa_m_origem.png (python tema_yakuza.py mapas recorte-cobertura). Só o retângulo do logo é usado. Não tem alvo próprio.",
+      "prompt": "Remove the logo from the attached map corner.",
+      "restricoes": "Absolutely no text, no letters, no numbers, no logos, no signatures, no watermarks, no emblems, no characters, no new objects. Keep the exact colors, lighting, texture and painting style of the attached image.",
+      "alvos": [],
+      "variantes": [
+        {
+          "id": "sem_logo",
+          "fiel": true,
+          "imagem_ref": "mapas\\coberturas\\cobertura_mapa_m_origem.png",
+          "prompt": "Edit the attached image and keep it exactly the same: same dark stormy sea with thin diagonal rain streaks, same faint coastline at the left, same torn burnt parchment edge, same ornate gray stone frame on the right and at the bottom, same text at the top, same colors, lighting and painting style, same framing and scale. Change only one thing: completely remove the 'The Classic PW 1.2.6' logo (pink swoosh, golden letters, silver letters and its dark shadow) and fill that area by continuing the dark sea, the rain streaks and the burnt parchment edge seamlessly, as if the logo had never been there."
+        }
+      ]
+    },
+    {
+      "id": "cobertura_teleporte",
+      "grupo": "painel",
+      "tamanho_geracao": "1024x1024",
+      "fundo": "opaco",
+      "cupom": false,
+      "nota": "Cobre o logo 'The Classic PW 1.2.6' do canto inferior esquerdo do journeymap.dds e do journeymap_new.dds do servidor (v1.0.0; fora do logo os dois são idênticos). Referência: mapas\\coberturas\\cobertura_teleporte_origem.png. Só o retângulo do logo é usado. Não tem alvo próprio.",
+      "prompt": "Remove the logo from the attached map corner.",
+      "restricoes": "Absolutely no text, no letters, no numbers, no logos, no signatures, no watermarks, no emblems, no characters, no new objects. Keep the exact colors, lighting, texture and painting style of the attached image.",
+      "alvos": [],
+      "variantes": [
+        {
+          "id": "sem_logo",
+          "fiel": true,
+          "imagem_ref": "mapas\\coberturas\\cobertura_teleporte_origem.png",
+          "prompt": "Edit the attached image and keep it exactly the same: same dark brown map background with the faint darker land shapes, same torn burnt parchment edge, same ornate gray stone frame on the left and at the bottom with the same corner ornament, same colors, lighting and painting style, same framing and scale. Change only one thing: completely remove the 'The Classic PW 1.2.6' logo (pink swoosh, golden letters, silver letters and its shadow) and fill that area by continuing the dark brown background, the burnt parchment edge and the frame seamlessly, as if the logo had never been there."
+        }
+      ]
+    },
+    {
+      "id": "marcador_boss",
+      "grupo": "icone",
+      "tamanho_geracao": "1024x1024",
+      "fundo": "chroma",
+      "cupom": false,
+      "estilo": "icone",
+      "nota": "Marcador dos world bosses no mapa M (desenhado com ~18 px pelo mapas.py). Não tem alvo no pacote.",
+      "prompt": "Game map marker icon: a small black skull wearing a red hachimaki headband, front view.",
+      "alvos": [],
+      "variantes": [
+        {
+          "id": "caveira_hachimaki",
+          "prompt": "Game map marker icon: a small black skull wearing a red hachimaki headband, front view, white outline."
+        },
+        {
+          "id": "katanas",
+          "prompt": "Game map marker icon: two crossed katanas over a small solid red circle."
+        },
+        {
+          "id": "dragao",
+          "prompt": "Game map marker icon: a black dragon head in profile inside a solid red circle."
+        },
+        {
+          "id": "sakura_caveira",
+          "prompt": "Game map marker icon: a small black skull in the center of a red sakura flower."
+        }
+      ]
+    },
+    {
+      "id": "marcador_rainha",
+      "grupo": "icone",
+      "tamanho_geracao": "1024x1024",
+      "fundo": "chroma",
+      "cupom": false,
+      "estilo": "icone",
+      "nota": "Marcador da Rainha dos Ossos no mapa M (v1.0.0): a caveira aprovada do marcador_boss com uma coroa dourada no lugar da bandana. Exceção de cor registrada: o dourado só neste slot (restricoes próprias). Não tem alvo no pacote.",
+      "prompt": "Game map marker icon: a small black skull wearing a small golden crown, front view, white outline.",
+      "restricoes": "Absolutely no text, no letters, no kanji, no numbers, no signatures, no watermarks, no logos. No characters from existing franchises (no anime characters, no characters or logos from the Sega 'Yakuza' games, no esports team logos). The only colors are black, white, the gold of the crown and small vivid red gems; no green, blue or purple tones.",
+      "alvos": [],
+      "variantes": [
+        {
+          "id": "coroa_fiel",
+          "fiel": true,
+          "imagem_ref": "arte\\aprovada\\marcador_boss.png",
+          "prompt": "Edit the attached image and keep it exactly the same: same black skull, same face, eyes, teeth, white outline, line work and flat sticker style, same size and position, same solid pure green background. Change only one thing: remove the red headband and its knot and tails completely, and put a small ornate golden crown with three points and tiny red gems on top of the skull instead. The crown has a thick black outline and the same white outer outline as the skull, so the icon stays readable at 18 pixels."
+        },
+        {
+          "id": "coroa_simples",
+          "fiel": true,
+          "imagem_ref": "arte\\aprovada\\marcador_boss.png",
+          "prompt": "Edit the attached image and keep it exactly the same: same black skull, same face, eyes, teeth, white outline, line work and flat sticker style, same size and position, same solid pure green background. Change only one thing: replace the red headband, knot and tails with a simple bold golden crown (flat gold, five short points, no gems) resting on top of the skull, with a thick black outline and the same white outer outline, readable at 18 pixels."
+        }
+      ]
+    }
+  ]
+}

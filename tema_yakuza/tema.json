@@ -1,0 +1,615 @@
+{
+  "caminhos": {
+    "jogo": "C:\\The Classic Games - Interface\\The Classic PW 1.2.6",
+    "script_logo": "trocar_logo_cla.py",
+    "origem_servidor": "C:\\The Classic Games\\The Classic PW 1.2.6",
+    "elements_oficial": "C:\\The Classic Games - Default\\The Classic PW 1.2.6"
+  },
+  "logo_cla": {
+    "nota": "Logo personalizado do clã. Só é aplicado com --logo-cla (instalar/restaurar/sincronizar) ou embutido com publicar --logo-cla.",
+    "imagem": "24_oni_16x16.png",
+    "cla": 513,
+    "servidor": 1
+  },
+  "servidor": {
+    "nota": "Camada do servidor (só surfaces.pck): arquivos que só o servidor tem entram; 'sempre_do_servidor' vem do servidor; 'so_do_servidor' (padrões) vem do servidor e o que só existe na base sai do pacote; atlas iconset\\iconlist_* são fundidos; o resto fica da base Yakuza.",
+    "sempre_do_servidor": [
+      "surfaces\\ingame\\guildmap.dds",
+      "surfaces\\ingame\\world.dds",
+      "surfaces\\ingame\\journeymap.dds",
+      "surfaces\\ingame\\journeymap_new.dds"
+    ],
+    "so_do_servidor": [
+      "surfaces\\ingame\\[ab][0-9][0-9].dds"
+    ],
+    "atlas_altura_max": 4096
+  },
+  "sobras": {
+    "nota": "Restos da versão base removidos de todo pacote montado (aprovado em 02/11/2026).",
+    "surfaces": [
+      "surfaces\\iconlist_guild.*",
+      "surfaces\\iconset\\iconlist_guild-old.*",
+      "surfaces\\ingame\\guildmap22.dds",
+      "surfaces\\ingame\\guildmap_ra.dds",
+      "surfaces\\ingame\\guildmap_rb.dds",
+      "surfaces\\0zig\\washed - *"
+    ],
+    "interfaces": [
+      "interfaces\\logs\\*.log",
+      "interfaces\\iconlist_guild.dds"
+    ],
+    "xml_inalcancavel": true
+  },
+  "efeitos": {
+    "nota": "Efeitos personalizados do gfx.pck, sempre aplicados sobre o gfx.pck da base. Arquivos e hashes em <pasta>\\efeitos.json; use 'tema_yakuza.py efeitos importar/listar'.",
+    "manifesto": "efeitos\\efeitos.json"
+  },
+  "mapas": {
+    "nota": "Marcações e ajustes de mapas (mapas.py). Ver DOCUMENTACAO.md.",
+    "eventos": {
+      "nota": "Mapas de instância com marcações próprias sobre o original do servidor (mapas_eventos.py --aplicar).",
+      "arquivos": [
+        "a01.dds",
+        "a18.dds",
+        "a29.dds"
+      ]
+    },
+    "materiais": {
+      "nota": "Mapa detalhado (zoom): tiles da interface de referência (com os ícones de materiais e a arte da região estendida), regravados em DXT1 com o cabeçalho do tile do servidor. Escolha do usuário em 03/11/2026.",
+      "referencia": "..\\..\\interface_referencia\\surfaces.pck",
+      "formato": "DXT1"
+    },
+    "bosses": {
+      "arquivo": "mapas\\bosses.json",
+      "alvo": "surfaces\\ingame\\world.dds",
+      "referencia_world": "..\\..\\interface_referencia\\surfaces.pck",
+      "marcador_px": 18,
+      "fonte": "C:\\Windows\\Fonts\\segoeuib.ttf",
+      "tamanho_fonte": 11,
+      "contorno_px": 2,
+      "dy_padrao": 13,
+      "cor_texto": [
+        245,
+        232,
+        200
+      ],
+      "cor_contorno": [
+        20,
+        8,
+        4
+      ],
+      "cor_destaque": [
+        225,
+        10,
+        20
+      ],
+      "erro_max_px": 6,
+      "cores_tier": {
+        "nota": "Tier 1 = caveira aprovada (bandana vermelha). T2/T3 = mesma caveira com a matiz da bandana trocada por código (graus HSV). 'rainha' só vale enquanto o marcador_rainha (coroa dourada) não tiver arte aprovada.",
+        "2": {
+          "matiz": 120,
+          "v": 0.85,
+          "s": 1.0
+        },
+        "3": {
+          "matiz": 212,
+          "v": 1.0,
+          "s": 1.0
+        },
+        "rainha": {
+          "matiz": 45,
+          "v": 1.0,
+          "s": 0.95
+        }
+      }
+    },
+    "legenda": {
+      "nota": "Legenda dos tiers no mapa M (world.dds), ao lado do selo. origem = canto superior esquerdo do primeiro marcador.",
+      "origem": [
+        800,
+        560
+      ],
+      "passo": 20,
+      "marcador_px": 18,
+      "itens": [
+        [
+          1,
+          "T1"
+        ],
+        [
+          2,
+          "T2"
+        ],
+        [
+          3,
+          "T3"
+        ],
+        [
+          "rainha",
+          "Rainha dos Ossos"
+        ]
+      ]
+    }
+  },
+  "versao_atual": "v1.2.0",
+  "provedor": {
+    "prioridade": [
+      "openai",
+      "gemini"
+    ],
+    "openai": {
+      "modelo": "gpt-image-2",
+      "qualidade": "high"
+    },
+    "gemini": {
+      "modelo": "gemini-2.5-flash-image"
+    }
+  },
+  "prompt_base": "Original illustration in anime / Japanese sumi-e ink style, very high contrast. Deep pure black background, vivid blood red as the ONLY accent color, white used only for ink brush strokes and highlights. Japanese yakuza mood. The scene has ONE clear main subject, supported only by the secondary elements named in the scene description, which stay smaller and less prominent; do not add other motifs. Use the attached image ONLY as a style and color reference; do not copy its composition, its subjects or its logo.",
+  "restricoes": "Absolutely no text, no letters, no kanji, no numbers, no signatures, no watermarks, no logos. No characters from existing franchises (no anime characters, no characters or logos from the Sega 'Yakuza' games, no esports team logos). No demons, no oni, no hannya, no monsters, no horned creatures, no horned helmets, no fierce or demonic masks, no masks used as decoration. No green, blue, yellow or purple tones.",
+  "composicao_carregamento": "Wide cinematic composition with the main subject centered and kept inside the central 60% of the width, so the image can be cropped to 4:3, 5:4 and 16:9. The bottom 22% of the image must be a calm, almost black area with no important details (it will be covered by a banner).",
+  "fundo_chroma": "Isolated subject on a perfectly flat, solid pure green (#00FF00) background, no gradient, no shadow, no texture on the background, and no green anywhere on the subject itself.",
+  "cupom": {
+    "texto": "CUPOM: YAKUZA10",
+    "altura_rel": 0.065,
+    "base_rel": 0.09,
+    "linha_px_rel": 0.004,
+    "cor_linha": [
+      225,
+      10,
+      20
+    ],
+    "cor_fundo": [
+      0,
+      0,
+      0
+    ],
+    "opacidade_fundo": 235,
+    "cor_texto": [
+      255,
+      255,
+      255
+    ],
+    "cor_contorno": [
+      40,
+      0,
+      0
+    ],
+    "fonte": "C:\\Windows\\Fonts\\seguibl.ttf",
+    "texto_rel": 0.6,
+    "base_rel_por_tamanho": {
+      "1024x768": 0.095,
+      "1280x1024": 0.095,
+      "1280x720": 0.125
+    },
+    "calibracao_nota": "Medido no jogo em 02/11/2026: barra de progresso 5-7,5% (4:3), 6-7,8% (5:4), 8-10,5% (16:9); 'Dicas' abaixo de 4,3%. A faixa fica acima da barra."
+  },
+  "selo": {
+    "emblema_px": 84,
+    "espaco_px": 8,
+    "linhas": [
+      {
+        "texto": "INTERFACE",
+        "fonte": "C:\\Windows\\Fonts\\seguibl.ttf",
+        "tamanho": 13,
+        "cor": [
+          235,
+          235,
+          235
+        ],
+        "contorno": 1
+      },
+      {
+        "texto": "CLÃ YAKUZA",
+        "fonte": "C:\\Windows\\Fonts\\seguibl.ttf",
+        "tamanho": 20,
+        "cor": [
+          225,
+          10,
+          20
+        ],
+        "contorno": 2
+      },
+      {
+        "traco": true,
+        "cor": [
+          225,
+          10,
+          20
+        ],
+        "espessura": 1
+      },
+      {
+        "texto": "Desenvolvida por Arki",
+        "fonte": "C:\\Windows\\Fonts\\segoeui.ttf",
+        "tamanho": 10,
+        "cor": [
+          170,
+          170,
+          170
+        ],
+        "contorno": 0
+      }
+    ],
+    "cor_contorno": [
+      0,
+      0,
+      0
+    ],
+    "transicao_px": 12,
+    "anel_cor_px": 14
+  },
+  "layout_texto": [
+    {
+      "arquivos": "interfaces\\newskill_*.xml",
+      "cor_de": "49,36,26,255",
+      "cor_para": "255,255,255,255",
+      "contorno": "0,0,0,255",
+      "nota": "Nomes/níveis das skills: marrom some sobre a arte Yakuza; branco com contorno preto (escolha do usuário, opção 5)."
+    },
+    {
+      "arquivos": "interfaces\\arrangeteamsip.xml",
+      "remover_controles": [
+        "Chk_Surround"
+      ],
+      "nota": "Janela de grupo (T): o 'Esconder PT' da versão base (120x190 sobre a lista de membros) deixava a lista branca em cliques fora dos nicks. Não existe no jogo original; removido na v1.0.0."
+    },
+    {
+      "arquivos": "interfaces\\inventory_[mf].xml",
+      "ajustar_controles": {
+        "Btn_Meridians": {
+          "x": -999130
+        },
+        "Btn_FashionShop": {
+          "x": -12129
+        }
+      },
+      "nota": "Inventário (masculino e feminino): a versão base pôs os dois botões empilhados no meio da área de equipamentos (x=130 y=120), com o contorno amarelo de pessoa (0ZiG\\bag\\roupa_image.tga) e o Meridiano no clique. O servidor esconde os dois fora da tela com estes mesmos x; não são apagados porque o cliente os procura pelo nome (22/11/2026)."
+    },
+    {
+      "arquivos": "interfaces\\map.xml",
+      "ajustar_controles": {
+        "Img_TreasureHint": {
+          "x": 295,
+          "y": 106,
+          "Width": 40,
+          "Height": 40
+        }
+      },
+      "nota": "Minimapa: o cliente desenha sobre o Img_TreasureHint o brilho do Mapa do Tesouro (gfx\\程序联入\\藏宝图特效1..4.gfx: azul, verde, amarelo, vermelho). A versão base o jogou para fora da tela (x=-9999395, 0x0); volta 40x40 centrado no radar Hide_2 232x232 (centro 315,126), como o original (opção A, 22/11/2026)."
+    },
+    {
+      "arquivos": "interfaces\\teammain.xml",
+      "ajustar_controles": {
+        "Win_TeamMain": {
+          "Height": 114
+        },
+        "Edit_01": {
+          "y": 1
+        },
+        "Chk_Mini": {
+          "x": 108,
+          "y": 23,
+          "Width": 18,
+          "Height": 18
+        },
+        "Btn_Arrow": {
+          "x": 128,
+          "y": 23,
+          "Width": 18,
+          "Height": 18
+        },
+        "Chk_Buff": {
+          "x": 148,
+          "y": 23,
+          "Width": 18,
+          "Height": 18
+        },
+        "Btn_GTalk": {
+          "x": -2000,
+          "y": -2000
+        },
+        "Control_187688941": {
+          "x": 0,
+          "Width": 64,
+          "y": 20
+        }
+      },
+      "nota": "Janela de grupo (melhorias do teste no jogo, 26/11/2026, aprovadas na prancha_grupo_layout.png): os 3 botões (fechar painel, cursor do líder, buffs) saem de cima da imagem e vão para a linha do título, com 18 px, apagados (realce ao passar o mouse); a janela fica 4 px mais baixa e a imagem desce para perto do primeiro jogador; o 'Grupo' vai para a esquerda, vermelho com contorno preto; o bate-papo por voz (fora da janela, sem uso) é escondido como o servidor esconde botões, sem apagar, porque o cliente o procura pelo nome. Segundo teste no jogo: título e botões descem para logo acima do Torii (a arte começa em y=42: título em 20, botões em 23); as outras imagens do grupo levam o seu teammain.xml pelo instalador (visual.py)."
+    },
+    {
+      "arquivos": "interfaces\\teammain.xml",
+      "texto_controles": {
+        "Control_187688941": {
+          "Outline": 1,
+          "OutlineColor": "0,0,0,255",
+          "TextUpperColor": "232,52,52,255",
+          "TextLowerColor": "176,16,16,255"
+        }
+      },
+      "nota": "Texto 'Grupo' vermelho com contorno preto (escolha do usuário na prancha_grupo_layout.png)."
+    },
+    {
+      "arquivos": "interfaces\\teammain.xml",
+      "imagens_controles": {
+        "Chk_Mini": {
+          "NormalImage": "0ZiG\\grupo\\fechar_painel_discreto.tga",
+          "CheckedImage": "0ZiG\\grupo\\fechar_painel_discreto.tga",
+          "OnHoverImage": "0ZiG\\grupo\\fechar_painel_realce.tga"
+        },
+        "Btn_Arrow": {
+          "FrameUpImage": "0ZiG\\grupo\\ocultar_lider_discreto.tga",
+          "FrameDownImage": "0ZiG\\grupo\\ocultar_lider_realce.tga",
+          "FrameOnHoverImage": "0ZiG\\grupo\\ocultar_lider_realce.tga"
+        },
+        "Chk_Buff": {
+          "NormalImage": "0ZiG\\grupo\\buffs_discreto.tga",
+          "CheckedImage": "0ZiG\\grupo\\buffs_discreto.tga",
+          "OnHoverImage": "0ZiG\\grupo\\buffs_realce.tga"
+        }
+      },
+      "nota": "Botões discretos (texturas_derivadas): apagados normalmente, inteiros com o mouse por cima."
+    }
+  ],
+  "direcoes_minimapa": {
+    "arquivo": "surfaces\\ingame\\minimapdir.tga",
+    "variante_ativa": "B",
+    "letras": {
+      "N": [
+        0,
+        -1
+      ],
+      "S": [
+        0,
+        1
+      ],
+      "L": [
+        1,
+        0
+      ],
+      "O": [
+        -1,
+        0
+      ]
+    },
+    "fontes": [
+      "arialbd.ttf",
+      "segoeuib.ttf",
+      "verdanab.ttf"
+    ],
+    "cor": [
+      230,
+      30,
+      30
+    ],
+    "contorno": [
+      20,
+      10,
+      10
+    ],
+    "variantes": {
+      "A": {
+        "largura": 103,
+        "altura": 101,
+        "raio": 42,
+        "fonte_px": 12,
+        "contorno_px": 1
+      },
+      "B": {
+        "largura": 232,
+        "altura": 232,
+        "raio": 100,
+        "fonte_px": 18,
+        "contorno_px": 2
+      },
+      "compacto": {
+        "largura": 180,
+        "altura": 180,
+        "raio": 76,
+        "fonte_px": 16,
+        "contorno_px": 2
+      },
+      "original": {
+        "largura": 128,
+        "altura": 128,
+        "raio": 52,
+        "fonte_px": 13,
+        "contorno_px": 2
+      }
+    },
+    "nota": "Letras de direção do minimapa (InGame\\MiniMapDir.tga), desenhadas pelo cliente no tamanho real da textura, sem esticar para o radar 232x232 da versão base; giram com o mapa no modo rotacionar. O original tem letras amarelas de ~7 px coladas no centro. Geradas por código (sem IA): B = textura do tamanho do radar, letras na borda (preferida); A = mesmo tamanho do original, se o cliente não aceitar a maior (22/11/2026)."
+  },
+  "minimapa_tamanhos": {
+    "nota": "Tamanhos do minimapa oferecidos pelo instalador. O grande é o do tema, sem mudança; os outros são derivados do map.xml do tema a cada geração, mudando só estes controles. ajustar = posição/tamanho absolutos; deslocar = soma ao valor do tema.",
+    "arquivo": "interfaces\\map.xml",
+    "radar": "Hide_2",
+    "centrados": [
+      "cover",
+      "cover1",
+      "Img_TreasureHint"
+    ],
+    "tamanhos": {
+      "compacto": {
+        "letras": "compacto",
+        "ajustar_controles": {
+          "Hide_2": {
+            "x": 253,
+            "y": 8,
+            "Width": 180,
+            "Height": 180
+          },
+          "cover": {
+            "x": 246,
+            "y": 1,
+            "Width": 194,
+            "Height": 194
+          },
+          "cover1": {
+            "x": 246,
+            "y": 1,
+            "Width": 194,
+            "Height": 194
+          },
+          "Img_TreasureHint": {
+            "x": 323,
+            "y": 78
+          }
+        },
+        "deslocar_controles": [
+          {
+            "dx": 28,
+            "dy": -28,
+            "controles": [
+              "Btn_BigMap",
+              "Btn_+",
+              "Btn_-",
+              "Chk_MapMonster",
+              "Check_Mark",
+              "Btn_Calendar"
+            ]
+          },
+          {
+            "dx": 0,
+            "dy": -56,
+            "controles": [
+              "Txt_xyz",
+              "Txt_Address",
+              "Txt_RestTime",
+              "Txt_TankDistance",
+              "Img_SystemTime",
+              "btn_mailtofriends",
+              "Btn_Calendar1",
+              "Btn_BigMap1",
+              "Btn_+1",
+              "Btn_-1",
+              "Chk_FakeRotate",
+              "Check_Mark1",
+              "Chk_MapMonster1",
+              "Shop"
+            ]
+          }
+        ]
+      },
+      "original": {
+        "letras": "original",
+        "ajustar_controles": {
+          "Hide_2": {
+            "x": 307,
+            "y": 6,
+            "Width": 128,
+            "Height": 128
+          },
+          "cover": {
+            "x": 302,
+            "y": 1,
+            "Width": 138,
+            "Height": 138
+          },
+          "cover1": {
+            "x": 302,
+            "y": 1,
+            "Width": 138,
+            "Height": 138
+          },
+          "Img_TreasureHint": {
+            "x": 351,
+            "y": 50
+          }
+        },
+        "deslocar_controles": [
+          {
+            "dx": 56,
+            "dy": -56,
+            "controles": [
+              "Btn_BigMap",
+              "Btn_+",
+              "Btn_-",
+              "Chk_MapMonster",
+              "Check_Mark",
+              "Btn_Calendar"
+            ]
+          },
+          {
+            "dx": 0,
+            "dy": -112,
+            "controles": [
+              "Txt_xyz",
+              "Txt_Address",
+              "Txt_RestTime",
+              "Txt_TankDistance",
+              "Img_SystemTime",
+              "btn_mailtofriends",
+              "Btn_Calendar1",
+              "Btn_BigMap1",
+              "Btn_+1",
+              "Btn_-1",
+              "Chk_FakeRotate",
+              "Check_Mark1",
+              "Chk_MapMonster1",
+              "Shop"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "minimapa_avulsos": "compacto",
+  "jpg_qualidade": 92,
+  "confirmar_acima_de": 5,
+  "espaco_minimo_gb": 2,
+  "restricoes_com_titulo": "The ONLY text allowed in the whole image is the single word \"{titulo}\", spelled exactly, written once; no other letters, no kanji, no numbers, no signatures, no watermarks. The word must be original brush calligraphy, not imitating any existing game or brand logo (especially not the Sega 'Yakuza' game logo). No characters from existing franchises (no anime characters, no esports team logos). No demons, no oni, no hannya, no monsters, no horned creatures, no horned helmets, no fierce or demonic masks, no masks used as decoration. No green, blue, yellow or purple tones.",
+  "prompt_base_icone": "Original game UI icon in Japanese sumi-e ink style, flat bold shapes, very thick clean outlines, high contrast, only black, vivid red and white. One single object, centered, filling most of the image, with NO scenery and NO extra elements (no moon, no torii, no pagoda, no flowers, no masks, no clouds). Must stay readable when shrunk to 24 pixels. Use the attached image ONLY as a color reference.",
+  "texturas_derivadas": [
+    {
+      "de": "surfaces\\0ZiG\\grupo\\fechar_painel.tga",
+      "para": "surfaces\\0ZiG\\grupo\\fechar_painel_discreto.tga",
+      "tamanho": [
+        18,
+        18
+      ],
+      "opacidade": 0.55
+    },
+    {
+      "de": "surfaces\\0ZiG\\grupo\\fechar_painel.tga",
+      "para": "surfaces\\0ZiG\\grupo\\fechar_painel_realce.tga",
+      "tamanho": [
+        18,
+        18
+      ]
+    },
+    {
+      "de": "surfaces\\0ZiG\\grupo\\ocultar_lider.tga",
+      "para": "surfaces\\0ZiG\\grupo\\ocultar_lider_discreto.tga",
+      "tamanho": [
+        18,
+        18
+      ],
+      "opacidade": 0.55
+    },
+    {
+      "de": "surfaces\\0ZiG\\grupo\\ocultar_lider.tga",
+      "para": "surfaces\\0ZiG\\grupo\\ocultar_lider_realce.tga",
+      "tamanho": [
+        18,
+        18
+      ]
+    },
+    {
+      "de": "surfaces\\0ZiG\\grupo\\buffs.tga",
+      "para": "surfaces\\0ZiG\\grupo\\buffs_discreto.tga",
+      "tamanho": [
+        18,
+        18
+      ],
+      "opacidade": 0.55
+    },
+    {
+      "de": "surfaces\\0ZiG\\grupo\\buffs.tga",
+      "para": "surfaces\\0ZiG\\grupo\\buffs_realce.tga",
+      "tamanho": [
+        18,
+        18
+      ]
+    }
+  ]
+}

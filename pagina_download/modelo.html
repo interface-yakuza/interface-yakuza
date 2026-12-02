@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interface Yakuza · Clã Yakuza · The Classic PW 1.2.6</title>
+<meta name="description" content="Baixe a interface do Clã Yakuza para o The Classic PW 1.2.6: world bosses no mapa, materiais, novos efeitos de GFX e visual completo.">
+<meta name="theme-color" content="#050404">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Interface Yakuza">
+<meta property="og:title" content="Interface Yakuza · The Classic PW 1.2.6">
+<meta property="og:description" content="A interface do Clã Yakuza: world bosses no mapa, materiais, novos efeitos de GFX e visual completo. Grátis para baixar.">
+<meta property="og:url" content="{{site_url}}/">
+<meta property="og:image" content="{{site_url}}/img/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="img/icone.png">
+<link rel="preload" href="fonte/ProtestRevolution.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topo">
+  <a class="marca" href="#inicio"><img src="img/icone.png" alt="" width="32" height="32">Yakuza</a>
+  <nav aria-label="Seções">
+    <a href="#recursos">Recursos</a>{{nav_skins}}
+    <a href="#instalacao">Instalação</a>
+    <a href="#problemas">Problemas</a>
+    <a href="#recrutamento">Recrutamento</a>
+  </nav>
+  <a class="topo-baixar" href="#download">Baixar</a>
+</header>
+
+<section class="hero" id="inicio">
+  <picture>
+    <source media="(max-width: 700px)" srcset="img/hero-p.webp">
+    <img src="img/hero.webp" alt="Arte Yakuza: homem de costas com tatuagem de dragão, diante da lua vermelha" width="1536" height="810" fetchpriority="high">
+  </picture>
+  <div class="hero-texto">
+    <p class="chapeu">Clã Yakuza · The Classic PW 1.2.6</p>
+    <h1>Interface Yakuza</h1>
+    <div class="acoes">
+      {{acoes_hero}}
+    </div>
+  </div>
+</section>
+
+<main id="conteudo">
+<section class="secao" id="recursos">
+  <h2>O que vem na interface</h2>
+{{features}}
+</section>
+
+{{skins}}
+{{comparacao}}
+<section class="secao" id="instalacao">
+  <h2>Como instalar</h2>
+{{instalacao}}
+</section>
+
+<section class="secao" id="problemas">
+  <h2>Problemas comuns</h2>
+  <div class="perguntas">
+{{problemas}}
+  </div>
+</section>
+
+<figure class="banda banda-download">
+  {{banda_02}}
+</figure>
+
+<section class="secao secao-apos-banda download" id="download">
+  <h2>Baixar a interface</h2>
+  <dl class="dados">
+    <div><dt>Versão</dt><dd>{{versao}}, de {{data}}</dd></div>
+    <div><dt>Sincronizada com o servidor</dt><dd>{{sincronizado_em}}</dd></div>
+  </dl>{{instalador}}
+  {{orientacao_download}}
+  <div class="lista-arquivos">
+{{downloads}}
+  </div>
+  <p class="aviso-download">Se o download parar no meio, baixe de novo e confira o SHA-256.</p>
+</section>
+
+<aside class="cupom" aria-label="Cupom da guild">
+  <div>
+    <p class="cupom-codigo">Vai donatar? Use <code>{{cupom}}</code></p>
+    <p>{{cupom_beneficio}}</p>
+  </div>
+  <button class="copiar" type="button" data-copiar="{{cupom}}" hidden>Copiar</button>
+</aside>
+
+<section class="recrutamento" id="recrutamento">
+{{recrutamento}}
+</section>
+
+<section class="secao" id="mudancas">
+  <h2>Histórico de versões</h2>
+  <ul class="changelog">
+{{changelog}}
+  </ul>
+</section>
+</main>
+
+<footer class="rodape">
+  <img src="img/logo.webp" alt="Logo do Clã Yakuza" width="{{logo_largura}}" height="{{logo_altura}}" loading="lazy">
+  <p>Interface do Clã Yakuza para o The Classic PW 1.2.6, por Arki. Projeto de jogadores, sem vínculo oficial com o servidor.</p>
+  <p>Código aberto (licença MIT): <a href="{{repositorio}}" target="_blank" rel="noopener noreferrer">github.com/interface-yakuza/interface-yakuza</a></p>
+</footer>
+
+<script src="script.js" defer></script>
+</body>
+</html>

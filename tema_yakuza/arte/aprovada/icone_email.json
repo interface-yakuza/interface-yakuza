@@ -1,0 +1,10 @@
+{
+  "slot": "icone_email",
+  "versao": 2,
+  "provedor": "openai",
+  "modelo": "gpt-image-2",
+  "tamanho": "1024x1024",
+  "prompt": "Original game UI icon in Japanese sumi-e ink style, flat bold shapes, very thick clean outlines, high contrast, only black, vivid red and white. One single object, centered, filling most of the image, with NO scenery and NO extra elements (no moon, no torii, no pagoda, no flowers, no masks, no clouds). Must stay readable when shrunk to 24 pixels. Use the attached image ONLY as a color reference.\n\nIcon of a closed black envelope with a thick white outline and a round red wax seal in the middle. Nothing else.\n\nIsolated subject on a perfectly flat, solid pure green (#00FF00) background, no gradient, no shadow, no texture on the background, and no green anywhere on the subject itself.\n\nAbsolutely no text, no letters, no kanji, no numbers, no signatures, no watermarks, no logos. No characters from existing franchises (no anime characters, no characters or logos from the Sega 'Yakuza' games, no esports team logos). No green, blue, yellow or purple tones.",
+  "data": "2026-11-02T03:09:33",
+  "aprovada_em": "2026-11-02T03:18:03"
+}

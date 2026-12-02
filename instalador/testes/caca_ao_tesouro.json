@@ -1,0 +1,297 @@
+{
+  "nota": "Casos da Caça ao Tesouro. Nenhuma imagem fica no repositório: os prints reais ficam em entradas\\caca_ao_tesouro\\ (ignorada pelo git) e os sintéticos são gerados na hora a partir do surfaces.pck da máquina. Coordenadas do jogo: x = (X - 96) / 10, y = (11132 - Y) / 10, com X e Y em pixels do mapa detalhado.",
+  "nota_bau": "O campo 'bau' é a referência do jogo. A certa é onde o personagem está quando a quest completa; o baú nasce perto, às vezes a 1-2. Exemplos 1-7: posição do baú (anotada antes de perceber isso); 8 e 9: ponto de conclusão (o baú nasceu na mesma coordenada). Novos casos: anotar o ponto de conclusão.",
+  "tolerancia_x": 1.0,
+  "raio_busca": 5,
+  "reais": [
+    {
+      "arquivo": "exemplo_quest_mapa_do_tesouro.png",
+      "regiao": "norte da Cidade das Espadas",
+      "x_esperado": [
+        456.1,
+        921.1
+      ],
+      "bau": [
+        456,
+        922
+      ],
+      "referencia": "bau"
+    },
+    {
+      "arquivo": "exemplo_2.png",
+      "regiao": "perto do Rio das Moedas",
+      "x_esperado": [
+        414.1,
+        921.0
+      ],
+      "bau": [
+        414,
+        921
+      ],
+      "referencia": "bau"
+    },
+    {
+      "arquivo": "exemplo_3.png",
+      "regiao": "planície nevada",
+      "x_esperado": [
+        301.8,
+        959.0
+      ],
+      "bau": [
+        302,
+        959
+      ],
+      "referencia": "bau"
+    },
+    {
+      "arquivo": "exemplo_4.png",
+      "regiao": "Terra Congelada, nomes no recorte",
+      "x_esperado": [
+        169.7,
+        973.5
+      ],
+      "bau": [
+        170,
+        973
+      ],
+      "referencia": "bau"
+    },
+    {
+      "arquivo": "exemplo_5_tamanho_true.png",
+      "regiao": "Planalto do Pôr-do-sol, X sobre o texto; Tamanho (ScaleUI) ligado em 2560×1000 (escala 0,86). O jogo desenhou o X a ~2 do baú (hipótese: posição ampliada duas vezes com o Tamanho ligado); dentro do círculo de raio 5",
+      "x_esperado": [
+        145.2,
+        582.0
+      ],
+      "bau": [
+        147,
+        583
+      ],
+      "referencia": "bau"
+    },
+    {
+      "arquivo": "exemplo_6_tamanho_false.png",
+      "regiao": "Planalto do Pôr-do-sol; Tamanho (ScaleUI) desligado (escala 1,12). Baú a ~2 do X em x, como no exemplo 5: desvio da região (não do Tamanho); dentro do círculo de raio 5",
+      "x_esperado": [
+        162.9,
+        595.5
+      ],
+      "bau": [
+        165,
+        595
+      ],
+      "referencia": "bau"
+    },
+    {
+      "arquivo": "exemplo_7.png",
+      "regiao": "leste do meio do mapa (Celeste), Tamanho desligado; mesmo resultado com o Tamanho ligado (conferido pelo usuário)",
+      "x_esperado": [
+        521.0,
+        574.4
+      ],
+      "bau": [
+        521,
+        575
+      ],
+      "referencia": "bau"
+    },
+    {
+      "arquivo": "exemplo_8.png",
+      "regiao": "leste do Lago Celeste, perto do exemplo 7; Tamanho ligado e desligado deram a mesma coordenada; a quest completou com o personagem em 523 574 e o baú nasceu na mesma coordenada",
+      "x_esperado": [
+        522.6,
+        574.4
+      ],
+      "bau": [
+        523,
+        574
+      ],
+      "referencia": "conclusao"
+    },
+    {
+      "arquivo": "exemplo_9.png",
+      "regiao": "perto do Lago Celeste; a quest completou com o personagem em 518 569 e o baú nasceu na mesma coordenada",
+      "x_esperado": [
+        518.0,
+        568.6
+      ],
+      "bau": [
+        518,
+        569
+      ],
+      "referencia": "conclusao"
+    }
+  ],
+  "sinteticos": [
+    {
+      "nome": "Cidade das Espadas",
+      "ponto": [
+        456,
+        921
+      ],
+      "escala": 1.12,
+      "esperado": "confiavel"
+    },
+    {
+      "nome": "Arquimundo",
+      "ponto": [
+        570,
+        660
+      ],
+      "escala": 1.12,
+      "esperado": "confiavel"
+    },
+    {
+      "nome": "pântano com ilhas",
+      "ponto": [
+        660,
+        450
+      ],
+      "escala": 1.12,
+      "esperado": "confiavel"
+    },
+    {
+      "nome": "mar com costa",
+      "ponto": [
+        640,
+        340
+      ],
+      "escala": 1.12,
+      "esperado": "confiavel"
+    },
+    {
+      "nome": "deserto (Garganta dos Ventos)",
+      "ponto": [
+        140,
+        380
+      ],
+      "escala": 1.12,
+      "esperado": "confiavel"
+    },
+    {
+      "nome": "deserto liso (Planalto do Pôr-do-sol)",
+      "ponto": [
+        170,
+        610
+      ],
+      "escala": 1.12,
+      "esperado": "confiavel"
+    },
+    {
+      "nome": "neve do sul",
+      "ponto": [
+        460,
+        255
+      ],
+      "escala": 1.12,
+      "esperado": "confiavel"
+    },
+    {
+      "nome": "neve do norte",
+      "ponto": [
+        230,
+        985
+      ],
+      "escala": 1.12,
+      "esperado": "confiavel"
+    },
+    {
+      "nome": "canto noroeste",
+      "ponto": [
+        115,
+        990
+      ],
+      "escala": 1.12,
+      "esperado": "confiavel"
+    },
+    {
+      "nome": "canto sudoeste",
+      "ponto": [
+        115,
+        230
+      ],
+      "escala": 1.12,
+      "esperado": "confiavel"
+    },
+    {
+      "nome": "ilhas do sudeste",
+      "ponto": [
+        690,
+        170
+      ],
+      "escala": 1.12,
+      "esperado": "confiavel"
+    },
+    {
+      "nome": "escala 0,7",
+      "ponto": [
+        380,
+        480
+      ],
+      "escala": 0.7,
+      "esperado": "confiavel"
+    },
+    {
+      "nome": "escala 1,0",
+      "ponto": [
+        380,
+        480
+      ],
+      "escala": 1.0,
+      "esperado": "confiavel"
+    },
+    {
+      "nome": "escala 1,4",
+      "ponto": [
+        380,
+        480
+      ],
+      "escala": 1.4,
+      "esperado": "confiavel"
+    },
+    {
+      "nome": "escala 1,8",
+      "ponto": [
+        380,
+        480
+      ],
+      "escala": 1.8,
+      "esperado": "confiavel"
+    },
+    {
+      "nome": "recorte folgado (muita tela em volta)",
+      "ponto": [
+        520,
+        560
+      ],
+      "escala": 1.12,
+      "tela": 60,
+      "esperado": "confiavel"
+    },
+    {
+      "nome": "recorte pequeno e liso (mar aberto)",
+      "ponto": [
+        760,
+        820
+      ],
+      "escala": 1.12,
+      "lado": 90,
+      "esperado": "duvidoso"
+    },
+    {
+      "nome": "imagem que não é mapa",
+      "tipo": "nao_mapa",
+      "esperado": "falha"
+    }
+  ],
+  "tela_inteira": [
+    {
+      "arquivo": "tela_cheia_1.png",
+      "regiao": "Print Screen do jogo em tela cheia (2560×1080), mapa da quest em Verdejante no canto superior esquerdo; X esperado medido no recorte manual da mesma tela",
+      "x_esperado": [
+        617.5,
+        805.8
+      ]
+    }
+  ]
+}

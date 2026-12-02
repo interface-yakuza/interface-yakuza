@@ -1,0 +1,11 @@
+{
+  "slot": "cobertura_teleporte",
+  "versao": 1,
+  "variante": "sem_logo",
+  "provedor": "openai",
+  "modelo": "gpt-image-2",
+  "tamanho": "1024x1024",
+  "prompt": "Edit the attached image and keep it exactly the same: same dark brown map background with the faint darker land shapes, same torn burnt parchment edge, same ornate gray stone frame on the left and at the bottom with the same corner ornament, same colors, lighting and painting style, same framing and scale. Change only one thing: completely remove the 'The Classic PW 1.2.6' logo (pink swoosh, golden letters, silver letters and its shadow) and fill that area by continuing the dark brown background, the burnt parchment edge and the frame seamlessly, as if the logo had never been there.\n\nAbsolutely no text, no letters, no numbers, no logos, no signatures, no watermarks, no emblems, no characters, no new objects. Keep the exact colors, lighting, texture and painting style of the attached image.",
+  "data": "2026-11-11T21:37:59",
+  "aprovada_em": "2026-11-11T21:59:31"
+}

@@ -1,0 +1,11 @@
+{
+  "slot": "carregamento_04",
+  "versao": 2,
+  "variante": "sem_oni",
+  "provedor": "openai",
+  "modelo": "gpt-image-2",
+  "tamanho": "1536x1024",
+  "prompt": "Edit the attached image and keep it exactly the same: same pagoda, red moon, dragon, torii, cliff, sakura tree, katana, clouds, petals, composition, line work, colors and ink texture. Change only one thing: remove the two pale horned masks, one at the left and one at the lower right beside the katana. At the left, draw swirling black and white sumi-e ink clouds with a few red sakura blossoms and petals that continue the tree above. At the lower right, draw swirling black and white ink clouds that continue the surrounding smoke, with a few red petals; the katana stays in place.\n\nWide cinematic composition with the main subject centered and kept inside the central 60% of the width, so the image can be cropped to 4:3, 5:4 and 16:9. The bottom 22% of the image must be a calm, almost black area with no important details (it will be covered by a banner).\n\nAbsolutely no text, no letters, no kanji, no numbers, no signatures, no watermarks, no logos. No characters from existing franchises (no anime characters, no characters or logos from the Sega 'Yakuza' games, no esports team logos). No demons, no oni, no hannya, no monsters, no horned creatures, no horned helmets, no fierce or demonic masks, no masks used as decoration. No green, blue, yellow or purple tones.",
+  "data": "2026-11-05T01:59:21",
+  "aprovada_em": "2026-11-05T02:04:27"
+}

@@ -1,0 +1,314 @@
+{
+  "nota": "Bloco 'instalador' para o conteudo.json, guardado aqui até a publicação da v1.2.0. O conteudo.json só o recebe na publicação, com a confirmação do usuário. 'ao_publicar' lista as trocas que o conteudo.json também precisa nessa hora, porque os arquivos avulsos da v1.2.0 mudam (minimapa compacto nos avulsos).",
+  "changelog": {
+    "versao": "v1.2.0",
+    "texto": "Chega o instalador: um arquivo só, com três tamanhos de minimapa, visual de cada painel, imagem do grupo, HP/MP e chi, efeitos, árvores, anéis das torres e skins das três bestas, cada um à escolha, e com opções de mudar, reparar e desfazer. Nos arquivos avulsos, o minimapa passa a ser o compacto, um meio-termo entre o original e o grande, a tela de carregamento 5 ganha arte nova, o título e os botões da janela de grupo ficam logo acima da imagem, o selo do mapa de teleporte fica dentro do mapa, sem cobrir a borda, e o efeito do voo do coelho volta a ser o do servidor: mudaram o surfaces.pck, o interfaces.pck e o gfx.pck. Na aba Skins, o modo Avançado deixa trocar o visual de qualquer arma do seu jogo por outro compatível, com ícones, filtros, exportar e importar. O Configurador ganha a aba Caça ao Tesouro: cole o print do mapa da quest e veja a coordenada do baú."
+  },
+  "instalador": {
+    "versao": "v1.2.0",
+    "novidades": [
+      "Instalador com três tamanhos de minimapa",
+      "Visual de cada painel, imagem do grupo, HP/MP e chi à escolha",
+      "Anéis das torres: nenhum, o de 30 m, o de 35 m ou os 2",
+      "Efeitos um a um; skins das bestas ou de qualquer arma do seu jogo",
+      "Yokebones, resolução e Caça ao Tesouro direto no Configurador"
+    ],
+    "recursos": {
+      "porque": {
+        "titulo": "Por que o instalador",
+        "texto": "Um arquivo de {tamanho_instalador} no lugar de {tamanho_avulsos} de arquivos avulsos: ele usa os arquivos que você já tem no jogo e grava só o que muda.",
+        "itens": [
+          "<strong>Mais leve:</strong> baixa só as diferenças e reaproveita os arquivos do seu jogo.",
+          "<strong>Do seu jeito:</strong> minimapa, visual de cada painel, efeitos e skins, escolhidos um a um.",
+          "<strong>Recursos exclusivos:</strong> anéis das torres, skins de armas, Yokebones, resolução e Caça ao Tesouro.",
+          "<strong>Sem dor de cabeça:</strong> mude as opções, repare depois do launcher e desfaça com um clique."
+        ]
+      },
+      "interface": [
+        {
+          "id": "mapas",
+          "titulo": "Mapas que ajudam de verdade",
+          "texto": "As informações principais ficam nos próprios mapas do jogo.",
+          "itens": [
+            "<strong>17 world bosses por tier</strong> (T1, T2, T3 e a Rainha dos Ossos), com legenda no mapa.",
+            "<strong>Materiais</strong> no mapa detalhado e <strong>mapas de instância</strong> com bosses, baús e NPCs.",
+            "<strong>Mapa do Tesouro</strong> funcionando no minimapa, como no jogo original."
+          ]
+        },
+        {
+          "id": "ui",
+          "titulo": "UI personalizada",
+          "texto": "Moderna e temática, pensada para o dia a dia no jogo.",
+          "itens": [
+            "<strong>Barra de skills estendida.</strong>",
+            "<strong>Painéis</strong> de inventário, personagem, habilidades, clã e equipe.",
+            "<strong>HP, MP, EXP e chi</strong> redesenhados e <strong>menu de grupo</strong> com ícones de classe modernos."
+          ]
+        },
+        {
+          "id": "telas",
+          "titulo": "18 telas de carregamento",
+          "texto": "Artes exclusivas com a identidade do clã, em 4:3, 5:4 e 16:9.",
+          "itens": []
+        }
+      ],
+      "abas": [
+        {
+          "id": "interface",
+          "titulo": "Minimapa e visual da interface",
+          "texto": "Minimapa original, compacto ou grande, com prévia na resolução do seu jogo, e o visual de cada painel: fundos, imagem do grupo, HP e MP e ícones de chi.",
+          "previas": [
+            {
+              "nome": "original",
+              "legenda": "Original"
+            },
+            {
+              "nome": "compacto",
+              "legenda": "Compacto"
+            },
+            {
+              "nome": "grande",
+              "legenda": "Grande"
+            }
+          ],
+          "cobre": {
+            "minimapa": [
+              "original",
+              "compacto",
+              "grande"
+            ],
+            "fundo_equipe": [
+              "original",
+              "tinta",
+              "sombra"
+            ],
+            "fundo_inventario": [
+              "original",
+              "tinta",
+              "sombra"
+            ],
+            "fundo_personagem": [
+              "original",
+              "tinta",
+              "sombra"
+            ],
+            "fundo_habilidades": [
+              "original",
+              "tinta",
+              "sombra"
+            ],
+            "fundo_cla": [
+              "original",
+              "tinta",
+              "sombra"
+            ],
+            "grupo": [
+              "torii",
+              "katanas",
+              "dragao",
+              "nenhuma"
+            ],
+            "status": [
+              "original",
+              "yakuza",
+              "serpente"
+            ],
+            "chi": [
+              "original",
+              "chama",
+              "sakura"
+            ]
+          },
+          "comparar": [
+            {
+              "rotulo": "Minimapa",
+              "instalador": "Original, compacto ou grande",
+              "manual": "Só o compacto"
+            },
+            {
+              "rotulo": "Fundos dos painéis",
+              "instalador": "Original, Tinta ou Sombra, painel por painel",
+              "manual": "Só o Original"
+            },
+            {
+              "rotulo": "Imagem do grupo",
+              "instalador": "Torii, Katanas, Dragão ou nenhuma",
+              "manual": "Só o Torii"
+            }
+          ]
+        },
+        {
+          "id": "efeitos",
+          "titulo": "Efeitos, anéis das torres e árvores",
+          "texto": "Efeitos de atordoamento, bolhas e catapultas, os anéis das torres da TW (30 m, 35 m ou os dois) e árvores simplificadas, cada um ligado à parte.",
+          "previas": [
+            {
+              "nome": "aneis_2",
+              "legenda": "Com 2 anéis"
+            }
+          ],
+          "cobre": {
+            "gfx": [
+              "atordoamento",
+              "bolhas_sacerdote",
+              "catapulta"
+            ],
+            "aneis": [
+              "0",
+              "30",
+              "35",
+              "2"
+            ],
+            "trees": []
+          },
+          "comparar": [
+            {
+              "rotulo": "Efeitos visuais",
+              "instalador": "Você escolhe um a um",
+              "manual": "Todos juntos no <code>gfx.pck</code>, opcional"
+            },
+            {
+              "rotulo": "Anéis das torres",
+              "instalador": "Nenhum, o de 30 m, o de 35 m ou os 2",
+              "manual": "Não tem"
+            }
+          ]
+        },
+        {
+          "id": "skins",
+          "titulo": "Skins de armas",
+          "texto": "Troque o visual das suas armas, e só você vê. Use o preset ou escolha qualquer arma do seu jogo.",
+          "itens": [
+            "<strong>Preset:</strong> as três bestas endgame com visual e animação de arco, um dos pedidos mais antigos.",
+            "<strong>Modo Avançado:</strong> o visual de qualquer arma do seu jogo, entre os compatíveis, com ícones, filtros, exportar e importar."
+          ],
+          "cobre": {
+            "bestas": [
+              14891,
+              14887,
+              14892
+            ],
+            "skins_modo": [
+              "preset",
+              "avancado"
+            ],
+            "skins_avancadas": []
+          },
+          "comparar": [
+            {
+              "rotulo": "Skins de armas",
+              "instalador": "Preset das bestas ou modo Avançado (qualquer arma)",
+              "manual": "Não tem"
+            }
+          ]
+        },
+        {
+          "id": "resolucao",
+          "titulo": "Resolução sem abrir o jogo",
+          "texto": "Tamanho, janela ou tela cheia e tamanho da interface, com o jogo fechado e volta ao que era antes."
+        },
+        {
+          "id": "yokebones",
+          "titulo": "Aparências do personagem",
+          "texto": "Veja os Yokebones salvos de cada classe, exporte em <code>.ini</code> (o formato dos sites de Yokebones), importe os de outros jogadores e apague os que não quer mais, sem procurar a pasta certa."
+        },
+        {
+          "id": "tesouro",
+          "bonus": true,
+          "titulo": "Coordenada do baú pelo print",
+          "texto": "Na quest Caça ao Tesouro, recorte o mapa que ela mostra (Win+Shift+S) e cole na aba: o Configurador acha o lugar no mapa do seu jogo e mostra a coordenada do baú.",
+          "itens": [
+            "<strong>Coordenada pronta:</strong> com botão que copia no formato de cadastro (<code>161, 978</code>) e o lugar marcado no mapa colorido, com um círculo de busca.",
+            "<strong>Funciona com qualquer tamanho de interface</strong> e com ou sem o tema: o mapa usado é o do seu próprio jogo.",
+            "<strong>Só lê:</strong> não mexe em nenhum arquivo do jogo nem lê a memória dele; você entrega o print."
+          ]
+        },
+        {
+          "id": "resumo",
+          "titulo": "Mudar, reparar e desfazer",
+          "texto": "Tudo o que está instalado, num lugar só. Troque as opções, use <strong>Reparar</strong> quando o launcher trocar um arquivo e <strong>Desfazer</strong> para voltar o jogo ao que era antes.",
+          "comparar": [
+            {
+              "rotulo": "Proteção no launcher",
+              "instalador": "Automática",
+              "manual": "Editar o <code>config.ini</code> à mão"
+            },
+            {
+              "rotulo": "Depois de uma atualização do launcher",
+              "instalador": "Reparar com um clique",
+              "manual": "Copiar os arquivos de novo"
+            },
+            {
+              "rotulo": "Desfazer",
+              "instalador": "Com um clique",
+              "manual": "Repor o backup à mão"
+            }
+          ]
+        }
+      ]
+    },
+    "passos": [
+      {
+        "titulo": "Baixe e feche tudo",
+        "texto": "Baixe o instalador na seção <a href=\"#instalador\">Baixar</a>. Depois, feche o jogo e o launcher."
+      },
+      {
+        "titulo": "Abra o instalador",
+        "texto": "Se o Windows mostrar \"editor desconhecido\", confira o arquivo como explicado em <a href=\"#instalador\">Baixar</a> antes de continuar. Siga as telas até abrir o Configurador Yakuza."
+      },
+      {
+        "titulo": "Escolha e aplique",
+        "texto": "Confirme a pasta do jogo e ligue as opções que quiser: no início, o minimapa é o original e os opcionais vêm desligados. Depois, aplique."
+      },
+      {
+        "titulo": "Confira no jogo",
+        "texto": "Abra o jogo. Você deve ver as telas de carregamento Yakuza e, ao apertar <code>M</code>, os world bosses marcados no mapa. Para mudar, reparar ou desfazer, abra o Configurador Yakuza de novo."
+      }
+    ],
+    "problemas": [
+      {
+        "pergunta": "Instalei pelo instalador e algo sumiu depois de uma atualização. E agora?",
+        "resposta": "Feche o jogo e o launcher, abra o Configurador Yakuza e use <strong>Reparar</strong>: ele repõe só o que o launcher trocou."
+      },
+      {
+        "pergunta": "As skins de armas sumiram depois de uma atualização.",
+        "resposta": "O servidor ou o launcher trocou o <code>elements.data</code>. Feche o jogo, abra o Configurador Yakuza e use <strong>Reparar</strong>: ele aplica as skins de novo no arquivo novo."
+      },
+      {
+        "pergunta": "As torres aparecem como ERR.",
+        "resposta": "O launcher repôs só uma parte dos arquivos dos anéis. Feche o jogo e use <strong>Reparar</strong> no Configurador Yakuza."
+      },
+      {
+        "pergunta": "O instalador diz que não dá para aplicar os anéis ou as skins.",
+        "resposta": "O servidor mudou as torres ou as armas desde a última versão. Desligue essa opção para instalar o resto, ou espere a próxima versão da interface."
+      },
+      {
+        "pergunta": "Posso usar o instalador por cima dos arquivos avulsos?",
+        "resposta": "Pode. Ele reconhece a interface instalada com os arquivos avulsos. Ao desfazer, o jogo volta a ela; para o original do servidor, use o reparo do launcher."
+      }
+    ],
+    "links": [
+      {
+        "servico": "Pixeldrain",
+        "url": "",
+        "sha256": ""
+      },
+      {
+        "servico": "Mega",
+        "url": "",
+        "sha256": ""
+      }
+    ],
+    "skins_grupos": {
+      "209>96": "Bestas com animação de arco"
+    }
+  },
+  "ao_publicar": {
+    "features": [
+      {
+        "de": "<strong>Minimapa 1,8× maior</strong> que o original, com as direções N, S, L e O em vermelho, fáceis de ler e girando junto com o mapa.",
+        "para": "<strong>Minimapa compacto</strong>, um meio-termo entre o original e o grande, com as direções N, S, L e O em vermelho, fáceis de ler e girando junto com o mapa."
+      }
+    ]
+  }
+}

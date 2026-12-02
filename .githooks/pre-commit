@@ -1,0 +1,3 @@
+#!/bin/sh
+# Conferidor do repositório público (ferramentas_repo/conferir.py). Ativado por: git config core.hooksPath .githooks
+exec python ferramentas_repo/conferir.py

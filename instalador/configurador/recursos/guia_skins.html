@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>Guia das skins: modo Avançado</title>
+<style>
+  html { background: #140D0D; }
+  body { margin: 0; padding: 18px 22px 28px; background: #140D0D; color: #E8E0D0; font: 14px/1.55 "Segoe UI", Arial, sans-serif; max-width: 860px; }
+  h1 { color: #FFFFFF; font-size: 21px; margin: 0 0 4px; }
+  h2 { color: #F5E8C8; font-size: 16px; margin: 22px 0 6px; border-bottom: 1px solid #4A1C1F; padding-bottom: 4px; }
+  p, li { margin: 0 0 7px; }
+  ol, ul { padding-left: 22px; margin: 0 0 8px; }
+  .nota { color: #B8AD98; font-size: 13px; }
+  .aviso { background: #1F1414; border-left: 3px solid #E8B04A; padding: 9px 12px; margin: 10px 0 4px; }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0 6px; font-size: 13px; }
+  th, td { border: 1px solid #4A1C1F; padding: 5px 8px; text-align: left; vertical-align: top; }
+  th { background: #1F1414; color: #F5E8C8; font-weight: 600; }
+  td.n { text-align: right; white-space: nowrap; }
+  .ok { color: #7CC47F; font-weight: 600; }
+  .meio { color: #E8B04A; font-weight: 600; }
+  .nao { color: #F51F29; font-weight: 600; }
+  b { color: #FFFFFF; font-weight: 600; }
+</style>
+</head>
+<body>
+<h1>Guia das skins: modo Avançado</h1>
+<p class="nota">Configurador Yakuza · The Classic PW 1.2.6</p>
+
+<div class="aviso">A lista do modo Avançado vem das armas e skins que existem no seu jogo. A maioria não foi testada e pode
+ficar com aparência ou animação estranha. Qualquer troca se desfaz: é só removê-la da lista ou voltar ao Preset e aplicar.</div>
+
+<h2>1. O que é uma troca</h2>
+<p>Uma troca põe o <b>visual</b> de uma arma (comum ou de moda) numa <b>arma alvo</b> que você usa. Só a aparência muda:
+atributos, nível, projétil e tudo o que a arma faz continuam iguais. A troca vale só no seu jogo: os outros jogadores
+continuam vendo a arma original.</p>
+
+<h2>2. Passo a passo</h2>
+<ol>
+  <li>Em <b>Skins</b>, escolha <b>Avançado</b>. As bestas do Preset deixam de valer; se quiser mantê-las, use
+      <b>Começar com as bestas do preset</b>.</li>
+  <li>Clique em <b>+ Nova troca</b> e escolha a <b>arma alvo</b>. Dá para filtrar por grupo, tipo e nível mínimo, ou buscar
+      pelo nome ou pelo id.</li>
+  <li>Escolha o <b>visual</b>. Só aparecem os visuais compatíveis com a arma alvo (veja os selos abaixo).</li>
+  <li>Se quiser, ligue as opções da troca (animação, ícone e modelo no chão) e clique em <b>Salvar troca</b>.</li>
+  <li>Repita para outras armas e clique em <b>Aplicar</b> com o jogo fechado.</li>
+  <li>Abra o jogo e confira. Não gostou? Remova a troca e aplique de novo.</li>
+</ol>
+
+<h2>3. Grupos e tipos (subtipos) de arma</h2>
+<p>Cada arma tem um <b>grupo</b> (o tipo maior, como Longo Alcance ou Magia) e um <b>tipo</b> dentro dele (Arco, Besta,
+Roda…). A animação do personagem depende do tipo: o jogo registra para cada tipo uma <b>animação</b> (uma mão, haste longa,
+arco…). As armas de moda guardam a animação para a qual foram feitas, e é ela que decide em quais grupos a skin serve.</p>
+<p>A tabela abaixo vem do seu jogo. Só aparecem os grupos usados pelas classes da 1.2.6; armas de classes que a 1.2.6 não
+tem (adagas, orbes, sabres, foices e chicotes) e itens que não são armas de verdade ficam de fora. O jogo não proíbe outras
+combinações: a coluna diz as classes que normalmente usam cada grupo.</p>
+{{TABELA}}
+
+<h2>4. Selos e animação</h2>
+<table>
+  <tr><th>Selo</th><th>Quando aparece</th><th>O que esperar</th></tr>
+  <tr><td class="ok">✔ mesmo tipo</td><td>Arma comum do mesmo tipo do alvo (arco em arco).</td><td>O visual encaixa sem mudar a animação.</td></tr>
+  <tr><td class="ok">✔ mesma animação</td><td>Arma de moda feita para a animação do alvo (moda de arco num arco, moda de haste longa num cajado de mago).</td><td>A skin foi feita para esse tipo de animação.</td></tr>
+  <tr><td class="meio">⚠ mesmo grupo</td><td>Outro tipo do mesmo grupo (arco numa besta, espada mágica numa roda).</td><td>A animação continua a do alvo: uma besta segurando um arco, por exemplo. Ligue a animação da skin para usar a do outro tipo.</td></tr>
+  <tr><td class="nao">✖ outro grupo</td><td>Grupos diferentes (espada numa besta).</td><td>Bloqueado: nem aparece na lista.</td></tr>
+</table>
+<p><b>Animação da skin (experimental):</b> troca o tipo da arma alvo para o tipo do visual, dentro do mesmo grupo (por
+exemplo, Besta vira Arco). O personagem passa a usar a animação do outro tipo. Projétil e atributos não mudam. Só aparece
+quando a animação é diferente.</p>
+
+<h2>5. Ícone e modelo no chão</h2>
+<ul>
+  <li><b>Ícone da skin no inventário:</b> a arma alvo passa a mostrar o ícone do visual. Desligado, o ícone continua o da
+      arma.</li>
+  <li><b>Modelo no chão:</b> é o que aparece quando a arma cai no chão. Por padrão vai o do visual; as armas de moda usam o
+      saco genérico de moda. Ligue <b>Manter o modelo da arma no chão</b> para ficar com o original.</li>
+</ul>
+
+<h2>6. O que pode ficar estranho</h2>
+<ul>
+  <li><b>Uma mão em tipo duplo:</b> uma espada de uma mão em espadas duplas aparece repetida nas duas mãos.</li>
+  <li><b>Tamanho diferente:</b> um machado de haste longa em machados duplos vira dois machados grandes; um modelo comprido
+      numa arma curta pode atravessar o personagem.</li>
+  <li><b>Mesmo nome, grupos diferentes:</b> o Cajado de Acha (guerreiro) e o Cajado de Magia são tipos diferentes; o selo
+      mostra o que acontece.</li>
+  <li><b>Skins temáticas</b> (comida, instrumentos, guarda-chuva, ferramentas): a animação própria delas não vai junto, e a
+      skin aparece segurada como a arma.</li>
+  <li><b>Efeitos:</b> brilhos e partículas do modelo podem sobrar ou faltar em outra animação.</li>
+</ul>
+<p><b>O que não acontece:</b> o Configurador confere tudo antes de gravar. Ele não aceita modelo que não existe nos
+pacotes do jogo (arma invisível), caminho grande demais, visual de outro grupo, arma de moda como alvo nem gravar com o jogo
+aberto. Se algo não bater, nada é gravado.</p>
+
+<h2>7. Desfazer, atualizações, exportar e importar</h2>
+<ul>
+  <li><b>Desfazer:</b> remova a troca e aplique, volte ao Preset, ou use <b>Desfazer</b> no Resumo para devolver o jogo ao que
+      era antes da instalação. A lista do Avançado continua guardada quando você volta ao Preset.</li>
+  <li><b>O servidor atualizou o jogo:</b> se uma arma da lista sumir ou mudar, a troca aparece marcada como inválida, é
+      ignorada e as outras continuam valendo.</li>
+  <li><b>Exportar:</b> grava as suas trocas num arquivo <b>.yakskins</b>, só com ids, nomes e opções, para guardar ou mandar
+      a alguém.</li>
+  <li><b>Importar:</b> abre um .yakskins (ou uma receita de skins em .json) e confere cada linha no seu jogo:
+      <span class="ok">válida</span>, <span class="meio">válida com nome diferente</span> (o id existe com outro nome) ou
+      <span class="nao">recusada</span> (com o motivo). Você escolhe somar às suas trocas ou substituí-las. Importar só muda
+      a lista: as trocas valem depois de aplicar.</li>
+</ul>
+</body>
+</html>

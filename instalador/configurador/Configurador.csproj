@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <AssemblyName>ConfiguradorYakuza</AssemblyName>
+    <RootNamespace>ConfiguradorYakuza</RootNamespace>
+    <AssemblyTitle>Configurador Yakuza</AssemblyTitle>
+    <Product>Interface Yakuza</Product>
+    <Company>Interface Yakuza</Company>
+    <Description>Configurador da Interface Yakuza para o The Classic PW 1.2.6</Description>
+    <Copyright>Interface Yakuza</Copyright>
+    <Deterministic>false</Deterministic>
+    <ApplicationIcon>recursos\icone.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <DebugType>none</DebugType>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Windows.Forms" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="recursos\lateral.jpg" />
+    <Resource Include="recursos\lateral_yokebones.jpg" />
+    <Resource Include="recursos\lateral_resolucao.jpg" />
+    <Resource Include="recursos\lateral_interface.jpg" />
+    <Resource Include="recursos\lateral_efeitos.jpg" />
+    <Resource Include="recursos\lateral_skins.jpg" />
+    <Resource Include="recursos\lateral_tesouro.jpg" />
+    <Resource Include="recursos\selo.png" />
+    <Resource Include="recursos\guia_skins.html" />
+  </ItemGroup>
+</Project>

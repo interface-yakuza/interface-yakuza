@@ -1,0 +1,77 @@
+# Lista de permissão: tudo fica de fora, menos o que é liberado abaixo.
+# entradas\ entra (pacote de dados da base, arquivos do servidor, da interface de referência, de estilo e o zip do
+# Python embutido). Ficam de fora, nesta pasta: saida\ (tudo que é gerado), distribuicao\
+# (versões publicadas) e extras\ (pasta local opcional). O conferidor (ferramentas_repo/conferir.py) confere antes de
+# cada commit.
+/*
+!/.gitignore
+!/.gitattributes
+!/.githooks/
+!/LICENSE
+!/README.md
+!/atualizar_versao.bat
+!/projeto.py
+!/ferramentas_repo/
+!/tema_yakuza/
+!/instalador/
+!/pagina_download/
+!/entradas/
+
+# entradas: tudo, menos a cópia extraída do Python embutido (a montagem a recria a partir do zip)
+/entradas/ferramentas/python_embutido/conteudo/
+# prints reais da Caça ao Tesouro (nomes de jogadores e chat): só aceitação local, nunca no repositório
+/entradas/caca_ao_tesouro/
+
+# tema_yakuza: código, receitas, documentação e a arte própria aprovada
+/tema_yakuza/*
+!/tema_yakuza/*.py
+!/tema_yakuza/*.bat
+!/tema_yakuza/*.json
+!/tema_yakuza/*.md
+!/tema_yakuza/*.csv
+!/tema_yakuza/arte/
+/tema_yakuza/arte/*
+!/tema_yakuza/arte/aprovada/
+!/tema_yakuza/arte/opcoes/
+!/tema_yakuza/torres/
+!/tema_yakuza/mapas/
+/tema_yakuza/mapas/*
+!/tema_yakuza/mapas/bosses.json
+!/tema_yakuza/mapas/coberturas/
+/tema_yakuza/mapas/coberturas/*
+!/tema_yakuza/mapas/coberturas/*.json
+!/tema_yakuza/efeitos/
+/tema_yakuza/efeitos/*
+!/tema_yakuza/efeitos/efeitos.json
+
+# instalador: código, motor, testes e o Configurador
+/instalador/*
+!/instalador/*.py
+!/instalador/*.bat
+!/instalador/*.iss
+!/instalador/*.json
+!/instalador/motor/
+!/instalador/testes/
+!/instalador/configurador/
+/instalador/configurador/bin/
+/instalador/configurador/obj/
+
+# pagina_download: fontes da página
+/pagina_download/*
+!/pagina_download/*.py
+!/pagina_download/*.html
+!/pagina_download/*.css
+!/pagina_download/*.js
+!/pagina_download/*.json
+!/pagina_download/*.md
+!/pagina_download/fonte/
+# animações das abas do Configurador (prints_configurador.ps1) e o manifesto: a montagem do site exige
+!/pagina_download/prints/
+
+# em qualquer pasta liberada
+__pycache__/
+*.pyc
+*.tmp
+*.novo
+*.local.*
+local.json

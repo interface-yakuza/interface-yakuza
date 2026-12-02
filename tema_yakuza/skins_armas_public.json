@@ -1,0 +1,26 @@
+{
+  "nota": "Receita PÚBLICA de skins de armas (mesmo formato do skins_armas.json): usada só no elements.data público (distribuicao\\<versão>\\elements.data, desde a v1.0.0). Contém as skins que podem ser públicas; a ★Roda do Rei Entrópico (14920) e o ★Cajado da Proteção Divina (14922) ficam só no skins_armas.json (distribuição com extras e jogo). Ao mudar uma skin que está nas duas, edite os dois arquivos.",
+  "skins": [
+    {
+      "alvo": 14891,
+      "nome_alvo": "★Alma Estilhaçada",
+      "origem": 62392,
+      "subtipo": "Arco",
+      "nota": "Besta nv 99 com o visual do Arco: Andrômeda (moda GalaxyBow) e animação de arco; igual ao elements.data recebido em 03/11/2026"
+    },
+    {
+      "alvo": 14887,
+      "nome_alvo": "★Supernova",
+      "origem": 61706,
+      "subtipo": "Arco",
+      "nota": "Besta Supernova com o visual do Arco da Águia Branca (moda, illusion/airbornbow, 15 efeitos) e animação de arco (trocado em 08/11/2026; antes: 60915 Startdust Crusaders)"
+    },
+    {
+      "alvo": 14892,
+      "nome_alvo": "★★Trovão Celestial",
+      "origem": 61710,
+      "subtipo": "Arco",
+      "nota": "Besta Trovão Celestial com o visual do Arco do Comensal da Morte (moda, illusion/deatheaterbow, 31 efeitos) e animação de arco (08/11/2026)"
+    }
+  ]
+}

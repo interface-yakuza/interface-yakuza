@@ -1,0 +1,10 @@
+{
+  "slot": "cla_clean",
+  "versao": 12,
+  "variante": "sacerdotisa_asas_fiel",
+  "provedor": "openai",
+  "modelo": "gpt-image-2",
+  "tamanho": "1536x1024",
+  "prompt": "Edit the attached image and keep it exactly the same: same priestess, face, white hair, robe, ornate staff, sakura branch, ink waves, composition, colors, brightness, line work and ink texture. Change only the wings: The two wings must clearly grow out of her own back, attached behind her shoulder blades: the wing roots are visible just behind and above her shoulders, partly overlapping her hair and shoulders, and both wings spread outward from there symmetrically, connected to her body, not floating behind her and not a separate background shape. Keep the same white feathers, size and muted pale grey tone.\n\nAbsolutely no text, no letters, no kanji, no numbers, no signatures, no watermarks, no logos. No characters from existing franchises (no anime characters, no characters or logos from the Sega 'Yakuza' games, no esports team logos). No demons, no oni, no hannya, no monsters, no horned creatures, no horned helmets, no fierce or demonic masks, no masks used as decoration. No green, blue, yellow or purple tones.",
+  "data": "2026-11-27T01:27:08"
+}

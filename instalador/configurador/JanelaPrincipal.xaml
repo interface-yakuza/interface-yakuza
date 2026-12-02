@@ -1,0 +1,633 @@
+﻿<Window x:Class="ConfiguradorYakuza.JanelaPrincipal"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:ConfiguradorYakuza"
+        Title="Configurador Yakuza" Width="1000" Height="690" MinWidth="820" MinHeight="560"
+        WindowStartupLocation="CenterScreen" Background="{StaticResource Preto}" Foreground="{StaticResource Texto}"
+        FontFamily="Segoe UI" FontSize="14" UseLayoutRounding="True" PreviewKeyDown="Janela_PreviewKeyDown">
+  <Grid x:Name="Raiz" Background="{StaticResource Preto}">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="250"/>
+      <ColumnDefinition Width="*"/>
+    </Grid.ColumnDefinitions>
+
+    <!-- Faixa lateral -->
+    <Grid Grid.Column="0" ClipToBounds="True">
+      <Image x:Name="ImgLateral" Source="recursos/lateral.jpg" Stretch="UniformToFill" HorizontalAlignment="Center" VerticalAlignment="Top"/>
+      <Rectangle>
+        <Rectangle.Fill>
+          <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#00050404" Offset="0.45"/>
+            <GradientStop Color="#FF050404" Offset="0.86"/>
+          </LinearGradientBrush>
+        </Rectangle.Fill>
+      </Rectangle>
+      <StackPanel VerticalAlignment="Bottom" Margin="20,0,16,20">
+        <Image Source="recursos/selo.png" Width="58" Height="58" HorizontalAlignment="Left" Margin="0,0,0,8"
+               RenderOptions.BitmapScalingMode="HighQuality"/>
+        <TextBlock Text="Interface Yakuza" Foreground="White" FontSize="22" FontWeight="Bold"/>
+        <TextBlock Text="The Classic PW 1.2.6" Foreground="{StaticResource Creme}" FontSize="13"/>
+        <TextBlock x:Name="TxtVersao" Style="{StaticResource Nota}" Margin="0,4,0,0"/>
+      </StackPanel>
+    </Grid>
+    <Rectangle Grid.Column="0" Width="1" HorizontalAlignment="Right" Fill="{StaticResource Linha}"/>
+
+    <DockPanel Grid.Column="1" Margin="32,26,32,22">
+    <!-- Aviso de versão nova -->
+    <Border x:Name="BrdVersao" DockPanel.Dock="Top" Visibility="Collapsed" Background="{StaticResource PainelClaro}"
+            BorderBrush="{StaticResource Creme}" BorderThickness="1" Padding="16,12" Margin="0,0,0,18"
+            AutomationProperties.LiveSetting="Polite">
+      <Grid>
+        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+        <StackPanel VerticalAlignment="Center">
+          <TextBlock x:Name="TxtVersaoNova" Foreground="White" FontWeight="Bold" FontSize="15"/>
+          <StackPanel x:Name="PnlNovidades" Margin="0,3,0,0"/>
+        </StackPanel>
+        <Button x:Name="BtnVersaoNova" Grid.Column="1" Content="Abrir a página" Style="{StaticResource Principal}" Margin="16,0,0,0"
+                VerticalAlignment="Center" Click="BtnVersaoNova_Click"/>
+      </Grid>
+    </Border>
+    <Grid>
+
+      <!-- Carregando -->
+      <StackPanel x:Name="PagCarregando" VerticalAlignment="Center">
+        <TextBlock x:Name="TxtCarregando" Text="Abrindo…" FontSize="16" HorizontalAlignment="Center"/>
+      </StackPanel>
+
+      <!-- Pasta do jogo -->
+      <DockPanel x:Name="PagPasta" Visibility="Collapsed">
+        <StackPanel DockPanel.Dock="Top">
+          <TextBlock Text="Onde está o jogo?" Style="{StaticResource Titulo}"/>
+          <TextBlock Text="Escolha a pasta do The Classic PW 1.2.6. Nada é alterado nesta etapa."/>
+          <Grid Margin="0,16,0,0">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <TextBox x:Name="TxtPasta" AutomationProperties.Name="Pasta do jogo" TextChanged="TxtPasta_TextChanged"/>
+            <Button x:Name="BtnProcurar" Grid.Column="1" Content="Procurar…" Style="{StaticResource Secundario}" Margin="10,0,0,0"
+                    Click="BtnProcurar_Click"/>
+          </Grid>
+          <StackPanel x:Name="PnlEncontradas" Margin="0,4,0,0"/>
+          <Button x:Name="BtnConferir" Content="Conferir pasta" Style="{StaticResource Secundario}" HorizontalAlignment="Left"
+                  Margin="0,12,0,0" Click="BtnConferir_Click"/>
+        </StackPanel>
+        <DockPanel DockPanel.Dock="Bottom" LastChildFill="False">
+          <Button x:Name="BtnPastaContinuar" DockPanel.Dock="Right" Content="Continuar" Style="{StaticResource Principal}"
+                  IsEnabled="False" Click="BtnPastaContinuar_Click"/>
+        </DockPanel>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,16,0,12">
+          <StackPanel x:Name="PnlConferencia" AutomationProperties.LiveSetting="Polite"/>
+        </ScrollViewer>
+      </DockPanel>
+
+      <!-- Aplicando -->
+      <StackPanel x:Name="PagAplicando" Visibility="Collapsed" VerticalAlignment="Center">
+        <TextBlock x:Name="TxtAplicando" Text="Instalando" Style="{StaticResource Titulo}" HorizontalAlignment="Center"/>
+        <TextBlock x:Name="TxtArquivo" HorizontalAlignment="Center" Margin="0,4,0,14"/>
+        <ProgressBar x:Name="Barra" Height="12" Maximum="100" Foreground="{StaticResource Vermelho}" Background="{StaticResource PainelClaro}"
+                     BorderThickness="0" AutomationProperties.Name="Progresso"/>
+        <TextBlock Text="Não abra o jogo nem o launcher até terminar. Se a energia cair, abra o Configurador de novo: o jogo volta ao estado anterior."
+                   Style="{StaticResource Nota}" TextAlignment="Center" Margin="0,16,0,0"/>
+      </StackPanel>
+
+      <!-- Resultado -->
+      <DockPanel x:Name="PagResultado" Visibility="Collapsed">
+        <TextBlock x:Name="TxtResTitulo" DockPanel.Dock="Top" Style="{StaticResource Titulo}" AutomationProperties.LiveSetting="Assertive"/>
+        <DockPanel DockPanel.Dock="Bottom" LastChildFill="False" Margin="0,14,0,0">
+          <Button x:Name="BtnResVoltar" DockPanel.Dock="Left" Content="Voltar" Style="{StaticResource Secundario}" Click="BtnResVoltar_Click"/>
+          <Button x:Name="BtnResFechar" DockPanel.Dock="Right" Content="Fechar" Style="{StaticResource Principal}" Click="BtnFechar_Click"/>
+        </DockPanel>
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+          <StackPanel x:Name="PnlResultado" Margin="0,8,0,0"/>
+        </ScrollViewer>
+      </DockPanel>
+
+      <!-- Painel: Resumo | Interface | Efeitos | Skins | Resolução | Yokebones (também é a tela da primeira instalação) -->
+      <DockPanel x:Name="PagPainel" Visibility="Collapsed">
+        <StackPanel DockPanel.Dock="Top">
+          <TextBlock x:Name="TxtPainelTitulo" Text="Sua interface" Style="{StaticResource Titulo}"/>
+          <TextBlock x:Name="TxtPainelPasta" FontSize="13" Foreground="{StaticResource Creme}" TextTrimming="CharacterEllipsis"
+                     TextWrapping="NoWrap" Margin="0,-2,0,6"/>
+          <Grid Margin="0,4,0,12">
+            <Rectangle Height="1" VerticalAlignment="Bottom" Fill="{StaticResource Linha}"/>
+            <!-- uma linha só; com abas demais (as das extensões ficam por último), a barra rola para o lado. A folga de
+                 12 em cima (compensada na margem) deixa o selo "bônus"/"extensão" dentro da área visível -->
+            <ScrollViewer x:Name="SvAbas" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled"
+                          Margin="0,-12,0,0" PreviewMouseWheel="SvAbas_PreviewMouseWheel" Focusable="False">
+              <ScrollViewer.Resources>
+                <Style TargetType="ScrollBar">
+                  <Setter Property="Height" Value="5"/>
+                  <Setter Property="MinHeight" Value="5"/>
+                  <Setter Property="Template">
+                    <Setter.Value>
+                      <ControlTemplate TargetType="ScrollBar">
+                        <Grid Background="Transparent">
+                          <Track x:Name="PART_Track" Orientation="Horizontal">
+                            <Track.DecreaseRepeatButton><RepeatButton Command="ScrollBar.PageLeftCommand" Style="{StaticResource BarraInvisivel}"/></Track.DecreaseRepeatButton>
+                            <Track.IncreaseRepeatButton><RepeatButton Command="ScrollBar.PageRightCommand" Style="{StaticResource BarraInvisivel}"/></Track.IncreaseRepeatButton>
+                            <Track.Thumb>
+                              <Thumb>
+                                <Thumb.Template>
+                                  <ControlTemplate TargetType="Thumb"><Border Background="#7A6A5C" CornerRadius="2"/></ControlTemplate>
+                                </Thumb.Template>
+                              </Thumb>
+                            </Track.Thumb>
+                          </Track>
+                        </Grid>
+                      </ControlTemplate>
+                    </Setter.Value>
+                  </Setter>
+                </Style>
+              </ScrollViewer.Resources>
+            <StackPanel x:Name="PnlAbas" Orientation="Horizontal" Margin="0,12,0,0">
+              <RadioButton x:Name="AbaResumo" Content="Resumo" GroupName="Aba" Style="{StaticResource Aba}" IsChecked="True" Checked="Aba_Checked"/>
+              <RadioButton x:Name="AbaInterface" Content="Interface" GroupName="Aba" Style="{StaticResource Aba}" Checked="Aba_Checked"/>
+              <RadioButton x:Name="AbaEfeitos" Content="Efeitos" GroupName="Aba" Style="{StaticResource Aba}" Checked="Aba_Checked"/>
+              <RadioButton x:Name="AbaSkins" Content="Skins" GroupName="Aba" Style="{StaticResource Aba}" Checked="Aba_Checked"/>
+              <RadioButton x:Name="AbaResolucao" Content="Resolução" GroupName="Aba" Style="{StaticResource Aba}" Checked="Aba_Checked" ToolTipService.ShowOnDisabled="True"/>
+              <RadioButton x:Name="AbaYokebones" Content="Yokebones" GroupName="Aba" Style="{StaticResource Aba}" Checked="Aba_Checked" ToolTipService.ShowOnDisabled="True"/>
+              <!-- "bônus": a Caça ao Tesouro não é configuração da interface; o rótulo fica por cima, sem mudar a altura da aba -->
+              <RadioButton x:Name="AbaTesouro" GroupName="Aba" Style="{StaticResource Aba}" Checked="Aba_Checked" ToolTipService.ShowOnDisabled="True"
+                           AutomationProperties.Name="Caça ao Tesouro (bônus)">
+                <Grid>
+                  <TextBlock Text="Caça ao Tesouro"/>
+                  <!-- Canvas não recorta o que desenha fora de si (a margem negativa sumia depois de reinstalar) -->
+                  <Canvas HorizontalAlignment="Right" VerticalAlignment="Top" IsHitTestVisible="False">
+                    <TextBlock Text="bônus" FontSize="10" FontWeight="Normal" Foreground="{StaticResource Vermelho}" Opacity="0.9"
+                               Canvas.Right="-2" Canvas.Top="-12"/>
+                  </Canvas>
+                </Grid>
+              </RadioButton>
+            </StackPanel>
+            </ScrollViewer>
+          </Grid>
+        </StackPanel>
+        <StackPanel DockPanel.Dock="Bottom">
+          <!-- mudanças das abas Interface, Efeitos e Skins: aplicadas de uma vez -->
+          <Border x:Name="BrdMudancas" Visibility="Collapsed" Background="{StaticResource PainelClaro}" BorderBrush="#E8B04A"
+                  BorderThickness="1" Padding="14,10" Margin="0,12,0,0" AutomationProperties.LiveSetting="Polite">
+            <DockPanel>
+              <Button x:Name="BtnAplicar" DockPanel.Dock="Right" Content="Aplicar" Style="{StaticResource Principal}" Margin="10,0,0,0"
+                      Click="BtnAplicar_Click"/>
+              <Button x:Name="BtnDescartar" DockPanel.Dock="Right" Content="Descartar" Style="{StaticResource Secundario}" Click="BtnDescartar_Click"/>
+              <TextBlock x:Name="TxtMudancas" FontSize="13" VerticalAlignment="Center" TextWrapping="Wrap"/>
+            </DockPanel>
+          </Border>
+          <DockPanel x:Name="PnlRodape" LastChildFill="False" Margin="0,14,0,0">
+            <Button x:Name="BtnOutraPasta" DockPanel.Dock="Left" Content="Outra pasta do jogo" Style="{StaticResource Secundario}" Click="BtnOutraPasta_Click"/>
+            <Button DockPanel.Dock="Right" Content="Fechar" Style="{StaticResource Secundario}" Click="BtnFechar_Click"/>
+          </DockPanel>
+          <DockPanel x:Name="PnlRodapeInst" Visibility="Collapsed" Margin="0,14,0,0">
+            <Button x:Name="BtnPassoVoltar" DockPanel.Dock="Left" Content="Voltar" Style="{StaticResource Secundario}" Click="BtnPassoVoltar_Click"/>
+            <Button x:Name="BtnProximo" DockPanel.Dock="Right" Content="Próximo" Style="{StaticResource Principal}" Click="BtnProximo_Click"/>
+            <TextBlock x:Name="TxtPasso" Style="{StaticResource Nota}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          </DockPanel>
+        </StackPanel>
+        <Grid>
+          <!-- Aba Resumo -->
+          <ScrollViewer x:Name="SvResumo" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="0,0,10,0">
+              <StackPanel x:Name="PnlAvisos"/>
+              <Border Background="{StaticResource Painel}" BorderBrush="{StaticResource Linha}" BorderThickness="1" Padding="18,10">
+                <StackPanel x:Name="PnlOpcoesAtuais"/>
+              </Border>
+              <!-- extensões: arquivos .yakext assinados pelo autor da interface -->
+              <TextBlock Text="Extensões" Style="{StaticResource Secao}"/>
+              <Border Background="{StaticResource Painel}" BorderBrush="{StaticResource Linha}" BorderThickness="1" Padding="18,10">
+                <StackPanel>
+                  <StackPanel x:Name="PnlExtensoes"/>
+                  <DockPanel Margin="0,6,0,0">
+                    <Button x:Name="BtnImportarExtensao" DockPanel.Dock="Right" Content="Importar extensão…" Style="{StaticResource Secundario}"
+                            Click="BtnImportarExtensao_Click" AutomationProperties.AutomationId="BtnImportarExtensao"/>
+                    <TextBlock Style="{StaticResource Nota}" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,12,0"
+                               Text="Recursos extras em arquivo .yakext, assinados pelo autor da interface. Importar não muda o jogo: ligue o recurso na aba e aplique."/>
+                  </DockPanel>
+                </StackPanel>
+              </Border>
+              <WrapPanel Margin="0,16,0,0">
+                <Button x:Name="BtnReparar" Content="Reparar" Style="{StaticResource Secundario}" Margin="0,0,10,10" Click="BtnReparar_Click"/>
+                <Button x:Name="BtnDesfazer" Content="Desfazer tudo" Style="{StaticResource Secundario}" Margin="0,0,10,10" Click="BtnDesfazer_Click"/>
+              </WrapPanel>
+              <TextBlock Style="{StaticResource Nota}" Text="Reparar reaplica o que o launcher trocou. Desfazer devolve os arquivos do jogo ao que eram antes da instalação."/>
+              <TextBlock Text="Atualizações" Style="{StaticResource Secao}" Margin="0,18,0,6"/>
+              <StackPanel x:Name="PnlAtualizacao" AutomationProperties.Name="Atualizações">
+                <RadioButton x:Name="RbAtualizarAuto" GroupName="Atualizacao" Margin="0,0,0,6" Click="RbAtualizacao_Click">
+                  <StackPanel>
+                    <TextBlock Text="Atualizar automaticamente"/>
+                    <TextBlock Text="Baixa a versão nova do GitHub, confere a assinatura e instala ao reabrir. O jogo só muda quando você aplicar." Style="{StaticResource Nota}"/>
+                  </StackPanel>
+                </RadioButton>
+                <RadioButton x:Name="RbAtualizarAvisar" GroupName="Atualizacao" Margin="0,0,0,6" Click="RbAtualizacao_Click">
+                  <StackPanel>
+                    <TextBlock Text="Só avisar quando houver versão nova"/>
+                    <TextBlock Text="Consulta o site da interface ao abrir. Não envia dados e não baixa nada." Style="{StaticResource Nota}"/>
+                  </StackPanel>
+                </RadioButton>
+                <RadioButton x:Name="RbAtualizarNao" GroupName="Atualizacao" Click="RbAtualizacao_Click">
+                  <StackPanel>
+                    <TextBlock Text="Não verificar"/>
+                    <TextBlock Text="Nenhum acesso à internet." Style="{StaticResource Nota}"/>
+                  </StackPanel>
+                </RadioButton>
+                <TextBlock x:Name="TxtAtualizacaoNota" Style="{StaticResource Nota}" Visibility="Collapsed" Margin="0,6,0,0"
+                           Text="A atualização automática está desligada no momento: o Configurador só avisa quando há versão nova."/>
+              </StackPanel>
+            </StackPanel>
+          </ScrollViewer>
+
+          <!-- Aba Interface: minimapa, fundos dos painéis e imagem do grupo -->
+          <ScrollViewer x:Name="SvOpcoes" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
+            <StackPanel Margin="0,0,10,0">
+              <TextBlock Text="Tamanho do minimapa" Style="{StaticResource Secao}" Margin="0,2,0,6"/>
+              <UniformGrid x:Name="GrdTamanhos" Rows="1" HorizontalAlignment="Stretch">
+                <RadioButton x:Name="RadOriginal" Content="Original" Tag="original" GroupName="Mapa" Margin="0,0,8,0" Checked="Tamanho_Checked"/>
+                <RadioButton x:Name="RadCompacto" Content="Compacto" Tag="compacto" GroupName="Mapa" Margin="0,0,8,0" Checked="Tamanho_Checked"/>
+                <RadioButton x:Name="RadGrande" Content="Grande" Tag="grande" GroupName="Mapa" Checked="Tamanho_Checked"/>
+              </UniformGrid>
+              <Button x:Name="BtnAmpliarPrevia" Style="{StaticResource Ampliavel}" Margin="0,10,0,0" Click="BtnAmpliar_Click"
+                      Tag="{Binding ElementName=VbPrevia}" AutomationProperties.Name="Ampliar a prévia do minimapa">
+                <Border BorderBrush="{StaticResource Linha}" BorderThickness="1" HorizontalAlignment="Stretch">
+                  <Viewbox x:Name="VbPrevia" Stretch="Uniform" MaxHeight="215" AutomationProperties.Name="Prévia do minimapa">
+                    <Canvas x:Name="CvPrevia" ClipToBounds="True">
+                      <Image x:Name="ImgPrevia" RenderOptions.BitmapScalingMode="HighQuality"/>
+                    </Canvas>
+                  </Viewbox>
+                </Border>
+              </Button>
+              <TextBlock x:Name="TxtPrevia" Style="{StaticResource Nota}" Margin="0,6,0,0"/>
+              <StackPanel x:Name="PnlSecaoVisual">
+                <TextBlock Text="Fundos dos painéis" Style="{StaticResource Secao}"/>
+                <TextBlock Style="{StaticResource Nota}" Margin="0,0,0,4"
+                           Text="Original é o fundo Yakuza de hoje. Tinta e Sombra são mais limpos, para quem prefere enxergar melhor os itens."/>
+                <StackPanel x:Name="PnlFundos"/>
+                <TextBlock Text="Imagem do grupo" Style="{StaticResource Secao}"/>
+                <WrapPanel x:Name="PnlGrupo"/>
+                <StackPanel x:Name="PnlSecaoStatus">
+                  <TextBlock Text="Imagem do HP e MP" Style="{StaticResource Secao}"/>
+                  <TextBlock Style="{StaticResource Nota}" Margin="0,0,0,4" Text="A faixa embaixo das barras de HP e MP do seu personagem."/>
+                  <WrapPanel x:Name="PnlStatus"/>
+                </StackPanel>
+                <StackPanel x:Name="PnlSecaoChi">
+                  <TextBlock Text="Ícones de chi" Style="{StaticResource Secao}"/>
+                  <TextBlock Style="{StaticResource Nota}" Margin="0,0,0,4" Text="Aceso e apagado, ao lado do HP e MP."/>
+                  <WrapPanel x:Name="PnlChi"/>
+                </StackPanel>
+              </StackPanel>
+              <!-- recursos das extensões importadas com "aba": "interface" -->
+              <StackPanel x:Name="PnlExtInterface"/>
+            </StackPanel>
+          </ScrollViewer>
+
+          <!-- Abas das extensões (formato 2): criadas a partir do manifesto, entre Skins e Resolução -->
+          <Grid x:Name="GrdAbasExt"/>
+
+          <!-- Aba Efeitos: efeitos visuais, anéis das torres e cenário -->
+          <ScrollViewer x:Name="SvEfeitos" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
+            <StackPanel Margin="0,0,10,0">
+              <TextBlock Text="Efeitos visuais" Style="{StaticResource Secao}" Margin="0,2,0,6"/>
+              <StackPanel x:Name="PnlEfeitos"/>
+              <StackPanel x:Name="PnlAneis">
+                <TextBlock Text="Anéis das torres (Guerra Territorial)" Style="{StaticResource Secao}"/>
+                <UniformGrid Rows="1">
+                  <RadioButton x:Name="RadAneis0" Content="Nenhum" Tag="0" GroupName="Aneis" Margin="0,0,8,0" Checked="Aneis_Checked"/>
+                  <RadioButton x:Name="RadAneis30" Content="30 m" Tag="30" GroupName="Aneis" Margin="0,0,8,0" Checked="Aneis_Checked"/>
+                  <RadioButton x:Name="RadAneis35" Content="35 m" Tag="35" GroupName="Aneis" Margin="0,0,8,0" Checked="Aneis_Checked"/>
+                  <RadioButton x:Name="RadAneis2" Content="Os dois" Tag="2" GroupName="Aneis" Checked="Aneis_Checked"/>
+                </UniformGrid>
+                <Button x:Name="BtnAmpliarAneis" Style="{StaticResource Ampliavel}" Margin="0,10,0,0" Click="BtnAmpliar_Click"
+                        Tag="{Binding ElementName=ImgAneis}" AutomationProperties.Name="Ampliar a ilustração dos anéis">
+                  <Border BorderBrush="{StaticResource Linha}" BorderThickness="1" HorizontalAlignment="Stretch">
+                    <Image x:Name="ImgAneis" Stretch="Uniform" MaxHeight="215" RenderOptions.BitmapScalingMode="HighQuality"
+                           AutomationProperties.Name="Ilustração dos anéis"/>
+                  </Border>
+                </Button>
+                <TextBlock x:Name="TxtAneis" Style="{StaticResource Nota}" Margin="0,6,0,0"/>
+              </StackPanel>
+              <TextBlock Text="Cenário" Style="{StaticResource Secao}"/>
+              <CheckBox x:Name="ChkTrees" Checked="Opcao_Click" Unchecked="Opcao_Click">
+                <StackPanel>
+                  <TextBlock Text="Árvores simplificadas"/>
+                  <TextBlock Text="Deixa os cenários mais limpos para enxergar melhor. Troca só as árvores; o resto do mapa fica igual." Style="{StaticResource Nota}"/>
+                </StackPanel>
+              </CheckBox>
+              <!-- recursos das extensões importadas (aba "efeitos" no manifesto) -->
+              <StackPanel x:Name="PnlExtEfeitos"/>
+            </StackPanel>
+          </ScrollViewer>
+
+          <!-- Aba Skins: Preset (as bestas) ou Avançado (trocas do jogo do jogador) -->
+          <DockPanel x:Name="SvSkins" Visibility="Collapsed">
+            <!-- os dois modos com a mesma largura (UniformGrid) e o texto centralizado -->
+            <UniformGrid x:Name="PnlModoSkins" DockPanel.Dock="Top" Columns="2" Rows="1" HorizontalAlignment="Left" Margin="0,0,0,10">
+              <RadioButton x:Name="RadSkinsPreset" Content="Preset: bestas endgame" GroupName="ModoSkins" Style="{StaticResource Chip}"
+                           IsChecked="True" Checked="ModoSkins_Checked" Margin="0,0,8,0" HorizontalContentAlignment="Center"/>
+              <RadioButton x:Name="RadSkinsAvancado" Content="Avançado" GroupName="ModoSkins" Style="{StaticResource Chip}"
+                           Margin="0,0,8,0" HorizontalContentAlignment="Center" Checked="ModoSkins_Checked"/>
+            </UniformGrid>
+            <!-- recursos das extensões importadas com "aba": "skins" -->
+            <StackPanel x:Name="PnlExtSkins" DockPanel.Dock="Bottom"/>
+            <Grid>
+              <!-- Preset -->
+              <ScrollViewer x:Name="SvSkinsPreset" VerticalScrollBarVisibility="Auto">
+                <StackPanel x:Name="PnlSecaoBestas" Margin="0,0,10,0">
+                  <TextBlock Text="Skins das bestas endgame" Style="{StaticResource Secao}" Margin="0,2,0,6"/>
+                  <StackPanel x:Name="PnlBestas"/>
+                  <TextBlock Style="{StaticResource Nota}" Margin="0,10,0,0"
+                             Text="As skins mudam só a aparência da arma no seu jogo; os outros jogadores continuam vendo a original."/>
+                </StackPanel>
+              </ScrollViewer>
+              <!-- Avançado: lista de trocas -->
+              <DockPanel x:Name="PnlSkinsLista" Visibility="Collapsed">
+                <StackPanel DockPanel.Dock="Top">
+                  <Border Background="{StaticResource PainelClaro}" BorderBrush="#E8B04A" BorderThickness="3,0,0,0" Padding="12,9" Margin="0,0,0,10">
+                    <DockPanel>
+                      <Button x:Name="BtnGuiaSkins" DockPanel.Dock="Right" Content="Como configurar" Style="{StaticResource Secundario}"
+                              Padding="12,4" FontSize="12.5" Margin="12,0,0,0" VerticalAlignment="Center" Click="BtnGuiaSkins_Click"/>
+                      <TextBlock x:Name="TxtAvisoSkins" TextWrapping="Wrap" FontSize="13"/>
+                    </DockPanel>
+                  </Border>
+                  <WrapPanel Margin="0,0,0,8">
+                    <Button x:Name="BtnNovaTroca" Content="+ Nova troca" Style="{StaticResource Principal}" Margin="0,0,8,6" Click="BtnNovaTroca_Click"/>
+                    <Button x:Name="BtnBestasPreset" Content="Começar com as bestas do preset" Style="{StaticResource Secundario}" Margin="0,0,8,6"
+                            Click="BtnBestasPreset_Click"/>
+                    <Button x:Name="BtnImportarSkins" Content="Importar…" Style="{StaticResource Secundario}" Margin="0,0,8,6" Click="BtnImportarSkins_Click"/>
+                    <Button x:Name="BtnExportarSkins" Content="Exportar…" Style="{StaticResource Secundario}" Margin="0,0,8,6" Click="BtnExportarSkins_Click"/>
+                    <TextBlock x:Name="TxtContagemSkins" Style="{StaticResource Nota}" VerticalAlignment="Center" Margin="4,0,0,6"/>
+                  </WrapPanel>
+                </StackPanel>
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                  <StackPanel x:Name="PnlTrocas" Margin="0,0,10,0"/>
+                </ScrollViewer>
+              </DockPanel>
+              <!-- Avançado: nova troca / editar (alvo -> visual) -->
+              <DockPanel x:Name="PnlEditorSkin" Visibility="Collapsed">
+                <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                  <TextBlock x:Name="TxtEditorPasso" Style="{StaticResource Secao}" Margin="0" VerticalAlignment="Center"/>
+                </DockPanel>
+                <DockPanel DockPanel.Dock="Bottom" Margin="0,8,0,0" LastChildFill="False">
+                  <Button x:Name="BtnEditorSalvar" DockPanel.Dock="Right" Content="Salvar troca" Style="{StaticResource Principal}" Margin="8,0,0,0"
+                          Click="BtnEditorSalvar_Click"/>
+                  <Button x:Name="BtnEditorProximo" DockPanel.Dock="Right" Content="Próximo" Style="{StaticResource Principal}" Margin="8,0,0,0"
+                          Click="BtnEditorProximo_Click"/>
+                  <Button x:Name="BtnEditorVoltar" DockPanel.Dock="Right" Content="Voltar" Style="{StaticResource Secundario}" Margin="8,0,0,0"
+                          Click="BtnEditorVoltar_Click"/>
+                  <Button x:Name="BtnEditorCancelar" DockPanel.Dock="Left" Content="Cancelar" Style="{StaticResource Secundario}"
+                          Click="BtnEditorCancelar_Click"/>
+                </DockPanel>
+                <!-- passo 1: arma alvo -->
+                <DockPanel x:Name="PnlPassoAlvo">
+                  <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                    <ComboBox x:Name="CmbGrupoAlvo" Width="150" Margin="0,0,8,6" SelectionChanged="FiltroAlvo_Changed"
+                              AutomationProperties.Name="Grupo da arma"/>
+                    <ComboBox x:Name="CmbSubtipoAlvo" Width="175" Margin="0,0,8,6" SelectionChanged="FiltroAlvo_Changed"
+                              AutomationProperties.Name="Subtipo da arma"/>
+                    <TextBlock Text="Nível mín." Style="{StaticResource Nota}" VerticalAlignment="Center" Margin="0,0,6,6"/>
+                    <TextBox x:Name="TxtNivelAlvo" Width="46" Margin="0,0,8,6" Padding="8,6" TextChanged="FiltroAlvoTexto_Changed"
+                             AutomationProperties.Name="Nível mínimo"/>
+                    <TextBox x:Name="TxtBuscaAlvo" Width="200" Margin="0,0,0,6" Padding="8,6" Tag="Nome ou id da arma" TextChanged="FiltroAlvoTexto_Changed"
+                             AutomationProperties.Name="Buscar arma por nome ou id"/>
+                  </WrapPanel>
+                  <TextBlock x:Name="TxtContagemAlvo" DockPanel.Dock="Bottom" Style="{StaticResource Nota}" Margin="0,6,0,0"/>
+                  <ListBox x:Name="LstAlvos" Style="{StaticResource ListaSkins}" SelectionChanged="LstAlvos_SelectionChanged"
+                           AutomationProperties.Name="Armas do seu jogo"/>
+                </DockPanel>
+                <!-- passo 2: visual -->
+                <DockPanel x:Name="PnlPassoVisual" Visibility="Collapsed">
+                  <Border x:Name="BrdAlvoEscolhido" DockPanel.Dock="Top" Background="{StaticResource PainelClaro}" BorderBrush="{StaticResource Linha}"
+                          BorderThickness="1" Padding="8,3" Margin="0,0,0,6"/>
+                  <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,6">
+                    <ComboBox x:Name="CmbSubtipoVisual" Width="160" Margin="0,0,8,6" SelectionChanged="FiltroVisual_Changed"
+                              AutomationProperties.Name="Tipo do visual"/>
+                    <TextBox x:Name="TxtBuscaVisual" Width="190" Margin="0,0,12,6" Padding="8,6" Tag="Nome ou id da skin" TextChanged="FiltroVisualTexto_Changed"
+                             AutomationProperties.Name="Buscar visual por nome ou id"/>
+                    <CheckBox x:Name="ChkVisualComuns" Content="Armas comuns" IsChecked="True" Margin="0,4,12,6" Click="FiltroVisual_Click"/>
+                    <CheckBox x:Name="ChkVisualModa" Content="Armas de moda" IsChecked="True" Margin="0,4,0,6" Click="FiltroVisual_Click"/>
+                  </WrapPanel>
+                  <StackPanel DockPanel.Dock="Bottom" Margin="0,6,0,0">
+                    <TextBlock x:Name="TxtContagemVisual" Style="{StaticResource Nota}" Margin="0,0,0,4"/>
+                    <WrapPanel>
+                      <CheckBox x:Name="ChkSkinAnimacao" Margin="0,3,18,3" Click="OpcaoTroca_Click" ToolTipService.ShowOnDisabled="True">
+                        <TextBlock x:Name="TxtSkinAnimacao" Text="Animação da skin (experimental)"/>
+                      </CheckBox>
+                      <CheckBox x:Name="ChkSkinIcone" Content="Ícone da skin" Margin="0,3,18,3" Click="OpcaoTroca_Click"
+                                ToolTip="O inventário passa a mostrar o ícone da skin. Desligado, fica o ícone da arma."/>
+                      <CheckBox x:Name="ChkSkinChao" Content="Chão: manter o da arma" Margin="0,3,0,3" Click="OpcaoTroca_Click"
+                                ToolTip="Quando a arma cai, o chão mostra o modelo original dela. Desligado, mostra o da skin (armas de moda usam o saco de moda)."/>
+                    </WrapPanel>
+                  </StackPanel>
+                  <ListBox x:Name="LstVisuais" Style="{StaticResource ListaSkins}" SelectionChanged="LstVisuais_SelectionChanged"
+                           AutomationProperties.Name="Visuais compatíveis"/>
+                </DockPanel>
+              </DockPanel>
+              <!-- Avançado: guia -->
+              <DockPanel x:Name="PnlGuiaSkins" Visibility="Collapsed">
+                <DockPanel DockPanel.Dock="Bottom" Margin="0,8,0,0" LastChildFill="False">
+                  <Button x:Name="BtnGuiaVoltar" DockPanel.Dock="Right" Content="Voltar" Style="{StaticResource Principal}" Margin="8,0,0,0"
+                          Click="BtnGuiaVoltar_Click"/>
+                  <Button x:Name="BtnGuiaSalvar" DockPanel.Dock="Right" Content="Salvar guia…" Style="{StaticResource Secundario}"
+                          Click="BtnGuiaSalvar_Click"/>
+                </DockPanel>
+                <Border BorderBrush="{StaticResource Linha}" BorderThickness="1">
+                  <WebBrowser x:Name="WebGuiaSkins"/>
+                </Border>
+              </DockPanel>
+              <!-- Avançado: carregando ou erro do catálogo -->
+              <TextBlock x:Name="TxtSkinsCarregando" Visibility="Collapsed" Style="{StaticResource Nota}" TextWrapping="Wrap"
+                         AutomationProperties.LiveSetting="Polite"/>
+            </Grid>
+          </DockPanel>
+
+          <!-- Aba Yokebones -->
+          <DockPanel x:Name="PnlAbaYokebones" Visibility="Collapsed">
+            <StackPanel DockPanel.Dock="Top">
+              <TextBlock Style="{StaticResource Nota}" Margin="0,0,0,10"
+                         Text="Yokebones são as aparências do personagem salvas na criação ou na edição. Exporte para mandar a alguém (em .ini, como nos sites, ou em .yokebone, que só abre neste Configurador). Importe um .ini ou .yokebone de outro jogador e ele aparece na lista do jogo. O jogo precisa estar fechado para importar ou excluir."/>
+              <DockPanel Margin="0,0,0,10" LastChildFill="False">
+                <Button x:Name="BtnImportar" Content="Importar…" Style="{StaticResource Principal}" Click="BtnImportar_Click"/>
+                <ComboBox x:Name="CmbFiltro" Width="210" Margin="10,0,0,0" SelectionChanged="CmbFiltro_SelectionChanged"
+                          AutomationProperties.Name="Mostrar a classe"/>
+                <TextBlock x:Name="TxtContagem" Style="{StaticResource Nota}" VerticalAlignment="Center" Margin="12,0,0,0"/>
+              </DockPanel>
+            </StackPanel>
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+              <StackPanel x:Name="PnlYokebones" Margin="0,0,10,0"/>
+            </ScrollViewer>
+          </DockPanel>
+
+          <!-- Aba Caça ao Tesouro: print do mapa da quest -> coordenada (só leitura) -->
+          <DockPanel x:Name="PnlAbaTesouro" Visibility="Collapsed" AllowDrop="True" Background="Transparent"
+                     DragOver="Tesouro_DragOver" Drop="Tesouro_Drop">
+            <StackPanel DockPanel.Dock="Top">
+              <TextBlock Style="{StaticResource Nota}" Margin="0,0,0,10" TextWrapping="Wrap"
+                         Text="Na quest, recorte o mapa com Win+Shift+S e cole aqui com Ctrl+V, ou abra ou arraste a imagem. Em tela cheia, aperte Print Screen no jogo e clique em &quot;Último print do jogo&quot;."/>
+              <DockPanel Margin="0,0,0,10" LastChildFill="False">
+                <Button x:Name="BtnTesouroCopiar" DockPanel.Dock="Right" Content="Copiar coordenada" Style="{StaticResource Secundario}"
+                        Margin="10,0,0,0" Click="BtnTesouroCopiar_Click" Visibility="{Binding Visibility, ElementName=PnlTesouroResultado}"/>
+                <Button x:Name="BtnTesouroColar" Content="Colar print" Style="{StaticResource Principal}" Click="BtnTesouroColar_Click"/>
+                <Button x:Name="BtnTesouroAbrir" Content="Abrir imagem…" Style="{StaticResource Secundario}" Margin="10,0,0,0" Click="BtnTesouroAbrir_Click"/>
+                <Button x:Name="BtnTesouroUltimo" Content="Último print do jogo" Style="{StaticResource Secundario}" Margin="10,0,0,0"
+                        Click="BtnTesouroUltimo_Click" ToolTip="Em tela cheia: aperte Print Screen no jogo e clique aqui para recortar o mapa da quest."/>
+              </DockPanel>
+              <!-- mensagem numa linha própria: com três botões, ao lado deles ela ficava espremida -->
+              <TextBlock x:Name="TxtTesouroStatus" Style="{StaticResource Nota}" Margin="0,-4,0,10"
+                         TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+            </StackPanel>
+            <!-- layout: à esquerda, coordenada e selo em cima do print (pequeno); à direita, o lugar no mapa ocupa o espaço que sobra -->
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="160"/>
+                <ColumnDefinition Width="*"/>
+              </Grid.ColumnDefinitions>
+              <StackPanel VerticalAlignment="Top">
+                <StackPanel x:Name="PnlTesouroResultado" Visibility="Collapsed" Margin="0,0,0,12">
+                  <TextBlock Text="Coordenada do baú" Style="{StaticResource Nota}"/>
+                  <TextBlock x:Name="TxtTesouroCoord" Foreground="White" FontSize="32" FontWeight="Bold" Margin="0,0,0,4"/>
+                  <Border x:Name="BrdTesouroConfianca" CornerRadius="10" Padding="10,3" HorizontalAlignment="Left">
+                    <TextBlock x:Name="TxtTesouroConfianca" FontSize="12" FontWeight="SemiBold" Foreground="#101010"/>
+                  </Border>
+                  <TextBlock x:Name="TxtTesouroDica" Style="{StaticResource Nota}" TextWrapping="Wrap" Margin="0,8,0,0"
+                             Text="Vá até a coordenada e procure em volta, dentro do círculo."/>
+                  <StackPanel x:Name="PnlTesouroCandidatos" Visibility="Collapsed" Margin="0,8,0,0">
+                    <TextBlock TextWrapping="Wrap" FontSize="13" Foreground="#E8B04A"
+                               Text="Não tenho certeza: o print casou com mais de um lugar. Escolha um candidato ou recorte o mapa da quest inteiro."/>
+                    <WrapPanel x:Name="WrpTesouroCandidatos" Margin="0,6,0,0"/>
+                  </StackPanel>
+                </StackPanel>
+                <!-- print recebido (clique sobre o X quando ele não for reconhecido) -->
+                <TextBlock Text="Print" Style="{StaticResource Nota}"/>
+                <Border BorderBrush="{StaticResource Linha}" BorderThickness="1" Background="{StaticResource Painel}" Width="140" Height="140"
+                        Margin="0,4,0,0" HorizontalAlignment="Left">
+                  <Grid>
+                    <TextBlock x:Name="TxtTesouroVazio" Text="Cole o print do mapa da quest" Style="{StaticResource Nota}"
+                               HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" Margin="10"/>
+                    <Image x:Name="ImgTesouroPrint" Stretch="Uniform" MouseLeftButtonDown="ImgTesouroPrint_MouseLeftButtonDown"
+                           AutomationProperties.Name="Print do mapa da quest"/>
+                  </Grid>
+                </Border>
+                <TextBlock x:Name="TxtTesouroClique" Visibility="Collapsed" TextWrapping="Wrap" Margin="0,8,0,0" FontSize="13"
+                           Foreground="#E8B04A" Text="Não reconheci o X vermelho. Clique sobre o X no print."/>
+              </StackPanel>
+              <!-- lugar no mapa: aparece junto com o resultado e cresce até o espaço disponível -->
+              <DockPanel Grid.Column="1" Margin="16,0,0,0" Visibility="{Binding Visibility, ElementName=PnlTesouroResultado}">
+                <TextBlock DockPanel.Dock="Top" Text="Lugar no mapa" Style="{StaticResource Nota}"/>
+                <Viewbox Stretch="Uniform" StretchDirection="Both" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,4,0,0">
+                  <Border BorderBrush="{StaticResource Linha}" BorderThickness="1">
+                    <Grid x:Name="GrdTesouroMapa" Width="300" Height="300" ClipToBounds="True">
+                      <Image x:Name="ImgTesouroMapa" Stretch="Fill" AutomationProperties.Name="Lugar no mapa"/>
+                      <Canvas x:Name="CnvTesouro" IsHitTestVisible="False"/>
+                    </Grid>
+                  </Border>
+                </Viewbox>
+              </DockPanel>
+            </Grid>
+          </DockPanel>
+
+          <!-- Aba Resolução -->
+          <ScrollViewer x:Name="SvResolucao" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
+            <StackPanel Margin="0,0,10,0">
+              <Border Background="{StaticResource Painel}" BorderBrush="{StaticResource Linha}" BorderThickness="1" Padding="18,12">
+                <Grid>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/>
+                  </Grid.ColumnDefinitions>
+                  <StackPanel Margin="0,0,28,0">
+                    <TextBlock Text="Agora" Style="{StaticResource Nota}"/>
+                    <TextBlock x:Name="TxtResAtual" Foreground="White" FontSize="22" FontWeight="Bold"/>
+                  </StackPanel>
+                  <StackPanel Grid.Column="1" Margin="0,0,28,0" VerticalAlignment="Center">
+                    <TextBlock Text="Modo" Style="{StaticResource Nota}"/>
+                    <TextBlock x:Name="TxtModoAtual" Foreground="{StaticResource Creme}" FontWeight="SemiBold"/>
+                  </StackPanel>
+                  <StackPanel x:Name="PnlEscalaAtual" Grid.Column="2" Margin="0,0,28,0" VerticalAlignment="Center">
+                    <TextBlock Text="Interface" Style="{StaticResource Nota}"/>
+                    <TextBlock x:Name="TxtEscalaAtual" Foreground="{StaticResource Creme}" FontWeight="SemiBold"/>
+                  </StackPanel>
+                  <TextBlock Grid.Column="3" Style="{StaticResource Nota}" VerticalAlignment="Center"
+                             Text="Lido do SystemSettings.ini do jogo. Só a resolução, o modo e o tamanho da interface mudam; gráficos, som e o resto ficam como estão."/>
+                </Grid>
+              </Border>
+              <StackPanel x:Name="PnlMonitor" Visibility="Collapsed">
+                <TextBlock Text="Monitor de referência" Style="{StaticResource Secao}"/>
+                <DockPanel LastChildFill="True">
+                  <ComboBox x:Name="CmbMonitor" Width="330" DockPanel.Dock="Left" SelectionChanged="CmbMonitor_SelectionChanged"
+                            AutomationProperties.Name="Monitor de referência"/>
+                  <TextBlock Style="{StaticResource Nota}" VerticalAlignment="Center" Margin="12,0,0,0"
+                             Text="Os tamanhos abaixo são os que servem nesse monitor. O Configurador não escolhe em qual monitor o jogo abre."/>
+                </DockPanel>
+              </StackPanel>
+              <TextBlock Text="Modo" Style="{StaticResource Secao}"/>
+              <UniformGrid Rows="1">
+                <RadioButton x:Name="RadJanela" GroupName="Modo" Margin="0,0,8,0" Checked="Modo_Checked">
+                  <StackPanel>
+                    <TextBlock Text="Em janela"/>
+                    <TextBlock Text="Tamanhos que cabem na sua área de trabalho." Style="{StaticResource Nota}"/>
+                  </StackPanel>
+                </RadioButton>
+                <RadioButton x:Name="RadCheia" GroupName="Modo" Checked="Modo_Checked">
+                  <StackPanel>
+                    <TextBlock Text="Tela cheia"/>
+                    <TextBlock Text="Só os modos que o seu monitor aceita." Style="{StaticResource Nota}"/>
+                  </StackPanel>
+                </RadioButton>
+              </UniformGrid>
+              <TextBlock Text="Tamanho" Style="{StaticResource Secao}"/>
+              <WrapPanel x:Name="PnlTamanhos"/>
+              <StackPanel x:Name="PnlOutro" Orientation="Horizontal" Visibility="Collapsed" Margin="0,2,0,0">
+                <TextBlock Text="Outro tamanho:" Style="{StaticResource Nota}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                <TextBox x:Name="TxtLargura" Width="90" AutomationProperties.Name="Largura" TextChanged="Outro_TextChanged"/>
+                <TextBlock Text="×" VerticalAlignment="Center" Margin="8,0"/>
+                <TextBox x:Name="TxtAltura" Width="90" AutomationProperties.Name="Altura" TextChanged="Outro_TextChanged"/>
+                <TextBlock x:Name="TxtLimite" Style="{StaticResource Nota}" VerticalAlignment="Center" Margin="10,0,0,0"/>
+              </StackPanel>
+              <Border x:Name="BrdBrilho" Visibility="Collapsed" Background="{StaticResource PainelClaro}" BorderBrush="#E8B04A"
+                      BorderThickness="3,0,0,0" Padding="12,9" Margin="0,4,0,0">
+                <TextBlock x:Name="TxtBrilho" TextWrapping="Wrap" FontSize="13"/>
+              </Border>
+              <StackPanel x:Name="PnlEscala">
+                <TextBlock Text="Tamanho da interface" Style="{StaticResource Secao}"/>
+                <Border BorderBrush="{StaticResource Linha}" BorderThickness="1" Background="{StaticResource Painel}" Padding="14,12">
+                  <CheckBox x:Name="ChkEscala" Margin="0" Click="ChkEscala_Click">
+                    <StackPanel>
+                      <TextBlock Text="Aumentar a interface junto com a resolução" Foreground="White"/>
+                      <TextBlock Style="{StaticResource Nota}"
+                                 Text="É a caixa &quot;Tamanho&quot; das configurações do jogo. Desligada, janelas, barras, textos e minimapa têm sempre o mesmo tamanho em pixels, e numa tela grande ficam pequenos. Ligada, tudo cresce conforme a resolução (a base é 1024 × 768, até 1,5×)."/>
+                      <TextBlock x:Name="TxtEfeitoEscala" Foreground="{StaticResource Creme}" FontSize="13" Margin="0,8,0,0"/>
+                    </StackPanel>
+                  </CheckBox>
+                </Border>
+              </StackPanel>
+              <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
+                <Button x:Name="BtnAplicarRes" Content="Aplicar" Style="{StaticResource Principal}" Margin="0,0,10,0" Click="BtnAplicarRes_Click"/>
+                <Button x:Name="BtnVoltarRes" Content="Voltar à anterior" Style="{StaticResource Secundario}" Click="BtnVoltarRes_Click"/>
+              </StackPanel>
+              <StackPanel x:Name="PnlResMsg" Margin="0,12,0,0" AutomationProperties.LiveSetting="Polite"/>
+            </StackPanel>
+          </ScrollViewer>
+        </Grid>
+      </DockPanel>
+    </Grid>
+    </DockPanel>
+    <!-- Diálogo sobre a janela -->
+    <Grid x:Name="Veu" Grid.ColumnSpan="2" Background="#BB000000" Visibility="Collapsed">
+      <Border Width="520" Background="{StaticResource Painel}" BorderBrush="{StaticResource Creme}" BorderThickness="1"
+              Padding="22,20" VerticalAlignment="Center" HorizontalAlignment="Center">
+        <StackPanel>
+          <TextBlock x:Name="TxtDlgTitulo" Foreground="White" FontSize="18" FontWeight="Bold" Margin="0,0,0,10"/>
+          <StackPanel x:Name="PnlDlgCorpo"/>
+          <StackPanel x:Name="PnlDlgBotoes" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0"/>
+        </StackPanel>
+      </Border>
+    </Grid>
+    <!-- Ampliar ao clicar: imagem por cima da janela (clique, clique fora ou Esc fecham) -->
+    <Grid x:Name="GrdAmpliar" Grid.ColumnSpan="2" Visibility="Collapsed">
+      <!-- a tela inteira é o botão de fechar: clique, Enter ou Esc (e a automação dos testes, sem mexer no mouse) -->
+      <Button x:Name="BtnFecharAmpliada" Style="{StaticResource Ampliavel}" Click="BtnFecharAmpliada_Click"
+              Background="#D8000000" ToolTip="Clique ou aperte Esc para fechar" AutomationProperties.Name="Fechar a imagem ampliada">
+        <Grid>
+          <Image x:Name="ImgAmpliada" Stretch="Uniform" StretchDirection="DownOnly" Margin="40"
+                 RenderOptions.BitmapScalingMode="HighQuality" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          <TextBlock Text="Clique ou aperte Esc para fechar" Foreground="#CCFFFFFF" FontSize="12" HorizontalAlignment="Center"
+                     VerticalAlignment="Bottom" Margin="0,0,0,14"/>
+        </Grid>
+      </Button>
+    </Grid>
+  </Grid>
+</Window>

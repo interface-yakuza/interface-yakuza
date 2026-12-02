@@ -1,0 +1,11 @@
+{
+  "slot": "carregamento_06",
+  "versao": 5,
+  "variante": "sakazuki_mangas",
+  "provedor": "openai",
+  "modelo": "gpt-image-2",
+  "tamanho": "1536x1024",
+  "prompt": "Edit the attached image and keep it exactly the same: same three people, faces, poses, hands resting on the thighs, folding screen with the dragon, lanterns, tatami, composition, line work, colors and ink texture. Change only one thing: the man on the far left has one bare tattooed arm while his other arm is covered, which looks wrong. Cover his bare arm and shoulder with the same long dark formal kimono sleeve that covers his other arm, with the same wide shape, folds and pattern, so both sides of his kimono match. Only near his wrist, just above his hand, a small part of a black and red irezumi dragon tattoo is visible below the sleeve. His hand stays in the same place.\n\nWide cinematic composition with the main subject centered and kept inside the central 60% of the width, so the image can be cropped to 4:3, 5:4 and 16:9. The bottom 22% of the image must be a calm, almost black area with no important details (it will be covered by a banner).\n\nAbsolutely no text, no letters, no kanji, no numbers, no signatures, no watermarks, no logos. No characters from existing franchises (no anime characters, no characters or logos from the Sega 'Yakuza' games, no esports team logos). No demons, no oni, no hannya, no monsters, no horned creatures, no horned helmets, no fierce or demonic masks, no masks used as decoration. No green, blue, yellow or purple tones.",
+  "data": "2026-11-05T02:19:09",
+  "aprovada_em": "2026-11-05T02:20:36"
+}

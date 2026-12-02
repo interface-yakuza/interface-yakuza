@@ -1,0 +1,11 @@
+{
+  "slot": "carregamento_09",
+  "versao": 6,
+  "variante": "sem_resto_asa",
+  "provedor": "openai",
+  "modelo": "gpt-image-2",
+  "tamanho": "1536x1024",
+  "prompt": "Edit the attached image and keep it exactly the same: same woman, face, black kimono, dragon tattoo, katana, red sakura, lanterns, composition, line work, colors and ink texture. Change only one thing: there is a leftover bright white and gray patch behind her long black hair, between the hair and her back, and another small white patch near her waist, left over from a removed wing. Remove all of that white completely: the area behind the hair becomes the same deep pure black night background as the rest of the image, with no feathers and no white shapes. Keep her long black hair strands flowing there, drawn with fine thin white ink highlights on black, and keep the black kimono with its embroidered pattern and red sash intact.\n\nWide cinematic composition with the main subject centered and kept inside the central 60% of the width, so the image can be cropped to 4:3, 5:4 and 16:9. The bottom 22% of the image must be a calm, almost black area with no important details (it will be covered by a banner).\n\nAbsolutely no text, no letters, no kanji, no numbers, no signatures, no watermarks, no logos. No characters from existing franchises (no anime characters, no characters or logos from the Sega 'Yakuza' games, no esports team logos). No demons, no oni, no hannya, no monsters, no horned creatures, no horned helmets, no fierce or demonic masks, no masks used as decoration. No green, blue, yellow or purple tones.",
+  "data": "2026-11-05T01:18:49",
+  "aprovada_em": "2026-11-05T01:57:20"
+}

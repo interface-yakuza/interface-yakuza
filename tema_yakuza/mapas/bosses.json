@@ -1,0 +1,193 @@
+{
+ "nota": "World bosses do mapa M (tecla M). Nomes abreviados como na interface de referência. x_v4/y_v4 = centro do marcador no world.dds da v4; a posição no nosso mapa sai do ajuste afim pelos pontos_ref. dx/dy = posição do nome em relação ao marcador. tier = 1 (bandana vermelha), 2 (verde), 3 (azul) ou \"rainha\" (coroa dourada e nome em vermelho). A Rainha dos Ossos nasce depois que todos os T1 caem e é livre para qualquer clã.",
+ "pontos_ref": [
+  {
+   "rotulo": "01",
+   "v4": [
+    532.5,
+    191.5
+   ],
+   "nos": [
+    532.5,
+    191.5
+   ]
+  },
+  {
+   "rotulo": "08",
+   "v4": [
+    336.5,
+    314.0
+   ],
+   "nos": [
+    336.5,
+    314.0
+   ]
+  },
+  {
+   "rotulo": "23",
+   "v4": [
+    387.0,
+    444.5
+   ],
+   "nos": [
+    387.0,
+    444.5
+   ]
+  },
+  {
+   "rotulo": "32",
+   "v4": [
+    615.0,
+    476.0
+   ],
+   "nos": [
+    615.0,
+    476.0
+   ]
+  },
+  {
+   "rotulo": "45",
+   "v4": [
+    449.0,
+    621.5
+   ],
+   "nos": [
+    449.0,
+    621.5
+   ]
+  },
+  {
+   "rotulo": "54",
+   "v4": [
+    708.5,
+    666.0
+   ],
+   "nos": [
+    707.5,
+    666.5
+   ]
+  }
+ ],
+ "bosses": [
+  {
+   "nome": "Lança da Morte",
+   "tier": 1,
+   "x_v4": 343.4,
+   "y_v4": 217.5,
+   "dy": 13
+  },
+  {
+   "nome": "Profundeza",
+   "tier": 1,
+   "x_v4": 431.5,
+   "y_v4": 231.1,
+   "dy": -15
+  },
+  {
+   "nome": "Mistério",
+   "tier": 1,
+   "x_v4": 453.6,
+   "y_v4": 238.2,
+   "dy": 14
+  },
+  {
+   "nome": "Devor. das trevas",
+   "tier": 1,
+   "x_v4": 397.4,
+   "y_v4": 297.2,
+   "dy": -14
+  },
+  {
+   "nome": "Rainha dos Ossos",
+   "tier": "rainha",
+   "x_v4": 408.5,
+   "y_v4": 320.0,
+   "dy": 16
+  },
+  {
+   "nome": "Servo Fantasma",
+   "tier": 1,
+   "x_v4": 357.3,
+   "y_v4": 354.8,
+   "dy": 13
+  },
+  {
+   "nome": "Perfur. de corações",
+   "tier": 1,
+   "x_v4": 411.4,
+   "y_v4": 375.2,
+   "dy": 14
+  },
+  {
+   "nome": "Mosca",
+   "tier": 1,
+   "x_v4": 532.9,
+   "y_v4": 368.1,
+   "dy": 13
+  },
+  {
+   "nome": "Aniq. de aranhas",
+   "tier": 2,
+   "x_v4": 670.5,
+   "y_v4": 297.1,
+   "dy": 13
+  },
+  {
+   "nome": "Espada demon.",
+   "tier": 2,
+   "x_v4": 569.3,
+   "y_v4": 497.4,
+   "dy": 13
+  },
+  {
+   "nome": "Sombra das trev.",
+   "tier": 3,
+   "x_v4": 689.7,
+   "y_v4": 532.3,
+   "dy": 14
+  },
+  {
+   "nome": "Facão",
+   "tier": 2,
+   "x_v4": 540.4,
+   "y_v4": 568.2,
+   "dy": 14
+  },
+  {
+   "nome": "Col. de sons",
+   "tier": 2,
+   "x_v4": 624.6,
+   "y_v4": 583.7,
+   "dy": 13
+  },
+  {
+   "nome": "Caç. das almas",
+   "tier": 3,
+   "x_v4": 689.9,
+   "y_v4": 590.8,
+   "dx": 16,
+   "dy": 14
+  },
+  {
+   "nome": "Rei do Chifre Dourado",
+   "tier": 3,
+   "x_v4": 678.6,
+   "y_v4": 626.4,
+   "dy": 13
+  },
+  {
+   "nome": "Alfa",
+   "tier": 2,
+   "x_v4": 357.4,
+   "y_v4": 604.1,
+   "dy": 13
+  },
+  {
+   "nome": "Apu",
+   "tier": 2,
+   "x_v4": 347.4,
+   "y_v4": 646.4,
+   "dy": 14
+  }
+ ]
+}

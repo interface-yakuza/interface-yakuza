@@ -1,0 +1,13 @@
+{
+  "slot": "carregamento_14",
+  "versao": 5,
+  "variante": null,
+  "provedor": "openai",
+  "modelo": "gpt-image-2",
+  "tamanho": "1536x1024",
+  "prompt": "Edit the attached image and keep it exactly the same: same two fighters, faces, hair, robes, armor, hands, red moon, burst of sparks, petals, composition, line work, colors and ink texture. Change only three things. First, the wing on the left, behind the black-haired swordswoman, becomes a BLACK feathered bird wing with the same shape and size, dark feathers with thin white ink highlights. Second, the wing on the right, behind the silver-haired swordsman, becomes a WHITE feathered bird wing with the same shape and size, bright white feathers with soft gray ink shading. Both are noble feathered wings, never bat-like or demonic. Third, the short katana blade that comes from the hands of the swordswoman on the left and crosses the sparks toward the upper right is too short: extend it in a perfectly straight line along the same angle, past the sparks and over the red moon, as a long slender steel katana blade with a sharp tip, ending before the silver hair of the swordsman on the right. It must match the length and look of the other long blade.\n\nWide cinematic composition with the main subject centered and kept inside the central 60% of the width, so the image can be cropped to 4:3, 5:4 and 16:9. The bottom 22% of the image must be a calm, almost black area with no important details (it will be covered by a banner).\n\nAbsolutely no text, no letters, no kanji, no numbers, no signatures, no watermarks, no logos. No characters from existing franchises (no anime characters, no characters or logos from the Sega 'Yakuza' games, no esports team logos). No demons, no oni, no hannya, no monsters, no horned creatures, no horned helmets, no fierce or demonic masks, no masks used as decoration. No green, blue, yellow or purple tones.",
+  "data": "2026-11-05T01:16:26",
+  "arte_origem": "carregamento_14_v4",
+  "nota": "v4 com o prolongamento da lâmina da espadachim desenhado localmente, sem IA (a edição da IA trocou as asas, mas não alongou a espada).",
+  "aprovada_em": "2026-11-05T01:16:52"
+}

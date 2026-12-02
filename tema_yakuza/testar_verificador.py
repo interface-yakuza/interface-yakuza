@@ -1,0 +1,160 @@
+"""Testes do verificador do servidor com pacotes pequenos, em pasta temporária (cena do testar_motor do instalador).
+
+    python testar_verificador.py
+
+A camada do servidor (assinatura) vem de um tema falso: o que se testa aqui são os manifestos, o elements.data, o
+interfaces.pck, os efeitos do servidor, os limites e a origem intocada.
+"""
+import hashlib
+import os
+import shutil
+import sys
+import tempfile
+
+sys.dont_write_bytecode = True
+AQUI = os.path.dirname(os.path.abspath(__file__))
+PROJETO = os.path.dirname(AQUI)
+sys.path.insert(0, AQUI)
+sys.path.insert(0, os.path.join(PROJETO, "instalador", "testes"))
+import testar_motor as TM  # noqa: E402
+import verificador as VF  # noqa: E402
+
+falhas = []
+
+
+def ok(cond, msg):
+    print(("  ok    " if cond else "  FALHA ") + msg, flush=True)
+    if not cond:
+        falhas.append(msg)
+
+
+class MontagemFalsa:
+    def __init__(self, ass, atlas):
+        self.ass, self.rel = ass, {"atlas": atlas, "novos": 10}
+
+    def camada_servidor(self):
+        return self.ass
+
+    def fechar(self):
+        pass
+
+
+class TemaFalso:
+    def __init__(self, meta, ass="A", atlas=None):
+        self.meta, self.ass, self.atlas = meta, ass, atlas or {}
+
+    def versoes_publicadas(self):
+        return ["v1"]
+
+    def ler_versao(self, v):
+        return self.meta
+
+    def Montagem(self, origem):
+        return MontagemFalsa(self.ass, self.atlas)
+
+
+def main():
+    raiz = tempfile.mkdtemp(prefix="yakuza_verif_")
+    try:
+        cena = TM.Cena(raiz)
+        ct = os.path.join(raiz, "ct_v1")
+        efeitos = [{"grupo": "servidor", "caminho": "gfx\\pasta\\arq005.dat"}]
+        el = open(os.path.join(cena.srv, "data", "elements.data"), "rb").read()
+        md5 = hashlib.md5(el).hexdigest()
+        resumo = {"interfaces": VF.resumo_interfaces(cena.srv), "efeitos_servidor": VF.resumo_efeitos_servidor(cena.srv, efeitos)}
+        meta = {"servidor": {"assinatura": "A", "atlas": {}, "novos": 10, "resumo": resumo}}
+        ref = os.path.join(raiz, "referencia.json")
+
+        def copia(nome):
+            d = os.path.join(raiz, nome)
+            shutil.copytree(cena.srv, d)
+            return d
+
+        def rodar(origem, tema=None, **k):
+            return VF.verificar(origem, tema or TemaFalso(meta), conteudo_dir=ct, base_md5=md5, efeitos=efeitos,
+                                referencia=ref, **k)
+
+        def trocar(origem, pacote, mudar, novos=()):
+            """Regrava o pacote com as entradas dadas trocadas (tamanho novo) e as novas acrescentadas."""
+            itens = TM.entradas(os.path.join(origem, pacote))
+            for n in mudar:
+                itens[n] = itens[n] + b"atualizado pelo servidor"
+            for n in novos:
+                itens[n] = b"novo do servidor"
+            TM.gravar_pck(os.path.join(origem, pacote), itens)
+
+        o = copia("igual")
+        carimbo = {n: os.stat(os.path.join(o, n)).st_mtime_ns for n in ("surfaces.pck", "interfaces.pck", "gfx.pck")}
+        r = rodar(o)
+        ok(r["veredito"] == "nada_mudou" and r["codigo"] == 0 and "Nada mudou" in r["mensagem"], "nada mudou")
+        ok({n: os.stat(os.path.join(o, n)).st_mtime_ns for n in carimbo} == carimbo, "origem intocada (datas iguais)")
+
+        o = copia("patch")
+        trocar(o, "surfaces.pck", [f"surfaces\\pasta\\arq{i:03d}.dat" for i in (100, 101, 102)])
+        r = rodar(o)
+        ok(r["veredito"] == "reinstalar" and r["codigo"] == 10 and "arq100.dat" in r["motivos"][0]["texto"]
+           and "Reparar" in r["mensagem"], "3 texturas onde a base vence: basta reinstalar, com a lista")
+
+        r = rodar(copia("atlas"), TemaFalso(meta, ass="B", atlas={"guild": {"novos": 12, "modo": "fusao"}}))
+        ok(r["veredito"] == "versao_nova" and r["codigo"] == 20 and "iconlist_guild" in r["motivos"][0]["texto"],
+           "atlas de clãs novo: versão nova, citando o atlas")
+
+        o = copia("janela")
+        trocar(o, "interfaces.pck", ["interfaces\\pasta\\arq003.dat"], novos=["interfaces\\janela_nova.xml"])
+        r = rodar(o)
+        ok(r["veredito"] == "revisao_manual" and r["codigo"] == 30
+           and any("janela_nova.xml" in m["texto"] and "arq003.dat" in m["texto"] for m in r["motivos"]),
+           "interfaces.pck com .xml novo e alterado: revisão manual, com os arquivos")
+
+        o = copia("grande")
+        trocar(o, "gfx.pck", [f"gfx\\pasta\\arq{i:03d}.dat" for i in range(100, 110)])  # 10 de ~180 fora do tema
+        r = rodar(o)
+        ok(r["veredito"] == "versao_nova" and any("gfx.pck" in m["texto"] and "bloquearia" in m["texto"] for m in r["motivos"]),
+           "mais de 2% do gfx.pck: versão nova")
+
+        o = copia("efeito")
+        trocar(o, "gfx.pck", ["gfx\\pasta\\arq005.dat"])
+        r = rodar(o)
+        ok(r["veredito"] == "revisao_manual" and any("efeitos do grupo servidor" in m["texto"] for m in r["motivos"]),
+           "efeito do grupo servidor mudou: revisão manual")
+
+        o = copia("elements")
+        with open(os.path.join(o, "data", "elements.data"), "wb") as f:
+            f.write(bytes.fromhex("92000030") + b"z" * 100)
+        r = rodar(o)
+        ok(r["veredito"] == "versao_nova" and sum("elements.data" in m["texto"] for m in r["motivos"]) == 2,
+           "elements.data novo (md5 e versão): versão nova")
+
+        o = copia("varios")
+        trocar(o, "surfaces.pck", ["surfaces\\pasta\\arq100.dat"])
+        trocar(o, "interfaces.pck", ["interfaces\\pasta\\arq003.dat"])
+        r = rodar(o, TemaFalso(meta, ass="B"))
+        ok(r["veredito"] == "revisao_manual" and {m["veredito"] for m in r["motivos"]} == {"reinstalar", "versao_nova", "revisao_manual"},
+           "vários casos: vale o mais grave, e o relatório lista todos")
+
+        for nome, origem in (("pasta que não existe", os.path.join(raiz, "nao_existe")), ("sem interfaces.pck", copia("quebrada"))):
+            if nome == "sem interfaces.pck":
+                os.remove(os.path.join(origem, "interfaces.pck"))
+            try:
+                rodar(origem)
+                ok(False, f"origem inválida ({nome}) para sem veredito")
+            except VF.ErroVerificacao as ex:
+                ok(str(ex) != "", f"origem inválida ({nome}): erro claro, sem veredito")
+
+        sem = {"servidor": {"assinatura": "A", "atlas": {}, "novos": 10}}
+        r = rodar(copia("sem_resumo"), TemaFalso(sem))
+        ok(r["veredito"] == "nada_mudou" and r["avisos"] and os.path.isfile(ref), "versão sem resumo: avisa e guarda o servidor atual como referência")
+        o = copia("sem_resumo2")
+        trocar(o, "interfaces.pck", ["interfaces\\pasta\\arq003.dat"])
+        r = rodar(o, TemaFalso(sem))
+        ok(r["veredito"] == "revisao_manual", "versão sem resumo: a referência guardada vale nas verificações seguintes")
+        destino = VF.gravar(r, os.path.join(raiz, "saida", "verificacao.json"))
+        ok(os.path.isfile(destino), "relatório em JSON")
+    finally:
+        shutil.rmtree(raiz, ignore_errors=True)
+    print(f"\n{'TUDO CERTO' if not falhas else f'{len(falhas)} FALHAS'}")
+    return 1 if falhas else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

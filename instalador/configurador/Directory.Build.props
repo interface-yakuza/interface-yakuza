@@ -1,0 +1,5 @@
+<Project>
+  <PropertyGroup>
+    <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)..\saida\obj_configurador\</BaseIntermediateOutputPath>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,11 @@
+{
+  "slot": "marcador_rainha",
+  "versao": 2,
+  "variante": "coroa_simples",
+  "provedor": "openai",
+  "modelo": "gpt-image-2",
+  "tamanho": "1024x1024",
+  "prompt": "Edit the attached image and keep it exactly the same: same black skull, same face, eyes, teeth, white outline, line work and flat sticker style, same size and position, same solid pure green background. Change only one thing: replace the red headband, knot and tails with a simple bold golden crown (flat gold, five short points, no gems) resting on top of the skull, with a thick black outline and the same white outer outline, readable at 18 pixels.\n\nIsolated subject on a perfectly flat, solid pure green (#00FF00) background, no gradient, no shadow, no texture on the background, and no green anywhere on the subject itself.\n\nAbsolutely no text, no letters, no kanji, no numbers, no signatures, no watermarks, no logos. No characters from existing franchises (no anime characters, no characters or logos from the Sega 'Yakuza' games, no esports team logos). The only colors are black, white, the gold of the crown and small vivid red gems; no green, blue or purple tones.",
+  "data": "2026-11-11T21:40:46",
+  "aprovada_em": "2026-11-11T21:59:28"
+}

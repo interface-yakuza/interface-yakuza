@@ -1,0 +1,47 @@
+{
+  "nota": "Prints das abas do Configurador para a página (instalador\\testes\\prints_configurador.ps1). \"aprovado\" só vira true com a aprovação do usuário.",
+  "abas": {
+    "interface": {
+      "arquivo": "interface.webp",
+      "sha256": "047423e49af9140c33dcbdf37c3266d4813c1933fb09ab366e13d38e66336bc9",
+      "versao": "v1.2.0",
+      "aprovado": true
+    },
+    "efeitos": {
+      "arquivo": "efeitos.webp",
+      "sha256": "33041583358ef6e4d926f92461bf3a581110ac6a3c5c34da44fbbb3f87fe351f",
+      "versao": "v1.2.0",
+      "aprovado": true
+    },
+    "skins": {
+      "arquivo": "skins.webp",
+      "sha256": "c4db542abbaf3a567952b662fa407a7a04ccfb79bfe1a02b19d34a05e588d95d",
+      "versao": "v1.2.0",
+      "aprovado": true
+    },
+    "resolucao": {
+      "arquivo": "resolucao.webp",
+      "sha256": "eaabfd3300206b7b1cfe0eec9944b00da9c3f706b99e810771cd69bc11a6f3f3",
+      "versao": "v1.2.0",
+      "aprovado": true
+    },
+    "yokebones": {
+      "arquivo": "yokebones.webp",
+      "sha256": "27862b7b8fb4f65b1bb56d656c522d38790601648fe5c41c6a1189855221b80a",
+      "versao": "v1.2.0",
+      "aprovado": true
+    },
+    "tesouro": {
+      "arquivo": "tesouro.webp",
+      "sha256": "60567046bc258d0250719e81a400feab9a753b19d61a12b1fd5b859756bd4c7f",
+      "versao": "v1.2.0",
+      "aprovado": true
+    },
+    "resumo": {
+      "arquivo": "resumo.webp",
+      "sha256": "e7110ba03d7a0a133a01ac03c47c1959d95820959b373b48a6fcd0c9d7ec4257",
+      "versao": "v1.2.0",
+      "aprovado": true
+    }
+  }
+}
