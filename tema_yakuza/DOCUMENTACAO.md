@@ -1302,17 +1302,17 @@ em que foram enviados. Desde a v1.2.0 a página só oferece o GitHub. O endereç
   `release-assets.githubusercontent.com`, por HTTPS. O motor confere cada parte e cada arquivo e monta
   `_atualizacao\<versão>\preparo`.
 - A troca fica pendente (`_atualizacao\pendente.json`) e acontece na abertura seguinte, antes da janela, com nada em uso
-  ("Reiniciar agora" só antecipa): journal, os antigos vão para `_atualizacao\anterior\` (o `.exe` em uso é renomeado
+  ("Reiniciar agora" só antecipa): as sobras `.old`/`.descartado` de uma troca anterior são apagadas antes (se não der, a troca nem começa), journal, os antigos vão para `_atualizacao\anterior\` (o `.exe` em uso é renomeado
   para `.old`), o `.exe` por último. Falha no meio: tudo volta. Queda de energia no meio: a abertura seguinte desfaz pelo
   journal. Depois de trocar, o `DisplayVersion` da desinstalação é atualizado e o painel pede o Atualizar no jogo.
 - Só as árvores do programa entram (`ConfiguradorYakuza.exe(.config)`, `motor\`, `python\`, `conteudo\`, `previa\`). A
   pasta do programa também guarda o estado do jogador (`jogos\`, `extensoes\`, `configurador.json`): nada disso é
   tocado.
-- **Chave das atualizações:** `%USERPROFILE%\.yakuza\chave_atualizacoes.key` (criada por
+- **Chave das atualizações:** `%USERPROFILE%\.yakuza\chave_atualizacoes.key`, cifrada pelo Windows (§19) (criada por
   `instalador\criar_chave_atualizacoes.py`; separada da chave das extensões; nunca em repositório; cópias num
   gerenciador de senhas). Perdê-la para a atualização automática até cada jogador baixar um instalador novo.
 - **Montagem:** `montar.py` gera em `saida\instalador\<versão>\release\` o `.exe`, o manifesto, a assinatura e as
-  4 partes (`--minima`, versão mais antiga que atualiza para esta); `publicar.py conferir` exige que o manifesto confira com os arquivos do `.exe`.
+  4 partes (`--minima`, versão mais antiga que atualiza para esta); `publicar.py conferir` exige que o manifesto confira com os arquivos do `.exe` e, desde a v1.2.0, a revisão de segurança aprovada (§19).
 - **Se o antivírus reclamar** (teste com Defender e SmartScreen por uma pré-release pública, ou relato de jogador):
   `"atualizacao_automatica": false` em `instalador` do `conteudo.json` desliga o nível 2 para todos no próximo deploy do
   site, e a versão seguinte sai com `Atualizador.Permitida = false`. Nada de contornar a detecção.
@@ -1331,3 +1331,51 @@ em 36 combinações; as entradas que o tema não muda seguem o servidor do jogad
 **Ampliar ao clicar** (`instalador\configurador\Ampliar.cs`): `Ampliavel.Ativo` (prévia do minimapa, anéis) e um botão de
 canto nas miniaturas de visual; a imagem abre por cima da janela, no maior tamanho que cabe sem passar do original, e
 fecha com clique ou Esc sem mudar nenhuma escolha.
+
+## 19. Segurança: revisão por versão, chaves cifradas e revogação (02/12/2026)
+
+**Revisão de segurança antes de publicar:** desde a v1.2.0, `python instalador\publicar.py conferir --versao vX` só
+aprova o `.exe` se houver `instalador\revisoes\<versão>.json` com a versão, o SHA-256 desse `.exe`, a contagem de achados
+por severidade (encontrados e em aberto) e `"aprovado": true`, sem achado crítico ou alto em aberto. A montagem do site
+usa a mesma conferência e para sem ela. Remontou, o SHA-256 muda e a aprovação antiga deixa de valer. Depois da revisão
+e da aprovação do autor:
+
+    python instalador\publicar.py registrar-revisao --versao v1.2.0 --encontrados 0,0,2,9,4 --data 2026-12-02
+
+(ordem: crítica, alta, média, baixa, informativa; `--em-aberto` tem a mesma ordem e vale `0,0,0,0,0` por padrão). O
+comando confere o resto da publicação, recusa gravar com achado crítico ou alto em aberto e grava o SHA-256 do `.exe`
+montado. O registro é público (só contagens); o relatório com os detalhes fica fora do repositório. Testes:
+`instalador\testes\testar_publicar.py`.
+
+**Chaves cifradas pelo Windows (DPAPI):** `chave_extensoes.key` e `chave_atualizacoes.key` em `%USERPROFILE%\.yakuza\`
+guardam `DPAPI:` + base64, cifradas para a conta do Windows do autor: uma cópia do arquivo não serve em outra conta nem
+em outro PC. As ferramentas que assinam (montagem, criadores de chave, gerador de extensões) decifram sem pedir senha
+por `ferramentas_repo\chaves.py`, que nunca imprime a chave.
+
+- `python ferramentas_repo\chaves.py situacao`: diz se cada chave está cifrada e se corresponde à chave pública que vai
+  no programa (`instalador\motor\*.pub`).
+- `python ferramentas_repo\chaves.py proteger`: converte uma chave em texto (hex) para cifrada, conferindo a ida e volta
+  antes de substituir. Ao trocar de PC: colar a chave em texto (da cópia no gerenciador de senhas) no `.key`, rodar
+  `proteger` e conferir com `situacao`.
+- Os criadores de chave recusam sobrescrever a privada ou a pública. Para trocar uma chave, as duas antigas saem antes.
+- Testes: `ferramentas_repo\testar_chaves.py`.
+
+**Revogação de extensões:** o campo `extensoes_revogadas` do bloco `instalador` do `conteudo.json` (até 64 SHA-256 do
+manifesto de cada extensão; o gerador de extensões imprime esse identificador) vai para o `instalador.json` do site. O
+Configurador guarda a lista em `<estado>\extensoes\revogadas.json`, que só cresce (tirar um item do site não religa
+nada). O motor desliga a extensão revogada na próxima aplicação, avisa o jogador e recusa importá-la de novo. Serve
+para uma extensão problemática já distribuída; trocar a chave pública das extensões numa versão nova invalida todas as
+assinadas com a antiga.
+
+**Endurecimentos da v1.2.0** (todos com teste de ataque):
+
+- Caminhos: nomes de dispositivo do Windows (`CON`, `NUL`, `COM1`…, inclusive `COM¹`, `CONIN$`) recusados em caminhos de
+  atualização, soltos e nomes de extensão e aparências (`_base.nome_reservado`); soltos de extensão só com extensões de
+  dados de uma lista de permitidos (`PERMITIDOS_SOLTO`).
+- Atualização: caminhos que só diferem em maiúsculas são recusados, e a troca compara sem diferenciar caixa.
+- Extensões: quantidade de entradas do zip lida do registro final antes de abrir (zip64 recusado); descompressão
+  sempre com teto (índices de extensão e entradas de `.pck`).
+- Caça ao Tesouro: dimensões lidas do cabeçalho antes de decodificar (até 16384 px de lado e 40 MP), também no Colar;
+  só PNG, JPG e BMP pela assinatura do arquivo; caminhos de rede (`\servidor\...`) recusados antes de abrir.
+- Site: links de espelho só com `https`.
+- Conferidor do repositório: procura a chave também em base64, base32 e hex maiúsculo.
