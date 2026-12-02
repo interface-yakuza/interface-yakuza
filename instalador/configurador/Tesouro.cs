@@ -85,6 +85,11 @@ namespace ConfiguradorYakuza
                 if (Clipboard.ContainsImage())
                 {
                     var img = Clipboard.GetImage();
+                    if (img != null && !TesouroUi.TamanhoAceito(img.PixelWidth, img.PixelHeight))
+                    {
+                        StatusTesouro("Essa imagem é grande demais. Use o print do mapa da quest.");
+                        return;
+                    }
                     if (img != null) { _ = ProcessarTesouro(img); return; }
                 }
                 if (Clipboard.ContainsFileDropList())
@@ -148,8 +153,12 @@ namespace ConfiguradorYakuza
             BitmapSource img;
             try
             {
-                using (var fs = File.OpenRead(arquivo))
-                    img = BitmapDecoder.Create(fs, BitmapCreateOptions.PreservePixelFormat, BitmapCacheOption.OnLoad).Frames[0];
+                img = TesouroUi.AbrirImagem(arquivo);
+            }
+            catch (InvalidDataException)
+            {
+                StatusTesouro("Essa imagem é grande demais. Use o print do mapa da quest.");
+                return;
             }
             catch (Exception)
             {
@@ -347,8 +356,7 @@ namespace ConfiguradorYakuza
                 || !File.Exists(System.IO.Path.Combine(tiles, "tiles.json"))) return;
             mapaTesouro = new TesouroBusca.Mapa(tiles);
             mapaTesouroChave = "imagens";
-            using (var fs = File.OpenRead(arq))
-                tesouroImagem = BitmapDecoder.Create(fs, BitmapCreateOptions.PreservePixelFormat, BitmapCacheOption.OnLoad).Frames[0];
+            tesouroImagem = TesouroUi.AbrirImagem(arq);
             tesouroPrint = TesouroUi.DeBitmap(tesouroImagem);
             ImgTesouroPrint.Source = tesouroImagem;
             TxtTesouroVazio.Visibility = Visibility.Collapsed;

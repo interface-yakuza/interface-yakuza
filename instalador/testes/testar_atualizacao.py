@@ -127,7 +127,10 @@ def main():
                           ("caminho no estado do jogador", lambda d: d["arquivos"].update({"jogos/abc/estado.json": d["arquivos"]["motor/motor.py"]})),
                           ("preferências", lambda d: d["arquivos"].update({"configurador.json": d["arquivos"]["motor/motor.py"]})),
                           ("nome de parte com barra", lambda d: d["partes"].update({"parte-../x.zip": {"tamanho": 1, "sha256": "0" * 64}})),
-                          ("formato novo", lambda d: d.update(formato=2))):
+                          ("formato novo", lambda d: d.update(formato=2)),
+                          ("nome de dispositivo (CON)", lambda d: d["arquivos"].update({"motor/CON": d["arquivos"]["motor/motor.py"]})),
+                          ("nome de dispositivo com extensão", lambda d: d["arquivos"].update({"previa/nul.png": d["arquivos"]["motor/motor.py"]})),
+                          ("pasta com nome de dispositivo", lambda d: d["arquivos"].update({"conteudo/com1/a.json": d["arquivos"]["motor/motor.py"]}))):
             b, s_ = assinado(alt)
             ok(recusa(lambda: AT.conferir(b, s_, "v1.2.0", "v1.3.0", v1, PUB)) is not None, f"{nome}: manifesto recusado inteiro")
 

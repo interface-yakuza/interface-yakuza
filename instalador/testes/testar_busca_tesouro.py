@@ -69,6 +69,21 @@ def rodar(exe, lista, tiles, pasta):
     return json.load(open(arq_saida, encoding="utf-8")), time.time() - t0
 
 
+def png_bomba(caminho, lado=25000):
+    """PNG pequeno em bytes (cinza, todo zero) e enorme em pixels: a 'bomba de pixels' da revisão de segurança."""
+    import struct
+    import zlib
+
+    def bloco(tipo, dados):
+        return struct.pack(">I", len(dados)) + tipo + dados + struct.pack(">I", zlib.crc32(tipo + dados) & 0xFFFFFFFF)
+    comp = zlib.compressobj(9)
+    linha = bytes(lado + 1)
+    idat = b"".join(comp.compress(linha) for _ in range(lado)) + comp.flush()
+    with open(caminho, "wb") as f:
+        f.write(b"\x89PNG\r\n\x1a\n" + bloco(b"IHDR", struct.pack(">IIBBBBB", lado, lado, 8, 0, 0, 0, 0))
+                + bloco(b"IDAT", idat) + bloco(b"IEND", b""))
+
+
 def main():
     casos = json.load(open(os.path.join(AQUI, "caca_ao_tesouro.json"), encoding="utf-8"))
     tol, raio = casos["tolerancia_x"], casos["raio_busca"]
@@ -108,10 +123,19 @@ def main():
             if os.path.isfile(arq):
                 lista.append({"imagem": arq, "dica": None})
                 esperado.append(("inteira", r, None))
+        # revisão de segurança v1.2.0 (S3): imagem enorme em pixels é recusada pelo tamanho, sem decodificar
+        bomba = os.path.join(t, "bomba.png")
+        png_bomba(bomba)
+        lista.append({"imagem": bomba, "dica": None})
+        esperado.append(("bomba", {"nome": "bomba de pixels"}, os.path.getsize(bomba)))
         res, seg = rodar(exe, lista, tiles, t)
         print(f"  ({len(lista)} buscas em {seg:.0f} s; mapa montado em {res['ms_mapa']} ms)")
         tempos = []
         for (tipo, c, extra), r in zip(esperado, res["resultados"]):
+            if tipo == "bomba":
+                ok("grande demais" in r.get("erro", ""),
+                   f"imagem de 25000×25000 pixels ({extra / 1e6:.1f} MB no disco) recusada pelo tamanho: {r.get('erro')}")
+                continue
             if "erro" in r:
                 ok(False, f"{c.get('nome') or c.get('arquivo')}: erro {r['erro']}")
                 continue

@@ -110,6 +110,17 @@ def t_manifesto():
               "data\\elements.data"):
         ok(recusa(gerar(manifesto(operacoes=[{"op": "solto", "destino": d, "arquivo": "a.bin"}]))),
            f"destino recusado: {d}")
+    # revisão de segurança v1.2.0 (S1/S2): nomes de dispositivo do Windows e só formatos de dados nos soltos
+    for d in ("gfx\\CON", "gfx\\nul.txt", "gfx\\com1.dds", "gfx\\LPT9.tga", "CONOUT$.txt", "gfx\\plugin.asi",
+              "gfx\\x.ocx", "gfx\\filtro.ax", "gfx\\leia.md", "gfx\\sem_extensao", "gfx\\a.dds:fluxo"):
+        ok(recusa(gerar(manifesto(operacoes=[{"op": "solto", "destino": d, "arquivo": "a.bin"}]))),
+           f"destino recusado (segurança): {d}")
+    ok(not recusa(gerar(manifesto(operacoes=[{"op": "solto", "destino": "gfx\\textures\\x.dds", "arquivo": "a.bin"}]))),
+       "destino com formato de dados continua aceito (.dds)")
+    ok(recusa(gerar(manifesto(operacoes=[{"op": "solto", "destino": "gfx\\a.txt", "arquivo": "CON.bin"}]),
+                {"CON.bin": b"x"})), "arquivo de dados com nome de dispositivo é recusado")
+    for i in ("con", "nul", "com1", "lpt3"):
+        ok(recusa(gerar(manifesto(id=i))), f"id com nome de dispositivo é recusado: {i}")
     ok(recusa(gerar(manifesto(formato=3)), "instalador_velho", "mais novo"), "formato novo pede instalador novo")
     ok(recusa(gerar(manifesto(operacoes=[{"op": "rodar", "arquivo": "a.bin"}])), "instalador_velho"),
        "operação desconhecida pede instalador novo")
