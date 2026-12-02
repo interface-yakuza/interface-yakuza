@@ -31,8 +31,11 @@ def criar(privada=A.CHAVE_PRIVADA, publica=A.CHAVE_PUBLICA, semente=None):
     if os.path.isfile(CHAVE_EXTENSOES) and A.ler_chave_publica(CHAVE_EXTENSOES) == pub:
         raise SystemExit("A chave gerada é igual à das extensões; rode de novo.")
     os.makedirs(os.path.dirname(privada), exist_ok=True)
-    with open(privada, "x", encoding="ascii") as f:
-        f.write(semente.hex() + "\n")
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("chaves_yakuza", os.path.join(AQUI, "..", "ferramentas_repo", "chaves.py"))
+    ch = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(ch)
+    ch.gravar_semente(privada, semente)  # cifrada pelo Windows (DPAPI); nunca sobrescreve
     with open(publica, "x", encoding="ascii") as f:
         f.write(pub.hex() + "  # chave publica Ed25519 das atualizacoes do programa\n")
     return privada, publica
@@ -41,7 +44,8 @@ def criar(privada=A.CHAVE_PRIVADA, publica=A.CHAVE_PUBLICA, semente=None):
 def main():
     privada, publica = criar()
     print(f"Chave privada: {privada}\nChave pública: {publica}\n"
-          "Guarde cópias da chave privada em lugar seguro (gerenciador de senhas; pendrive com .7z cifrado). "
+          "O arquivo fica cifrado para a sua conta do Windows: guarde também uma cópia de segurança no gerenciador "
+          "de senhas. "
           "Nunca a coloque em nenhum repositório.")
 
 

@@ -313,7 +313,7 @@ def link_valido(opcao, sha256):
     """Um link só vale para o arquivo com o SHA-256 registrado junto dele; o do GitHub, só se for de uma release."""
     if opcao.get("servico") == GITHUB and not str(opcao.get("url", "")).startswith(RELEASES):
         return False
-    return bool(opcao.get("url")) and opcao.get("sha256") == sha256
+    return str(opcao.get("url", "")).startswith("https://") and opcao.get("sha256") == sha256
 
 
 def render_orientacao(pacote):

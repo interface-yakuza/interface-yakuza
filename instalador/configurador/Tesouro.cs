@@ -84,6 +84,12 @@ namespace ConfiguradorYakuza
             {
                 if (Clipboard.ContainsImage())
                 {
+                    // confere as dimensões pelo cabeçalho do DIB antes de o Windows decodificar a imagem inteira
+                    if (Clipboard.GetData(DataFormats.Dib) is Stream dib && !TesouroUi.DibAceito(dib))
+                    {
+                        StatusTesouro("Essa imagem é grande demais. Use o print do mapa da quest.");
+                        return;
+                    }
                     var img = Clipboard.GetImage();
                     if (img != null && !TesouroUi.TamanhoAceito(img.PixelWidth, img.PixelHeight))
                     {
@@ -155,9 +161,11 @@ namespace ConfiguradorYakuza
             {
                 img = TesouroUi.AbrirImagem(arquivo);
             }
-            catch (InvalidDataException)
+            catch (InvalidDataException ex)
             {
-                StatusTesouro("Essa imagem é grande demais. Use o print do mapa da quest.");
+                StatusTesouro(TesouroUi.CaminhoDeRede(arquivo) ? "Abra a imagem de uma pasta do seu PC (não da rede)."
+                              : "Essa imagem é grande demais. Use o print do mapa da quest.");
+                _ = ex;
                 return;
             }
             catch (Exception)

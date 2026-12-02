@@ -24,11 +24,34 @@ namespace ConfiguradorYakuza
             if (b == null || !TamanhoAceito(b.PixelWidth, b.PixelHeight)) throw new InvalidDataException(GrandeDemais);
         }
 
-        /// <summary>Abre uma imagem de arquivo conferindo as dimensões pelo cabeçalho antes de decodificar os pixels.</summary>
+        /// <summary>Caminho de rede (\\servidor\... ou //servidor/...): abrir faria o Windows mandar as credenciais.</summary>
+        public static bool CaminhoDeRede(string arquivo) =>
+            arquivo != null && (arquivo.StartsWith(@"\\") || arquivo.StartsWith("//"));
+
+        /// <summary>Só PNG, JPG e BMP, pela assinatura do arquivo (não por qualquer codec instalado no Windows).</summary>
+        public static bool FormatoAceito(byte[] cabecalho, int n) =>
+            (n >= 8 && cabecalho[0] == 0x89 && cabecalho[1] == 0x50 && cabecalho[2] == 0x4E && cabecalho[3] == 0x47)
+            || (n >= 3 && cabecalho[0] == 0xFF && cabecalho[1] == 0xD8 && cabecalho[2] == 0xFF)
+            || (n >= 2 && cabecalho[0] == 0x42 && cabecalho[1] == 0x4D);
+
+        /// <summary>Dimensões de uma imagem DIB da área de transferência pelo cabeçalho (BITMAPINFOHEADER), sem decodificar.</summary>
+        public static bool DibAceito(Stream dib)
+        {
+            var h = new byte[12];
+            if (dib == null || dib.Read(h, 0, 12) < 12) return false;
+            int largura = BitConverter.ToInt32(h, 4), altura = Math.Abs(BitConverter.ToInt32(h, 8));
+            return TamanhoAceito(largura, altura);
+        }
+
+        /// <summary>Abre uma imagem de arquivo conferindo o local, o formato e as dimensões antes de decodificar os pixels.</summary>
         public static BitmapSource AbrirImagem(string arquivo)
         {
+            if (CaminhoDeRede(arquivo)) throw new InvalidDataException("imagens de pastas da rede não são aceitas");
             using (var fs = File.OpenRead(arquivo))
             {
+                var c = new byte[8];
+                if (!FormatoAceito(c, fs.Read(c, 0, 8))) throw new NotSupportedException("formato não aceito");
+                fs.Position = 0;
                 var cabecalho = BitmapDecoder.Create(fs, BitmapCreateOptions.DelayCreation, BitmapCacheOption.None).Frames[0];
                 if (!TamanhoAceito(cabecalho.PixelWidth, cabecalho.PixelHeight)) throw new InvalidDataException(GrandeDemais);
             }

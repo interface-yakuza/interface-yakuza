@@ -229,6 +229,19 @@ def t_camadas(cena):
     ok((r["novas"], r["trocadas"]) == (1, 1), "conta novas e trocadas")
     C.truncar(p, len(antes), antes[:12])
     ok(open(p, "rb").read() == antes, "truncar devolve byte a byte")
+    # revisão de segurança v1.2.0 (B5): entrada cujo zlib descomprime para mais que o tamanho da tabela
+    import zlib as Z
+    bomba_dados = Z.compress(b"\0" * (4 * 2**20), 9)
+    cam_b = CT.Camada("bomba", "x", [("surfaces\\bomba.dat".encode(), len(bomba_dados) + 4000, len(bomba_dados), lambda: bomba_dados)], {})
+    C.acrescentar(p, cam_b.itens)
+    with open(p, "rb") as f:
+        t_b = C.Tabela(f)
+        try:
+            C.ler_entrada(f, t_b, "surfaces\\bomba.dat")
+            ok(False, "entrada que descomprime além do tamanho da tabela é recusada")
+        except pck.PckError as ex:
+            ok("tamanho" in str(ex), "entrada que descomprime além do tamanho da tabela é recusada sem descomprimir tudo")
+    C.truncar(p, len(antes), antes[:12])
     r = C.acrescentar(p, cam.itens, remover=["SURFACES\\pasta\\arq007.dat", "surfaces\\nao_existe.dat"])
     e = entradas(p)
     ok(r["removidas"] == 1 and "surfaces\\pasta\\arq007.dat" not in e and "surfaces\\pasta\\arq008.dat" in e

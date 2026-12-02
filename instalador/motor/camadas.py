@@ -93,7 +93,11 @@ def ler_entrada(f, tabela, nome):
     if clen >= tam:
         return d
     try:
-        d = zlib.decompress(d)
+        dz = zlib.decompressobj()
+        d = dz.decompress(d, tam + 1)  # teto: o tamanho real gravado na tabela
+        if len(d) > tam or dz.unconsumed_tail:
+            raise PckError(f"{nome}: tamanho lido diferente do gravado na tabela")
+        d += dz.flush()
     except zlib.error as ex:
         raise PckError(f"{nome}: dados ilegíveis ({ex})")
     if len(d) != tam:

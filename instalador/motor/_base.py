@@ -12,12 +12,26 @@ if not os.path.isfile(os.path.join(AQUI, "pck.py")):
 
 
 # Nomes de dispositivo do Windows: um arquivo com esse nome (com ou sem extensão) não é um arquivo comum.
-NOMES_RESERVADOS = {"con", "prn", "aux", "nul", "conin$", "conout$"} | {f"{p}{i}" for p in ("com", "lpt") for i in range(10)}
+NOMES_RESERVADOS = ({"con", "prn", "aux", "nul", "conin$", "conout$"}
+                    | {f"{p}{i}" for p in ("com", "lpt") for i in list(range(10)) + ["\u00b9", "\u00b2", "\u00b3"]})
 
 
 def nome_reservado(parte):
     """True se a parte de um caminho é um nome de dispositivo do Windows (CON, NUL, COM1, LPT1.txt...)."""
     return parte.split(".")[0].strip().lower() in NOMES_RESERVADOS
+
+
+def descomprimir_limitado(dados, limite):
+    """zlib com teto: None se o resultado passar de limite bytes ou se os dados estiverem corrompidos."""
+    import zlib
+    try:
+        d = zlib.decompressobj()
+        r = d.decompress(dados, limite + 1)
+        if len(r) > limite or d.unconsumed_tail:
+            return None
+        return r + d.flush()
+    except zlib.error:
+        return None
 
 
 class ErroMotor(Exception):

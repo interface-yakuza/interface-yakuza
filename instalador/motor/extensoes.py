@@ -33,7 +33,7 @@ import stat
 import zipfile
 import zlib
 
-from _base import ErroMotor, nome_reservado
+from _base import ErroMotor, descomprimir_limitado, nome_reservado
 import camadas as C
 import conteudo as CT
 import ed25519 as ED
@@ -178,7 +178,7 @@ class Extensao:
     def _camada(self, op, i):
         idx, dados = self.dados[op["indice"]], self.dados[op["dados"]]
         itens, shas = [], {}
-        for n, t, g, o, s in json.loads(zlib.decompress(idx)):
+        for n, t, g, o, s in json.loads(_indice(idx)):
             bruto = bytes.fromhex(n)
             itens.append((bruto, t, g, lambda o=o, g=g: dados[o:o + g]))
             shas[C.nome_chave(bruto)] = s
@@ -376,7 +376,7 @@ def _validar_operacoes(m, dados):
                 if op.get(k) not in dados:
                     recusar(f"a camada cita um arquivo que não está na extensão: {op.get(k)!r}")
             try:
-                idx = json.loads(zlib.decompress(dados[op["indice"]]))
+                idx = json.loads(_indice(dados[op["indice"]]))
                 tam = len(dados[op["dados"]])
                 for n, t, g, o, s in idx:
                     nome = bytes.fromhex(n).decode("gbk").replace("/", "\\")
@@ -450,10 +450,36 @@ def _validar_manifesto(m):
     _validar_opcoes(m.get("opcoes", {}), m["formato"], abas, m["arquivos"])
 
 
+def _indice(dados):
+    """Índice de uma camada (JSON comprimido), com teto de tamanho."""
+    r = descomprimir_limitado(dados, LIMITE_MANIFESTO)
+    if r is None:
+        raise ValueError("índice grande demais ou corrompido")
+    return r
+
+
+def entradas_declaradas(bruto):
+    """(entradas, tamanho do diretório central) pelo registro final do zip, sem abrir o zip; None se não achar ou
+    se for zip64 (as extensões nunca são). Lido antes de qualquer outra coisa (revisão de segurança v1.2.0)."""
+    i = bruto.rfind(b"PK\x05\x06", max(0, len(bruto) - 65557))
+    if i < 0 or len(bruto) - i < 22:
+        return None
+    total = int.from_bytes(bruto[i + 10:i + 12], "little")
+    tamanho = int.from_bytes(bruto[i + 12:i + 16], "little")
+    if total == 0xFFFF or tamanho == 0xFFFFFFFF:
+        return None
+    return total, tamanho
+
+
 def ler_bytes(bruto, chave=None):
     """Extensao a partir dos bytes do .yakext. ErroExtensao com o motivo se algo não estiver certo."""
     if len(bruto) > LIMITE_TOTAL + LIMITE_MANIFESTO + 2**20:
         recusar("arquivo grande demais")
+    declarado = entradas_declaradas(bruto)
+    if declarado is None:
+        recusar("o arquivo não é uma extensão")
+    if declarado[0] > MAX_ARQUIVOS + 2 or declarado[1] > (MAX_ARQUIVOS + 2) * 400:
+        recusar("arquivos demais")
     try:
         z = zipfile.ZipFile(io.BytesIO(bruto))
         infos = z.infolist()

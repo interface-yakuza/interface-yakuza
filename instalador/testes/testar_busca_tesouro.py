@@ -128,10 +128,25 @@ def main():
         png_bomba(bomba)
         lista.append({"imagem": bomba, "dica": None})
         esperado.append(("bomba", {"nome": "bomba de pixels"}, os.path.getsize(bomba)))
+        # (B6) caminho de rede: recusado antes de qualquer acesso (o Windows mandaria as credenciais); GIF: formato fora da lista
+        lista.append({"imagem": "\\\\127.0.0.1\\yakuza_teste_nao_existe\\print.png", "dica": None})
+        esperado.append(("rede", {"nome": "caminho de rede"}, None))
+        gif = os.path.join(t, "imagem.gif")
+        with open(gif, "wb") as f:
+            f.write(b"GIF89a\x01\x00\x01\x00\x80\x00\x00\x00\x00\x00\xff\xff\xff!\xf9\x04\x01\x00\x00\x00\x00"
+                    b",\x00\x00\x00\x00\x01\x00\x01\x00\x00\x02\x02D\x01\x00;")
+        lista.append({"imagem": gif, "dica": None})
+        esperado.append(("gif", {"nome": "GIF"}, None))
         res, seg = rodar(exe, lista, tiles, t)
         print(f"  ({len(lista)} buscas em {seg:.0f} s; mapa montado em {res['ms_mapa']} ms)")
         tempos = []
         for (tipo, c, extra), r in zip(esperado, res["resultados"]):
+            if tipo == "rede":
+                ok("rede" in r.get("erro", ""), f"caminho de rede recusado sem acesso: {r.get('erro')}")
+                continue
+            if tipo == "gif":
+                ok("não é uma imagem" in r.get("erro", ""), f"GIF recusado (só PNG, JPG e BMP): {r.get('erro')}")
+                continue
             if tipo == "bomba":
                 ok("grande demais" in r.get("erro", ""),
                    f"imagem de 25000×25000 pixels ({extra / 1e6:.1f} MB no disco) recusada pelo tamanho: {r.get('erro')}")

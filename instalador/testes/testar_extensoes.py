@@ -119,6 +119,27 @@ def t_manifesto():
        "destino com formato de dados continua aceito (.dds)")
     ok(recusa(gerar(manifesto(operacoes=[{"op": "solto", "destino": "gfx\\a.txt", "arquivo": "CON.bin"}]),
                 {"CON.bin": b"x"})), "arquivo de dados com nome de dispositivo é recusado")
+    import _base as B
+    ok(all(B.nome_reservado(n) for n in ("COM\u00b9", "lpt\u00b3.txt", "CONIN$", "nul.tar.gz")) and not B.nome_reservado("console"),
+       "nomes de dispositivo com índice sobrescrito (COM¹) e CONIN$ reconhecidos; 'console' não")
+    ok(recusa(gerar(manifesto(operacoes=[{"op": "solto", "destino": "gfx\\COM\u00b9.gfx", "arquivo": "a.bin"}]))),
+       "destino COM¹.gfx recusado")
+    # zip com milhares de entradas: recusado pela contagem do registro final, antes de abrir o zip
+    import time
+    muitos = io.BytesIO()
+    with zipfile.ZipFile(muitos, "w", zipfile.ZIP_STORED) as z:
+        for k in range(20000):
+            z.writestr(f"{k:x}", b"")
+    t0 = time.time()
+    rec = recusa(muitos.getvalue(), texto="arquivos demais")
+    ok(rec and time.time() - t0 < 1.0, f"zip com 20000 entradas recusado em {time.time() - t0:.2f} s, antes de abrir o zip")
+    ok(recusa(b"nao e zip" * 10, texto="não é uma extensão"), "arquivo sem registro final de zip é recusado")
+    # índice de camada que descomprime para um tamanho enorme (só com a chave): recusado sem esgotar a memória
+    import zlib as Z
+    bomba = Z.compress(b"[" + b" " * (8 * 2**20) + b"]", 9)
+    mb = manifesto(operacoes=[{"op": "camada", "pacote": "shaders.pck", "indice": "c.idx", "dados": "c.dados"}])
+    ok(recusa(gerar(mb, {"c.idx": bomba, "c.dados": b"x"}), texto="índice da camada inválido"),
+       "índice de camada que descomprime para mais que o limite é recusado")
     for i in ("con", "nul", "com1", "lpt3"):
         ok(recusa(gerar(manifesto(id=i))), f"id com nome de dispositivo é recusado: {i}")
     ok(recusa(gerar(manifesto(formato=3)), "instalador_velho", "mais novo"), "formato novo pede instalador novo")

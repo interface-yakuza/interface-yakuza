@@ -19,6 +19,8 @@ Código de saída: 0 limpo, 1 algum problema (cada um listado com o arquivo e o 
 import argparse
 import json
 import os
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import re
 import subprocess
 import sys
@@ -87,11 +89,15 @@ def _marcas(caminho):
 def chave_privada(caminho=CHAVE_PRIVADA):
     """Formas da chave privada que não podem aparecer em nenhum arquivo: [semente em hexadecimal, semente crua]."""
     try:
-        with open(caminho, encoding="ascii") as f:
-            semente = bytes.fromhex(f.read().strip())
+        import chaves
+        semente = chaves.ler_semente(caminho)
     except (OSError, ValueError):
         return []
-    return [semente.hex().encode(), semente] if len(semente) >= 16 else []
+    if len(semente) < 16:
+        return []
+    import base64
+    return [semente.hex().encode(), semente.hex().upper().encode(), semente, base64.b64encode(semente),
+            base64.urlsafe_b64encode(semente), base64.b64encode(semente).rstrip(b"="), base64.b32encode(semente)]
 
 
 def chaves_privadas(caminhos=(CHAVE_PRIVADA, CHAVE_ATUALIZACOES)):

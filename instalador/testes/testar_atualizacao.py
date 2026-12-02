@@ -134,6 +134,19 @@ def main():
             b, s_ = assinado(alt)
             ok(recusa(lambda: AT.conferir(b, s_, "v1.2.0", "v1.3.0", v1, PUB)) is not None, f"{nome}: manifesto recusado inteiro")
 
+        # revisão de segurança v1.2.0 (B1): arquivo que só muda de maiúsculas é troca, nunca troca + remoção
+        d = json.loads(bruto)
+        d["arquivos"]["motor/Motor.py"] = d["arquivos"].pop("motor/motor.py")
+        bc = json.dumps(d).encode()
+        rc = AT.conferir(bc, ED.assinar(SEMENTE, bc), "v1.2.0", "v1.3.0", v1, PUB)
+        ok("motor/Motor.py" in rc["trocar"] and "motor/motor.py" not in rc["remover"],
+           f"só mudou a caixa: troca sem remover (trocar tem Motor.py; remover: {rc['remover']})")
+        d = json.loads(bruto)
+        d["arquivos"]["MOTOR/motor.py"] = d["arquivos"]["motor/motor.py"]
+        bd = json.dumps(d).encode()
+        ok(recusa(lambda: AT.conferir(bd, ED.assinar(SEMENTE, bd), "v1.2.0", "v1.3.0", v1, PUB)) is not None,
+           "manifesto com dois caminhos que só diferem na caixa é recusado")
+
         print("3) Preparo")
         baixadas = os.path.join(raiz, "baixadas")
         os.makedirs(baixadas)

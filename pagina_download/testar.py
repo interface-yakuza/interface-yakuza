@@ -751,6 +751,13 @@ def teste_instalador_github_e_desligar(raiz):
     espera_erro(montar.preparar_instalador, c, aprovado)
 
 
+def teste_links_so_https(raiz):
+    sha = "a" * 64
+    assert not montar.link_valido({"servico": "Espelho", "url": "http://exemplo.test/x", "sha256": sha}, sha)
+    assert not montar.link_valido({"servico": "Espelho", "url": "javascript:alert(1)", "sha256": sha}, sha)
+    assert montar.link_valido({"servico": "Espelho", "url": "https://exemplo.test/x", "sha256": sha}, sha)
+
+
 def teste_registrar_release(raiz):
     pacote = pacote_teste()
     conteudo = conteudo_teste(pacote)

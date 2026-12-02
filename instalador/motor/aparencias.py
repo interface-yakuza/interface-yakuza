@@ -7,6 +7,7 @@ JSON {"formato": 1, "nome", "classe", "sexo", "ini"}, sem nenhum dado do jogador
 A lista de seções e chaves vem das aparências reais do 1.2.6, 1.4.4 e 1.8.7 (decisão de projeto,
 decisão 7). Só biblioteca padrão.
 """
+from _base import nome_reservado
 import datetime
 import json
 import os
@@ -126,7 +127,7 @@ def limpar_nome(nome):
     if n.lower().endswith(".ini"):
         n = n[:-4]
     n = n.strip(" .")[:MAX_NOME].strip(" .")
-    if not n or n.upper().split(".")[0] in _RESERVADOS or n.lower() == "dir":
+    if not n or n.upper().split(".")[0] in _RESERVADOS or nome_reservado(n) or n.lower() == "dir":
         raise ErroMotor("nome_invalido", "Escolha outro nome para a aparência.")
     return n
 

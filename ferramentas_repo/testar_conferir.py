@@ -78,6 +78,13 @@ def main():
     ok(rodar({"backup/qualquer_nome.txt": semente.hex().upper().encode() + b"\n"}, chave=chave)[0],
        "a chave privada com outro nome é recusada (hexadecimal)")
     ok(rodar({"x.bin": b"..." + semente + b"..."}, chave=chave)[0], "a chave privada crua num binário é recusada")
+    # revisão de segurança v1.2.0 (B7): a semente em base64 também é achada
+    import base64
+    with tempfile.TemporaryDirectory() as tk:
+        kp = os.path.join(tk, "k.key")
+        open(kp, "w").write(semente.hex())
+        formas = CF.chave_privada(kp)
+    ok(rodar({"nota.txt": b"chave: " + base64.b64encode(semente)}, chave=formas)[0], "a chave privada em base64 é recusada")
     ok(rodar({"c.md": b"C:\\Users\\fulano123\\pasta"}, pessoais=["fulano123"])[0], "dado pessoal da máquina")
     with tempfile.TemporaryDirectory() as t:
         p = os.path.join(t, "marcas.json")
@@ -95,7 +102,7 @@ def main():
            "ignorar_em: a marca do recurso não vale nos arquivos do servidor; as outras marcas, sim")
         k = os.path.join(t, "k.key")
         open(k, "w").write(semente.hex() + "\n")
-        ok(CF.chave_privada(k) == chave and CF.chave_privada(os.path.join(t, "nao.key")) == [],
+        ok(CF.chave_privada(k)[:1] == chave[:1] and chave[1] in CF.chave_privada(k) and CF.chave_privada(os.path.join(t, "nao.key")) == [],
            "chave privada lida do arquivo (ou nenhuma, sem ele)")
     print(f"\n{'TUDO CERTO' if not falhas else f'{len(falhas)} FALHAS'}")
     return 1 if falhas else 0

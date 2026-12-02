@@ -62,7 +62,8 @@ def gerar(semente=SEMENTE_TESTE, **k):
 if __name__ == "__main__":
     semente = SEMENTE_TESTE
     if "--chave-do-projeto" in sys.argv:
-        with open(os.path.join(os.path.expanduser("~"), ".yakuza", "chave_extensoes.key"), encoding="ascii") as f:
-            semente = bytes.fromhex(f.read().strip())
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "ferramentas_repo"))
+        import chaves
+        semente = chaves.ler_semente(os.path.join(chaves.PASTA, "chave_extensoes.key"))
     with open(sys.argv[1], "wb") as f:
         f.write(gerar(semente))

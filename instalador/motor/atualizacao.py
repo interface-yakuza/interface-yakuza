@@ -164,8 +164,18 @@ def ler_semente(caminho=CHAVE_PRIVADA):
         raise SystemExit(f"A chave privada das atualizações não está em {caminho}. Crie com "
                          "'python instalador\\criar_chave_atualizacoes.py' (uma vez só) ou restaure a cópia de "
                          "segurança. Nada foi gerado.")
-    with open(caminho, encoding="ascii") as f:
-        return bytes.fromhex(f.read().strip())
+    # cifrada pelo Windows (DPAPI): o leitor fica nas ferramentas do repositório, só no PC de quem assina
+    import importlib.util
+    rep = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "ferramentas_repo", "chaves.py")
+    if not os.path.isfile(rep):
+        raise SystemExit("As ferramentas do repositório (ferramentas_repo\\chaves.py) não estão aqui. Nada foi gerado.")
+    spec = importlib.util.spec_from_file_location("chaves_yakuza", rep)
+    ch = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(ch)
+    try:
+        return ch.ler_semente(caminho)
+    except (OSError, ValueError) as ex:
+        raise SystemExit(f"A chave privada das atualizações não pôde ser lida: {ex} Nada foi gerado.")
 
 
 # ------------------------------------------------------------------ conferência
@@ -203,6 +213,8 @@ def validar(bruto):
             recusar(f"arquivo inválido no manifesto: {rel!r}")
     if "ConfiguradorYakuza.exe" not in arquivos:
         recusar("manifesto sem o Configurador")
+    if len({rel.lower() for rel in arquivos}) != len(arquivos):
+        recusar("manifesto com dois caminhos que só diferem nas maiúsculas")
     return m
 
 
@@ -221,10 +233,15 @@ def conferir(bruto, assinatura, versao_instalada, versao_anunciada, raiz, chave=
     if versao_partes(versao_instalada) < versao_partes(m["minima"]):
         recusar(f"a {m['versao']} não atualiza a partir da {versao_instalada}; baixe o instalador")
     instalados = arquivos_do_programa(raiz)
-    trocar = sorted(rel for rel, a in m["arquivos"].items()
-                    if rel not in instalados or os.path.getsize(instalados[rel]) != a["tamanho"]
-                    or sha_arquivo(instalados[rel]) != a["sha256"])
-    remover = sorted(rel for rel in instalados if rel not in m["arquivos"])
+    # o Windows não diferencia maiúsculas: um arquivo que só mudou de caixa é troca, nunca troca + remoção
+    por_caixa = {rel.lower(): p for rel, p in instalados.items()}
+    novos = {rel.lower() for rel in m["arquivos"]}
+    def diferente(rel, a):
+        p = por_caixa.get(rel.lower())
+        return p is None or os.path.basename(p) != rel.split("/")[-1] or os.path.getsize(p) != a["tamanho"] \
+            or sha_arquivo(p) != a["sha256"]
+    trocar = sorted(rel for rel, a in m["arquivos"].items() if diferente(rel, a))
+    remover = sorted(rel for rel in instalados if rel.lower() not in novos)
     partes = sorted({m["arquivos"][rel]["parte"] for rel in trocar})
     return {"versao": m["versao"], "partes": partes, "bytes": sum(m["partes"][p]["tamanho"] for p in partes),
             "trocar": trocar, "remover": remover, "exe": "ConfiguradorYakuza.exe" in trocar}
