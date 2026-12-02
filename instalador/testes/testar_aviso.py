@@ -188,6 +188,19 @@ def atualizacao(rodar, app, raiz):
     # com troca do .exe
     v3 = os.path.join(raiz, "v3")
     nova_versao(app, v3, "v9.1.0", exe_novo=True)
+    # um .old de uma troca anterior que não pôde ser apagado (antivírus segurando): a troca nem começa,
+    # em vez de o Reverter tomar o .old antigo pelo .exe trocado
+    antes = programa(app)
+    velho = os.path.join(app, "ConfiguradorYakuza.exe.old")
+    open(velho, "wb").write(b"sobra antiga")
+    trava = open(velho, "rb")  # aberto pelo Python: o Windows não deixa apagar
+    try:
+        d = rodar("--atualizar", "v9.1.0", "@")
+    finally:
+        trava.close()
+    ok(not d["aplicada"] and programa(app) == antes and not os.path.exists(os.path.join(app, "_atualizacao", "journal.json")),
+       f".old antigo preso: a troca não começa e nada muda ({d.get('mensagem_troca')})")
+    os.remove(velho)
     d = rodar("--atualizar", "v9.1.0", "@")
     ok(d["ok"] and d["aplicada"] and d["exe"] and programa(app) == programa(v3)
        and os.path.isfile(os.path.join(app, "ConfiguradorYakuza.exe.old")), "com o .exe: trocado em uso (o antigo vira .old)")

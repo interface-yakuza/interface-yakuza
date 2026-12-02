@@ -76,6 +76,42 @@ def main():
         ok("pacotes de atualização" in erro(lambda: c.nova(versao="v1.2.0").conferir("v1.2.0")),
            "a partir da v1.2.0: sem os pacotes de atualização, recusa")
         ok("inválida" in erro(lambda: c.conferir("../x")), "versão inválida")
+        print("1b) Revisão de segurança")
+        rev = os.path.join(raiz, "revisoes")
+        c.nova(versao="v1.2.0")
+        sha = P._sha(os.path.join(c.saida, "Instalador-Yakuza-v1.2.0.exe"))
+        zeros = dict.fromkeys(P.SEVERIDADES, 0)
+        ok("Falta a revisão" in erro(lambda: P.conferir_revisao("v1.2.0", sha, rev)), "sem registro: recusa")
+
+        def gravar_rev(**muda):
+            os.makedirs(rev, exist_ok=True)
+            r = {"versao": "v1.2.0", "sha256": sha, "data": "2026-12-02", "encontrados": zeros, "em_aberto": zeros,
+                 "aprovado": True, **muda}
+            with open(os.path.join(rev, "v1.2.0.json"), "w", encoding="utf-8") as f:
+                json.dump(r, f)
+        gravar_rev()
+        ok(erro(lambda: P.conferir_revisao("v1.2.0", sha, rev)) == "", "aprovada para este .exe: passa")
+        gravar_rev(sha256="0" * 64)
+        ok("outro .exe" in erro(lambda: P.conferir_revisao("v1.2.0", sha, rev)), "remontou (SHA-256 novo): a aprovação antiga não vale")
+        gravar_rev(em_aberto={**zeros, "alta": 1})
+        ok("crítico ou alto" in erro(lambda: P.conferir_revisao("v1.2.0", sha, rev)), "achado alto em aberto: recusa")
+        gravar_rev(aprovado=False)
+        ok("não foi aprovada" in erro(lambda: P.conferir_revisao("v1.2.0", sha, rev)), "sem a aprovação do usuário: recusa")
+        gravar_rev(em_aberto={"critica": 0})
+        ok("inválido" in erro(lambda: P.conferir_revisao("v1.2.0", sha, rev)), "registro incompleto: recusa")
+        os.remove(os.path.join(rev, "v1.2.0.json"))
+        P.conferir_atualizacao, antigo = (lambda *a, **k: None), P.conferir_atualizacao
+        try:
+            ok("Falta a revisão" in erro(lambda: P.conferir("v1.2.0", c.saida, rev)), "conferir: a v1.2.0 exige a revisão")
+            ok(erro(lambda: P.conferir("v1.1.9", c.nova().saida, rev)) == "", "versões anteriores à v1.2.0 não exigem")
+            c.nova(versao="v1.2.0")
+            ok("crítico ou alto" in erro(lambda: P.registrar_revisao("v1.2.0", zeros, {**zeros, "critica": 1}, "2026-12-02",
+                                                                     c.saida, rev)), "não grava aprovação com achado crítico")
+            arq = P.registrar_revisao("v1.2.0", {**zeros, "media": 2}, zeros, "2026-12-02", c.saida, rev)
+            ok(erro(lambda: P.conferir("v1.2.0", c.saida, rev)) == "" and json.load(open(arq, encoding="utf-8"))["aprovado"],
+               "registrar-revisao grava o SHA-256 do .exe montado e a conferência passa")
+        finally:
+            P.conferir_atualizacao = antigo
         print("2) Dados pessoais")
         termos = MT.termos_pessoais()
         ok(os.environ["USERNAME"].lower() in termos and "pw interfaces" in termos, "termos do PC entram sozinhos")

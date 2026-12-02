@@ -1,7 +1,8 @@
 """Chaves de assinatura cifradas pelo Windows (DPAPI), só no PC de quem assina.
 
     python ferramentas_repo/chaves.py proteger     converte as chaves em texto (hex) para cifradas, conferindo antes
-    python ferramentas_repo/chaves.py situacao     diz se cada chave está cifrada (nunca imprime a chave)
+    python ferramentas_repo/chaves.py situacao     diz se cada chave está cifrada e se corresponde à pública do programa
+                                                   (nunca imprime a chave)
 
 O arquivo cifrado guarda "DPAPI:" + base64 do bloco do CryptProtectData (escopo da conta do Windows): uma cópia dele não
 serve em outra conta nem em outro PC. A cópia de segurança em texto fica fora do PC (gerenciador de senhas).
@@ -117,8 +118,27 @@ def main(argv=None):
         if a[0] == "proteger":
             print(f"{n}: {'convertida para cifrada (DPAPI)' if converter(p) else 'já estava cifrada'}")
         else:
-            print(f"{n}: {'cifrada (DPAPI)' if cifrada(p) else 'EM TEXTO (rode: python ferramentas_repo/chaves.py proteger)'}")
+            print(f"{n}: {'cifrada (DPAPI)' if cifrada(p) else 'EM TEXTO (rode: python ferramentas_repo/chaves.py proteger)'}"
+                  f"; {confere_publica(p, n)}")
     return 0
+
+
+def confere_publica(caminho, nome):
+    """Diz se a chave corresponde à pública que vai no programa (instalador/motor/<nome>.pub). Nunca imprime a chave."""
+    motor = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "instalador", "motor")
+    pub = os.path.join(motor, nome[:-4] + ".pub")
+    if not os.path.isfile(pub):
+        return "sem chave pública para comparar"
+    sys.path.insert(0, motor)
+    import ed25519 as ED
+    try:
+        semente = ler_semente(caminho)
+    except (OSError, ValueError) as ex:
+        return f"NÃO LIDA ({ex})"
+    with open(pub, encoding="ascii") as f:
+        esperada = bytes.fromhex(f.read().split()[0])
+    return "confere com a chave pública do programa" if ED.chave_publica(semente) == esperada \
+        else "NÃO CONFERE com a chave pública do programa"
 
 
 if __name__ == "__main__":

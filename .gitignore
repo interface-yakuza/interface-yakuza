@@ -53,6 +53,8 @@
 !/instalador/motor/
 !/instalador/testes/
 !/instalador/configurador/
+# aprovação da revisão de segurança por versão (só contagens e o SHA-256; o relatório fica no privado)
+!/instalador/revisoes/
 /instalador/configurador/bin/
 /instalador/configurador/obj/
 

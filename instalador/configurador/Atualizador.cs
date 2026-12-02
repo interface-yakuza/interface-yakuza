@@ -231,6 +231,10 @@ namespace ConfiguradorYakuza
         static void Trocar(string versao, string preparo, List<string> trocar, List<string> remover)
         {
             if (Directory.Exists(Anterior)) Directory.Delete(Anterior, true);
+            // sobras de uma troca anterior: um .old antigo faria o Reverter achar que o .exe já foi trocado.
+            // Se não der para apagar (antivírus segurando), a exceção sai antes do journal e nada é tocado.
+            foreach (var sobra in new[] { ".old", ".descartado" })
+                if (File.Exists(NoPrograma(Exe) + sobra)) File.Delete(NoPrograma(Exe) + sobra);
             var ordem = trocar.Where(x => x != Exe).Select(x => (rel: x, novo: true))
                               .Concat(remover.Where(x => x != Exe).Select(x => (rel: x, novo: false))).ToList();
             if (trocar.Contains(Exe)) ordem.Add((Exe, true));
