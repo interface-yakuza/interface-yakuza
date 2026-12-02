@@ -111,6 +111,9 @@ namespace ConfiguradorYakuza
             var d = new JavaScriptSerializer { MaxJsonLength = LimiteBytes, RecursionLimit = 4 }
                 .Deserialize<Dictionary<string, object>>(txt);
             if (d == null || !(d.TryGetValue("formato", out var f) && f is int fi && fi == 1)) return null;
+            // extensões revogadas valem mesmo sem versão nova: só desligam, e ficam guardadas no PC
+            if (d.TryGetValue("extensoes_revogadas", out var er) && er is System.Collections.ArrayList rev)
+                Revogacoes.Acrescentar(rev.OfType<string>().Take(Revogacoes.LimiteSite));
             string v = d.TryGetValue("versao", out var vo) ? vo as string : null;
             if (!Maior(v, versaoAtual)) return null;
             var r = new VersaoNova { Versao = v };
@@ -123,6 +126,44 @@ namespace ConfiguradorYakuza
                     if (limpa != "") r.Novidades.Add(limpa);
                 }
             return r;
+        }
+    }
+
+    /// <summary>Extensões revogadas pelo autor (SHA-256 do manifesto), em extensoes\revogadas.json. A lista só cresce:
+    /// o site parar de anunciar ou o PC ficar sem internet não religa nada.</summary>
+    public static class Revogacoes
+    {
+        public const int LimiteSite = 64, LimiteGuardado = 4096;
+        static readonly Regex Id = new Regex("^[0-9a-f]{64}\\z");
+        public static string Caminho => Path.Combine(Motor.Estado, "extensoes", "revogadas.json");
+
+        public static List<string> Guardadas()
+        {
+            try
+            {
+                if (File.Exists(Caminho) && new JavaScriptSerializer().Deserialize<object>(File.ReadAllText(Caminho)) is object[] a)
+                    return a.OfType<string>().Where(x => Id.IsMatch(x)).Take(LimiteGuardado).ToList();
+            }
+            catch (Exception) { }
+            return new List<string>();
+        }
+
+        /// <summary>Acrescenta os identificadores válidos que ainda não estão guardados. Nunca lança exceção.</summary>
+        public static bool Acrescentar(IEnumerable<string> novos)
+        {
+            try
+            {
+                var lista = Guardadas();
+                var acrescentar = novos.Where(x => x != null && Id.IsMatch(x) && !lista.Contains(x)).Distinct().ToList();
+                if (acrescentar.Count == 0 || lista.Count + acrescentar.Count > LimiteGuardado) return false;
+                lista.AddRange(acrescentar);
+                Directory.CreateDirectory(Path.GetDirectoryName(Caminho));
+                string tmp = Caminho + ".novo";
+                File.WriteAllText(tmp, Motor.Json(lista.ToArray()));
+                if (File.Exists(Caminho)) File.Replace(tmp, Caminho, null); else File.Move(tmp, Caminho);
+                return true;
+            }
+            catch (Exception) { return false; }
         }
     }
 

@@ -751,6 +751,23 @@ def teste_instalador_github_e_desligar(raiz):
     espera_erro(montar.preparar_instalador, c, aprovado)
 
 
+def teste_extensoes_revogadas(raiz):
+    h = "e" * 64
+    assert montar.conferir_revogadas([h, h]) == [h]
+    for ruim in (["E" * 64], ["x"], "texto", [f"{i:064x}" for i in range(65)]):
+        try:
+            montar.conferir_revogadas(ruim)
+            raise AssertionError(f"aceitou {str(ruim)[:30]}")
+        except montar.ErroMontagem:
+            pass
+    inst = {"versao": "v1.2.0", "data": "2026-12-02", "novidades": ["x"], "sha256": "f" * 64,
+            "links": [{"servico": "Espelho", "url": "https://exemplo.test/x", "sha256": "f" * 64}], "extensoes_revogadas": [h]}
+    d = json.loads(montar.arquivo_de_versao(inst))
+    assert d["extensoes_revogadas"] == [h]
+    inst["extensoes_revogadas"] = []
+    assert "extensoes_revogadas" not in json.loads(montar.arquivo_de_versao(inst))
+
+
 def teste_links_so_https(raiz):
     sha = "a" * 64
     assert not montar.link_valido({"servico": "Espelho", "url": "http://exemplo.test/x", "sha256": sha}, sha)

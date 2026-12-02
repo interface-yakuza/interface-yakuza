@@ -195,6 +195,28 @@ def t_pasta():
            "recusada: nada é copiado")
         ativas, avisos, sit = X.carregar(pasta, "v2", CHAVE)
         ok(not ativas and sit[0]["situacao"] == "incompativel" and avisos, "interface incompatível fica desligada com aviso")
+        # revisão de segurança v1.2.0 (M1): extensão revogada pelo autor
+        guardada = X.ler(os.path.join(pasta, "teste.yakext"), CHAVE)
+        rev = os.path.join(pasta, X.REVOGADAS)
+        with open(rev, "w", encoding="utf-8") as f:
+            json.dump(["nao-e-hash", "A" * 64, 5, guardada.revogacao], f)
+        ok(X.revogadas(pasta) == {guardada.revogacao}, "lista de revogadas: só SHA-256 em hexadecimal minúsculo vale")
+        ativas, avisos, sit = X.carregar(pasta, "v1", CHAVE)
+        ok(not ativas and sit[0]["situacao"] == "revogada" and "revogada pelo autor" in avisos[0],
+           "extensão revogada fica desligada com aviso")
+        try:
+            X.importar(pasta, escrever(guardada.bruto), aceitar=True, chave=CHAVE)
+            ok(False, "importar extensão revogada é recusado")
+        except X.ErroExtensao as ex:
+            ok("revogada pelo autor" in ex.mensagem, "importar extensão revogada é recusado")
+        X.importar(pasta, escrever(gerar(manifesto(versao="1.2.0"))), chave=CHAVE)
+        ativas, avisos, sit = X.carregar(pasta, "v1", CHAVE)
+        ok(len(ativas) == 1 and ativas[0].versao == "1.2.0", "versão nova (manifesto diferente) não fica revogada")
+        with open(rev, "w", encoding="utf-8") as f:
+            f.write("{quebrado")
+        ok(X.revogadas(pasta) == set(), "lista corrompida é lida como vazia, sem erro")
+        os.remove(rev)
+        X.importar(pasta, escrever(guardada.bruto), aceitar=True, chave=CHAVE)
         p = os.path.join(pasta, "teste.yakext")
         b = bytearray(open(p, "rb").read())
         b[-30] ^= 0xFF

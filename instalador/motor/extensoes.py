@@ -534,7 +534,9 @@ def ler_bytes(bruto, chave=None):
         recusar("o arquivo está corrompido")
     _validar_operacoes(m, dados)
     _validar_previas(m, dados)
-    return Extensao(m, dados, bruto, assinatura)
+    ext = Extensao(m, dados, bruto, assinatura)
+    ext.revogacao = hashlib.sha256(bruto_m).hexdigest()  # identificador usado na lista de revogadas
+    return ext
 
 
 def ler(caminho, chave=None):
@@ -548,12 +550,28 @@ def ler(caminho, chave=None):
 
 # ------------------------------------------------------------------ pasta de extensões importadas
 
+REVOGADAS = "revogadas.json"
+REVOGADA = "revogada pelo autor"
+RE_REVOGACAO = re.compile(r"[0-9a-f]{64}")
+
+
+def revogadas(pasta):
+    """Identificadores (SHA-256 do manifesto) das extensões revogadas, guardados pelo Configurador. Só cresce."""
+    try:
+        with open(os.path.join(pasta, REVOGADAS), encoding="utf-8") as f:
+            lista = json.load(f)
+    except (OSError, ValueError):
+        return set()
+    return {x for x in lista[:4096] if isinstance(x, str) and RE_REVOGACAO.fullmatch(x)} if isinstance(lista, list) else set()
+
+
 def carregar(pasta, versao_interface, chave=None):
     """(ativas, avisos, situacao) das extensões importadas. Alterada ou incompatível fica de fora, com aviso.
     situacao: [{id, nome, versao, situacao: ativa|incompativel|alterada, mensagem}]."""
     ativas, avisos, situacao = [], [], []
     if not os.path.isdir(pasta):
         return ativas, avisos, situacao
+    rev = revogadas(pasta)
     for n in sorted(os.listdir(pasta)):
         if not n.endswith(SUFIXO):
             continue
@@ -571,6 +589,11 @@ def carregar(pasta, versao_interface, chave=None):
             avisos.append(msg)
             situacao.append({"id": n[:-len(SUFIXO)], "nome": ext.nome, "versao": ext.versao, "situacao": "alterada",
                              "mensagem": msg})
+            continue
+        if ext.revogacao in rev:
+            msg = f"A extensão {ext.nome} {ext.versao} foi desligada: {REVOGADA}. Remova-a ou importe uma versão nova."
+            avisos.append(msg)
+            situacao.append({**ext.descrever(), "situacao": "revogada", "mensagem": msg})
             continue
         if not ext.compativel(versao_interface):
             msg = (f"A extensão {ext.nome} {ext.versao} não é compatível com a interface {versao_interface} e ficou "
@@ -605,6 +628,9 @@ def _limpar_previas(pasta, ativas):
 def importar(pasta, arquivo, aceitar=False, chave=None):
     """Confere e copia o .yakext para a pasta. Mais nova (ou igual) troca a importada; mais velha pede --aceitar."""
     ext = ler(arquivo, chave)
+    if ext.revogacao in revogadas(pasta):
+        raise ErroExtensao("extensao_recusada", f"A extensão {ext.nome} {ext.versao} foi {REVOGADA} e não pode ser "
+                                                "importada. Nada foi copiado.")
     destino = os.path.join(pasta, ext.id + SUFIXO)
     anterior = None
     if os.path.isfile(destino):

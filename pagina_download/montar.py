@@ -420,8 +420,19 @@ def preparar_instalador(conteudo, conferir=conferir_instalador):
     automatica = cfg.get("atualizacao_automatica", True)
     if not isinstance(automatica, bool):
         raise ErroMontagem("instalador.atualizacao_automatica precisa ser true ou false.")
+    revogadas = conferir_revogadas(cfg.get("extensoes_revogadas", []))
     return dict(dados, links=filtrar_servicos(cfg["links"], cfg["versao"]), novidades=novidades, video=video,
-                problemas=cfg.get("problemas", []), passos=cfg["passos"], atualizacao_automatica=automatica)
+                problemas=cfg.get("problemas", []), passos=cfg["passos"], atualizacao_automatica=automatica,
+                extensoes_revogadas=revogadas)
+
+
+def conferir_revogadas(lista):
+    """Extensões revogadas: SHA-256 do manifesto (64 caracteres hexadecimais minúsculos), até 64."""
+    if not isinstance(lista, list) or len(lista) > 64 or not all(
+            isinstance(x, str) and re.fullmatch(r"[0-9a-f]{64}", x) for x in lista):
+        raise ErroMontagem("instalador.extensoes_revogadas precisa ser uma lista de até 64 SHA-256 em hexadecimal "
+                           "minúsculo (o identificador que o gerador de extensões mostra).")
+    return sorted(set(lista))
 
 
 def dados_do_instalador(versao, saida=INSTALADOR_SAIDA):
@@ -646,6 +657,8 @@ def arquivo_de_versao(inst):
     d = {"formato": 1, "versao": inst["versao"], "data": inst["data"], "novidades": inst["novidades"]}
     if inst.get("atualizacao_automatica") is False:  # só desliga: os programas publicados passam a só avisar
         d["atualizacao_automatica"] = False
+    if inst.get("extensoes_revogadas"):  # só desliga extensões; nada liga
+        d["extensoes_revogadas"] = inst["extensoes_revogadas"]
     dados = json.dumps(d, ensure_ascii=False, indent=1).encode("utf-8")
     if len(dados) > LIMITE_JSON:
         raise ErroMontagem("O arquivo de versão passa do limite do Configurador.")

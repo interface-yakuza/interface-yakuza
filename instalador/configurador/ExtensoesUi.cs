@@ -232,6 +232,7 @@ namespace ConfiguradorYakuza
                     ? string.Join("; ", OpcoesDeExtensao().Where(x => (string)x.Value["extensao"] == id)
                                                           .Select(x => $"{RotuloDeExtensao(x.Key)}: {ValorDeExtensao(x.Key, o)}"))
                     : sit == "incompativel" ? "desligada: não é compatível com esta versão da interface"
+                    : sit == "revogada" ? "desligada: revogada pelo autor (remova ou importe uma versão nova)"
                     : "ignorada: arquivo alterado ou de outra origem";
                 sp.Children.Add(new TextBlock { Text = estado, Style = (Style)FindResource("Nota"), TextWrapping = TextWrapping.Wrap });
                 g.Children.Add(sp);
