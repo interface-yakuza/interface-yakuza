@@ -3,6 +3,11 @@
   "downloads": {
     "surfaces.pck": [
       {
+        "servico": "GitHub",
+        "url": "https://github.com/interface-yakuza/interface-yakuza/releases/download/v1.2.0/surfaces.pck",
+        "sha256": "28df1b48344ff52f014120c3fbda6bf846bcd014a00a028bc92a73539239ad86"
+      },
+      {
         "servico": "Pixeldrain",
         "url": "https://pixeldrain.com/u/jjQw1wgm",
         "sha256": "735250ab33d11f313725a2d604d79240606f79d7ec0a7d8ebba19741d2931114"
@@ -14,6 +19,11 @@
       }
     ],
     "interfaces.pck": [
+      {
+        "servico": "GitHub",
+        "url": "https://github.com/interface-yakuza/interface-yakuza/releases/download/v1.2.0/interfaces.pck",
+        "sha256": "e966061493c21d888a84d83b6f83b5b4a0277d7f2d18b6c76b27449ecb48209d"
+      },
       {
         "servico": "Pixeldrain",
         "url": "https://pixeldrain.com/u/tqpEUSKi",
@@ -27,6 +37,11 @@
     ],
     "gfx.pck": [
       {
+        "servico": "GitHub",
+        "url": "https://github.com/interface-yakuza/interface-yakuza/releases/download/v1.2.0/gfx.pck",
+        "sha256": "bedf8f150280beec758ad94faff6b44293bc4c716a74b1a28588eab0da9a23c7"
+      },
+      {
         "servico": "Pixeldrain",
         "url": "https://pixeldrain.com/u/PGPkdyim",
         "sha256": "e234844f57c7fe480b360c8f9296d06628c1dd3a336ee8b396989c6707f944d8"
@@ -38,6 +53,11 @@
       }
     ],
     "trees.pck": [
+      {
+        "servico": "GitHub",
+        "url": "https://github.com/interface-yakuza/interface-yakuza/releases/download/v1.2.0/trees.pck",
+        "sha256": "a14f114e9209f190df18b715015e2aed4992a24f319724e31bd299d7c4112a5f"
+      },
       {
         "servico": "Pixeldrain",
         "url": "https://pixeldrain.com/u/UDWWfJj1",
@@ -348,8 +368,8 @@
     "links": [
       {
         "servico": "GitHub",
-        "url": "",
-        "sha256": ""
+        "url": "https://github.com/interface-yakuza/interface-yakuza/releases/download/v1.2.0/Instalador-Yakuza-v1.2.0.exe",
+        "sha256": "2eebed4d9d87aeee1753cf14a3589a0ec194ce15261e8e2f3f85a1365cb24df2"
       }
     ],
     "skins_grupos": {
