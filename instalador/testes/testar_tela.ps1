@@ -410,7 +410,7 @@ try {
         [System.Windows.Forms.Clipboard]::SetImage($bmp); $bmp.Dispose()
         Clicar 'BtnTesouroColar'
         $c = Esperar { $x = Texto 'TxtTesouroCoord'; if ($x -match '^\d+ \d+$') { $x } } 180
-        Conferir ($c -eq '302 959') "tesouro: print colado vira a coordenada do baú ($c)"
+        Conferir ($c -eq '302 959') "tesouro: print colado vira a coordenada do baú ($c)$(if (-not $c) { ' status: ' + (Texto 'TxtTesouroStatus') })"
         Clicar 'BtnTesouroCopiar'
         # a área de transferência pode estar ocupada logo depois do Copiar: tenta de novo
         $cop = Esperar { try { $t = [System.Windows.Forms.Clipboard]::GetText() } catch { $t = '' }; if ($t -match '^\d+, \d+$') { $t } } 10

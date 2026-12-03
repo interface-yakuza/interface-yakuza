@@ -65,5 +65,14 @@ if __name__ == "__main__":
         sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "ferramentas_repo"))
         import chaves
         semente = chaves.ler_semente(os.path.join(chaves.PASTA, "chave_extensoes.key"))
+    # o teste de tela importa no Configurador do pacote montado: a extensão declara também a versão dele (senão fica
+    # incompatível e sem abas a cada versão nova)
+    interfaces = ["v1", "v1.2.0"]
+    cj = os.path.join(AQUI, "..", "..", "saida", "instalador", "pacote", "conteudo", "conteudo.json")
+    if os.path.isfile(cj):
+        import json
+        v = json.load(open(cj, encoding="utf-8"))["versao"]
+        if v not in interfaces:
+            interfaces.append(v)
     with open(sys.argv[1], "wb") as f:
-        f.write(gerar(semente))
+        f.write(gerar(semente, interfaces=tuple(interfaces)))
