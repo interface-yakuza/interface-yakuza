@@ -131,7 +131,7 @@
       ]
     }
   },
-  "versao_atual": "v1.2.0",
+  "versao_atual": "v1.2.1",
   "provedor": {
     "prioridade": [
       "openai",
@@ -349,6 +349,27 @@
         }
       },
       "nota": "Botões discretos (texturas_derivadas): apagados normalmente, inteiros com o mouse por cima."
+    },
+    {
+      "arquivos": "interfaces\\map.xml",
+      "ajustar_controles": {
+        "Chk_Mail": {
+          "x": 291,
+          "y": 23,
+          "Width": 148,
+          "Height": 294
+        }
+      },
+      "nota": "v1.2.1: o jogo desenha o aviso de carta sempre em 291,23 (ignora o x/y) e estica a imagem para Width x Height. O tamanho do controle e a imagem do tamanho (texturas_derivadas) põem o envelope abaixo do ícone de horário, à direita das coordenadas. Os tamanhos derivados mudam só Width, Height e a imagem (minimapa_tamanhos.aviso_carta)."
+    },
+    {
+      "arquivos": "interfaces\\map.xml",
+      "imagens_controles": {
+        "Chk_Mail": {
+          "CheckedImage": "0ZiG\\mapa\\email_aviso_grande.tga"
+        }
+      },
+      "nota": "v1.2.1: imagem do aviso de carta do grande (texturas_derivadas)."
     }
   ],
   "direcoes_minimapa": {
@@ -453,6 +474,10 @@
           "Img_TreasureHint": {
             "x": 323,
             "y": 78
+          },
+          "Chk_Mail": {
+            "Width": 148,
+            "Height": 238
           }
         },
         "deslocar_controles": [
@@ -514,6 +539,10 @@
           "Img_TreasureHint": {
             "x": 351,
             "y": 50
+          },
+          "Chk_Mail": {
+            "Width": 148,
+            "Height": 182
           }
         },
         "deslocar_controles": [
@@ -550,6 +579,39 @@
             ]
           }
         ]
+      }
+    },
+    "aviso_carta": {
+      "nota": "O jogo desenha o controle do aviso de carta sempre em origem_jogo (medido nos prints do grande e do compacto) e estica a imagem para Width x Height: o envelope fica no canto inferior direito do controle. A geração exige o controle em origem_jogo, põe a imagem do tamanho (imagens) e confere o envelope desenhado contra a área dos textos (nome do lugar e coordenadas crescem para a esquerda a partir do x; distância do tanque cresce para a direita), os outros controles visíveis, o círculo do radar e a borda. largura_max_textos: estimativa do nome de lugar mais longo na fonte do minimapa (~30 caracteres).",
+      "controle": "Chk_Mail",
+      "largura_max_textos": 210,
+      "altura_linha": 15,
+      "textos_direita": [
+        "Txt_Address",
+        "Txt_xyz"
+      ],
+      "textos_esquerda": [
+        "Txt_TankDistance"
+      ],
+      "ignorar": [
+        "Win_Map",
+        "Hide_2",
+        "cover",
+        "cover1",
+        "Img_TreasureHint"
+      ],
+      "origem_jogo": [
+        291,
+        23
+      ],
+      "envelope": [
+        23,
+        17
+      ],
+      "imagens": {
+        "grande": "0ZiG\\mapa\\email_aviso_grande.tga",
+        "compacto": "0ZiG\\mapa\\email_aviso_compacto.tga",
+        "original": "0ZiG\\mapa\\email_aviso_original.tga"
       }
     }
   },
@@ -610,6 +672,1210 @@
         18,
         18
       ]
+    },
+    {
+      "de": "surfaces\\0ZiG\\mapa\\email.tga",
+      "para": "surfaces\\0ZiG\\mapa\\email_aviso_grande.tga",
+      "recorte": [
+        142,
+        250,
+        165,
+        267
+      ],
+      "tela": [
+        148,
+        294
+      ],
+      "nota": "v1.2.1: aviso de carta do minimapa grande. O jogo desenha o Chk_Mail sempre em 291,23 e estica a imagem para Width x Height; esta imagem tem o tamanho do controle, com o envelope no canto inferior direito, que cai em 416,300."
+    },
+    {
+      "de": "surfaces\\0ZiG\\mapa\\email.tga",
+      "para": "surfaces\\0ZiG\\mapa\\email_aviso_compacto.tga",
+      "recorte": [
+        142,
+        250,
+        165,
+        267
+      ],
+      "tela": [
+        148,
+        238
+      ],
+      "nota": "v1.2.1: aviso de carta do minimapa compacto. O jogo desenha o Chk_Mail sempre em 291,23 e estica a imagem para Width x Height; esta imagem tem o tamanho do controle, com o envelope no canto inferior direito, que cai em 416,244."
+    },
+    {
+      "de": "surfaces\\0ZiG\\mapa\\email.tga",
+      "para": "surfaces\\0ZiG\\mapa\\email_aviso_original.tga",
+      "recorte": [
+        142,
+        250,
+        165,
+        267
+      ],
+      "tela": [
+        148,
+        182
+      ],
+      "nota": "v1.2.1: aviso de carta do minimapa original. O jogo desenha o Chk_Mail sempre em 291,23 e estica a imagem para Width x Height; esta imagem tem o tamanho do controle, com o envelope no canto inferior direito, que cai em 416,188."
+    },
+    {
+      "de": "surfaces\\procbar-1024.tga",
+      "para": "surfaces\\procbar-1024.tga",
+      "remendos": [
+        {
+          "colunas": [
+            312,
+            552
+          ],
+          "de": 60,
+          "suave": 4,
+          "casar_bordas": 3
+        }
+      ],
+      "nota": "v1.2.1: barra de carregamento do login sem o selo com texto do servidor: as colunas do selo são cobertas pelo trecho vizinho da própria barra (depois, cores_cla a deixa vermelha)."
+    },
+    {
+      "de": "surfaces\\procbar-1280.tga",
+      "para": "surfaces\\procbar-1280.tga",
+      "remendos": [
+        {
+          "colunas": [
+            442,
+            660
+          ],
+          "de": 224,
+          "suave": 4,
+          "casar_bordas": 3
+        }
+      ],
+      "nota": "v1.2.1: barra de carregamento do login sem o selo com texto do servidor: as colunas do selo são cobertas pelo trecho vizinho da própria barra (depois, cores_cla a deixa vermelha)."
+    },
+    {
+      "de": "surfaces\\procbar-16-9.tga",
+      "para": "surfaces\\procbar-16-9.tga",
+      "remendos": [
+        {
+          "colunas": [
+            442,
+            660
+          ],
+          "de": 224,
+          "suave": 4,
+          "casar_bordas": 3
+        }
+      ],
+      "nota": "v1.2.1: barra de carregamento do login sem o selo com texto do servidor: as colunas do selo são cobertas pelo trecho vizinho da própria barra (depois, cores_cla a deixa vermelha)."
     }
-  ]
+  ],
+  "cores_cla": {
+    "nota": "v1.2.1: peças douradas, verdes e azuis da interface passam para o vermelho do clã, só trocando a cor (matiz e saturação; brilho e alfa preservados). Alvos medidos nas peças vermelhas do tema (mediana de matiz e saturação). Uma peça só é recolorida se estiver em 'aprovadas' com a mesma impressão digital.",
+    "faixas": {
+      "dourado": [
+        25,
+        68
+      ],
+      "verde": [
+        70,
+        170
+      ],
+      "azul": [
+        180,
+        262
+      ]
+    },
+    "rampa_graus": 8,
+    "saturacao_min": 0.22,
+    "alvo": {
+      "botoes": {
+        "matiz": 6.2,
+        "saturacao": 0.75,
+        "ganho_saturacao": 1.2
+      },
+      "detalhes": {
+        "matiz": 3.3,
+        "saturacao": 0.71,
+        "ganho_saturacao": 1.2
+      },
+      "entrada": {
+        "matiz": 3.3,
+        "saturacao": 0.71,
+        "ganho_saturacao": 1.2
+      }
+    },
+    "textos_alvo": "detalhes",
+    "pecas": [
+      {
+        "caminho": "surfaces\\version02\\系统\\技能栏\\打开高亮.tga",
+        "elemento": "Barra de skills: detalhes dourados",
+        "grupo": "detalhes",
+        "faixas": [
+          "dourado"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\系统\\技能栏\\打开正常.tga",
+        "elemento": "Barra de skills: detalhes dourados",
+        "grupo": "detalhes",
+        "faixas": [
+          "dourado"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\系统\\技能栏\\锁定按钮点亮.tga",
+        "elemento": "Barra de skills: detalhes dourados",
+        "grupo": "botoes",
+        "faixas": [
+          "dourado"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\系统\\技能栏\\锁定按钮.tga",
+        "elemento": "Barra de skills: detalhes dourados",
+        "grupo": "botoes",
+        "faixas": [
+          "dourado"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\系统\\技能栏\\换页按钮上点亮.tga",
+        "elemento": "Barra de skills: detalhes dourados",
+        "grupo": "botoes",
+        "faixas": [
+          "dourado"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\系统\\技能栏\\换页按钮上正常.tga",
+        "elemento": "Barra de skills: detalhes dourados",
+        "grupo": "botoes",
+        "faixas": [
+          "dourado"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\系统\\技能栏\\换页按钮下点亮.tga",
+        "elemento": "Barra de skills: detalhes dourados",
+        "grupo": "botoes",
+        "faixas": [
+          "dourado"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\系统\\技能栏\\换页按钮下正常.tga",
+        "elemento": "Barra de skills: detalhes dourados",
+        "grupo": "botoes",
+        "faixas": [
+          "dourado"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\系统\\技能栏\\翻转按钮点亮.tga",
+        "elemento": "Barra de skills: detalhes dourados",
+        "grupo": "botoes",
+        "faixas": [
+          "dourado"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\系统\\技能栏\\翻转按钮正常.tga",
+        "elemento": "Barra de skills: detalhes dourados",
+        "grupo": "botoes",
+        "faixas": [
+          "dourado"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\系统\\技能栏\\拖拽区域普通.tga",
+        "elemento": "Barra de skills: detalhes dourados",
+        "grupo": "detalhes",
+        "faixas": [
+          "dourado"
+        ]
+      },
+      {
+        "caminho": "surfaces\\expand_skill.tga",
+        "elemento": "Barra de skills: detalhes dourados",
+        "grupo": "detalhes",
+        "faixas": [
+          "dourado"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version01\\技能栏\\未激活.tga",
+        "elemento": "Barra de skills: detalhes dourados",
+        "grupo": "detalhes",
+        "faixas": [
+          "dourado"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version01\\技能栏\\激活.tga",
+        "elemento": "Barra de skills: detalhes dourados",
+        "grupo": "detalhes",
+        "faixas": [
+          "dourado",
+          "verde"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\系统\\技能栏\\换页按钮左上点亮.tga",
+        "elemento": "Barra de skills: detalhes dourados",
+        "grupo": "botoes",
+        "faixas": [
+          "dourado"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\系统\\技能栏\\换页按钮左上正常.tga",
+        "elemento": "Barra de skills: detalhes dourados",
+        "grupo": "botoes",
+        "faixas": [
+          "dourado"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\系统\\技能栏\\换页按钮左点亮.tga",
+        "elemento": "Barra de skills: detalhes dourados",
+        "grupo": "botoes",
+        "faixas": [
+          "dourado"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\系统\\技能栏\\换页按钮左正常.tga",
+        "elemento": "Barra de skills: detalhes dourados",
+        "grupo": "botoes",
+        "faixas": [
+          "dourado"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\系统\\技能栏\\换页按钮右点亮.tga",
+        "elemento": "Barra de skills: detalhes dourados",
+        "grupo": "botoes",
+        "faixas": [
+          "dourado"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\系统\\技能栏\\换页按钮右正常.tga",
+        "elemento": "Barra de skills: detalhes dourados",
+        "grupo": "botoes",
+        "faixas": [
+          "dourado"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\背景图\\一级底图\\右键悬浮1.tga",
+        "elemento": "Caixa de pergunta, missões e barras de rolagem",
+        "grupo": "detalhes",
+        "faixas": [
+          "dourado"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\按钮\\通用按钮\\通用中按钮普通.tga",
+        "elemento": "Caixa de pergunta, missões e barras de rolagem",
+        "grupo": "botoes",
+        "faixas": [
+          "dourado",
+          "verde"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\按钮\\通用按钮\\通用中按钮按下.tga",
+        "elemento": "Caixa de pergunta, missões e barras de rolagem",
+        "grupo": "botoes",
+        "faixas": [
+          "dourado",
+          "verde"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\按钮\\通用按钮\\通用中按钮高亮.tga",
+        "elemento": "Caixa de pergunta, missões e barras de rolagem",
+        "grupo": "botoes",
+        "faixas": [
+          "dourado",
+          "verde"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\滑动条\\滑动箭头上.tga",
+        "elemento": "Caixa de pergunta, missões e barras de rolagem",
+        "grupo": "detalhes",
+        "faixas": [
+          "dourado"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\滑动条\\滑动箭头下.tga",
+        "elemento": "Caixa de pergunta, missões e barras de rolagem",
+        "grupo": "detalhes",
+        "faixas": [
+          "dourado"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\滑动条\\滑动槽.tga",
+        "elemento": "Caixa de pergunta, missões e barras de rolagem",
+        "grupo": "detalhes",
+        "faixas": [
+          "dourado"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\滑动条\\滑块.tga",
+        "elemento": "Caixa de pergunta, missões e barras de rolagem",
+        "grupo": "detalhes",
+        "faixas": [
+          "dourado"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\系统\\小队面板\\组队信息1.tga",
+        "elemento": "Caixa de pergunta, missões e barras de rolagem",
+        "grupo": "detalhes",
+        "faixas": [
+          "dourado"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\按钮\\单选按钮\\中普通.tga",
+        "elemento": "Caixa de pergunta, missões e barras de rolagem",
+        "grupo": "botoes",
+        "faixas": [
+          "dourado"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\按钮\\单选按钮\\中选中.tga",
+        "elemento": "Caixa de pergunta, missões e barras de rolagem",
+        "grupo": "botoes",
+        "faixas": [
+          "dourado"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\按钮\\图形按钮\\展开按钮_普通.tga",
+        "elemento": "Caixa de pergunta, missões e barras de rolagem",
+        "grupo": "botoes",
+        "faixas": [
+          "dourado"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\按钮\\图形按钮\\收起按钮_普通.tga",
+        "elemento": "Caixa de pergunta, missões e barras de rolagem",
+        "grupo": "botoes",
+        "faixas": [
+          "dourado"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\按钮\\图形按钮\\展开按钮_选中.tga",
+        "elemento": "Caixa de pergunta, missões e barras de rolagem",
+        "grupo": "botoes",
+        "faixas": [
+          "dourado"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\按钮\\图形按钮\\收起按钮_选中.tga",
+        "elemento": "Caixa de pergunta, missões e barras de rolagem",
+        "grupo": "botoes",
+        "faixas": [
+          "dourado"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\按钮\\图形按钮\\喇叭_普通.tga",
+        "elemento": "Caixa de pergunta, missões e barras de rolagem",
+        "grupo": "botoes",
+        "faixas": [
+          "dourado"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\按钮\\图形按钮\\喇叭_按下.tga",
+        "elemento": "Caixa de pergunta, missões e barras de rolagem",
+        "grupo": "botoes",
+        "faixas": [
+          "dourado"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\按钮\\图形按钮\\任务追踪m键_普通.tga",
+        "elemento": "Caixa de pergunta, missões e barras de rolagem",
+        "grupo": "botoes",
+        "faixas": [
+          "dourado"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\按钮\\图形按钮\\任务追踪m键_按下.tga",
+        "elemento": "Caixa de pergunta, missões e barras de rolagem",
+        "grupo": "botoes",
+        "faixas": [
+          "dourado"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\按钮\\图形按钮\\任务追踪x键_正常.tga",
+        "elemento": "Caixa de pergunta, missões e barras de rolagem",
+        "grupo": "botoes",
+        "faixas": [
+          "dourado"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\按钮\\图形按钮\\任务追踪x键_按下.tga",
+        "elemento": "Caixa de pergunta, missões e barras de rolagem",
+        "grupo": "botoes",
+        "faixas": [
+          "dourado"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\按钮\\图形按钮\\问号_普通.tga",
+        "elemento": "Caixa de pergunta, missões e barras de rolagem",
+        "grupo": "botoes",
+        "faixas": [
+          "dourado"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\系统\\主界面\\二级\\gm【常态】.tga",
+        "elemento": "Ícones da barra de sistema (GM, ajuda, loja, recolher, sair)",
+        "grupo": "detalhes",
+        "faixas": [
+          "dourado",
+          "azul"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\系统\\主界面\\二级\\gm【按下】.tga",
+        "elemento": "Ícones da barra de sistema (GM, ajuda, loja, recolher, sair)",
+        "grupo": "detalhes",
+        "faixas": [
+          "verde",
+          "azul"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\系统\\主界面\\二级\\gm【高亮】.tga",
+        "elemento": "Ícones da barra de sistema (GM, ajuda, loja, recolher, sair)",
+        "grupo": "detalhes",
+        "faixas": [
+          "dourado",
+          "verde"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\系统\\主界面\\二级\\帮助【常态】.tga",
+        "elemento": "Ícones da barra de sistema (GM, ajuda, loja, recolher, sair)",
+        "grupo": "detalhes",
+        "faixas": [
+          "dourado",
+          "azul"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\系统\\主界面\\二级\\帮助【按下】.tga",
+        "elemento": "Ícones da barra de sistema (GM, ajuda, loja, recolher, sair)",
+        "grupo": "detalhes",
+        "faixas": [
+          "verde",
+          "azul"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\系统\\主界面\\二级\\帮助【高亮】.tga",
+        "elemento": "Ícones da barra de sistema (GM, ajuda, loja, recolher, sair)",
+        "grupo": "detalhes",
+        "faixas": [
+          "dourado",
+          "verde"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\系统\\主界面\\二级\\系统设置【常态】.tga",
+        "elemento": "Ícones da barra de sistema (GM, ajuda, loja, recolher, sair)",
+        "grupo": "detalhes",
+        "faixas": [
+          "dourado",
+          "azul"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\系统\\主界面\\二级\\系统设置【按下】.tga",
+        "elemento": "Ícones da barra de sistema (GM, ajuda, loja, recolher, sair)",
+        "grupo": "detalhes",
+        "faixas": [
+          "verde",
+          "azul"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\系统\\主界面\\二级\\系统设置【高亮】.tga",
+        "elemento": "Ícones da barra de sistema (GM, ajuda, loja, recolher, sair)",
+        "grupo": "detalhes",
+        "faixas": [
+          "dourado",
+          "verde"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\系统\\主界面\\二级\\重新选角色【常态】.tga",
+        "elemento": "Ícones da barra de sistema (GM, ajuda, loja, recolher, sair)",
+        "grupo": "detalhes",
+        "faixas": [
+          "dourado",
+          "azul"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\系统\\主界面\\二级\\重新选角色【按下】.tga",
+        "elemento": "Ícones da barra de sistema (GM, ajuda, loja, recolher, sair)",
+        "grupo": "detalhes",
+        "faixas": [
+          "verde",
+          "azul"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\系统\\主界面\\二级\\重新选角色【高亮】.tga",
+        "elemento": "Ícones da barra de sistema (GM, ajuda, loja, recolher, sair)",
+        "grupo": "detalhes",
+        "faixas": [
+          "dourado",
+          "verde"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\系统\\主界面\\二级\\退出【常态】.tga",
+        "elemento": "Ícones da barra de sistema (GM, ajuda, loja, recolher, sair)",
+        "grupo": "detalhes",
+        "faixas": [
+          "dourado",
+          "azul"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\系统\\主界面\\二级\\退出【按下】.tga",
+        "elemento": "Ícones da barra de sistema (GM, ajuda, loja, recolher, sair)",
+        "grupo": "detalhes",
+        "faixas": [
+          "verde",
+          "azul"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\系统\\主界面\\二级\\退出【高亮】.tga",
+        "elemento": "Ícones da barra de sistema (GM, ajuda, loja, recolher, sair)",
+        "grupo": "detalhes",
+        "faixas": [
+          "dourado",
+          "verde"
+        ]
+      },
+      {
+        "caminho": "surfaces\\window\\图片_gm.bmp",
+        "elemento": "Ícones da barra de sistema (GM, ajuda, loja, recolher, sair)",
+        "grupo": "detalhes",
+        "faixas": [
+          "verde"
+        ]
+      },
+      {
+        "caminho": "surfaces\\window\\图片_gm1.bmp",
+        "elemento": "Ícones da barra de sistema (GM, ajuda, loja, recolher, sair)",
+        "grupo": "detalhes",
+        "faixas": [
+          "verde"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\输入框图标框\\写字框_通用.tga",
+        "elemento": "Chat: botões e ícones",
+        "grupo": "detalhes",
+        "faixas": [
+          "dourado"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\列表\\列表框_反显3.dds",
+        "elemento": "Chat: botões e ícones",
+        "grupo": "detalhes",
+        "faixas": [
+          "dourado"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\列表\\列表框_反显2.dds",
+        "elemento": "Chat: botões e ícones",
+        "grupo": "detalhes",
+        "faixas": [
+          "dourado"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\系统\\聊天\\背景颜色按钮.tga",
+        "elemento": "Chat: botões e ícones",
+        "grupo": "botoes",
+        "faixas": [
+          "dourado"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\系统\\聊天\\聊天窗口大小普通.tga",
+        "elemento": "Chat: botões e ícones",
+        "grupo": "detalhes",
+        "faixas": [
+          "dourado"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\系统\\聊天\\聊天窗口大小按下.tga",
+        "elemento": "Chat: botões e ícones",
+        "grupo": "detalhes",
+        "faixas": [
+          "dourado"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\系统\\聊天\\聊天表情.tga",
+        "elemento": "Chat: botões e ícones",
+        "grupo": "detalhes",
+        "faixas": [
+          "dourado"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\系统\\聊天\\聊天表情按下.tga",
+        "elemento": "Chat: botões e ícones",
+        "grupo": "detalhes",
+        "faixas": [
+          "dourado"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\系统\\聊天\\聊天设置.tga",
+        "elemento": "Chat: botões e ícones",
+        "grupo": "detalhes",
+        "faixas": [
+          "dourado"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\系统\\聊天\\聊天设置按钮按下.tga",
+        "elemento": "Chat: botões e ícones",
+        "grupo": "botoes",
+        "faixas": [
+          "dourado"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\系统\\聊天\\清屏普通.tga",
+        "elemento": "Chat: botões e ícones",
+        "grupo": "detalhes",
+        "faixas": [
+          "dourado"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\系统\\聊天\\清屏按下.tga",
+        "elemento": "Chat: botões e ícones",
+        "grupo": "detalhes",
+        "faixas": [
+          "dourado"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\系统\\聊天\\聊天按钮中普通态.tga",
+        "elemento": "Chat: botões e ícones",
+        "grupo": "botoes",
+        "faixas": [
+          "dourado"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\系统\\聊天\\聊天按钮中高亮态.tga",
+        "elemento": "Chat: botões e ícones",
+        "grupo": "botoes",
+        "faixas": [
+          "dourado"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\系统\\聊天\\箭头下普通.tga",
+        "elemento": "Chat: botões e ícones",
+        "grupo": "detalhes",
+        "faixas": [
+          "dourado"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\系统\\聊天\\箭头下高亮.tga",
+        "elemento": "Chat: botões e ícones",
+        "grupo": "detalhes",
+        "faixas": [
+          "dourado"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\系统\\聊天\\聊天按钮大普通态.tga",
+        "elemento": "Chat: botões e ícones",
+        "grupo": "botoes",
+        "faixas": [
+          "dourado"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\系统\\聊天\\聊天按钮大高亮态.tga",
+        "elemento": "Chat: botões e ícones",
+        "grupo": "botoes",
+        "faixas": [
+          "dourado"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\系统\\聊天\\小按钮-常态.tga",
+        "elemento": "Chat: botões e ícones",
+        "grupo": "botoes",
+        "faixas": [
+          "dourado"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\系统\\聊天\\小按钮-高亮.tga",
+        "elemento": "Chat: botões e ícones",
+        "grupo": "botoes",
+        "faixas": [
+          "dourado"
+        ]
+      },
+      {
+        "caminho": "surfaces\\button\\按钮_标记e1.tga",
+        "elemento": "Marcadores e localização",
+        "grupo": "botoes",
+        "faixas": [
+          "verde"
+        ]
+      },
+      {
+        "caminho": "surfaces\\button\\按钮_左移1.tga",
+        "elemento": "Marcadores e localização",
+        "grupo": "botoes",
+        "faixas": [
+          "verde"
+        ]
+      },
+      {
+        "caminho": "surfaces\\button\\按钮_文本2.dds",
+        "elemento": "Tela de login",
+        "grupo": "botoes",
+        "faixas": [
+          "dourado"
+        ]
+      },
+      {
+        "caminho": "surfaces\\listbox\\列表框_上移.bmp",
+        "elemento": "Seleção de personagem",
+        "grupo": "detalhes",
+        "faixas": [
+          "dourado"
+        ]
+      },
+      {
+        "caminho": "surfaces\\listbox\\列表框_下移.bmp",
+        "elemento": "Seleção de personagem",
+        "grupo": "detalhes",
+        "faixas": [
+          "dourado"
+        ]
+      },
+      {
+        "caminho": "surfaces\\listbox\\列表框_拖动按钮1.bmp",
+        "elemento": "Seleção de personagem",
+        "grupo": "botoes",
+        "faixas": [
+          "dourado"
+        ]
+      },
+      {
+        "caminho": "surfaces\\button\\左转.dds",
+        "elemento": "Seleção de personagem",
+        "grupo": "botoes",
+        "faixas": [
+          "dourado"
+        ]
+      },
+      {
+        "caminho": "surfaces\\button\\右转.dds",
+        "elemento": "Seleção de personagem",
+        "grupo": "botoes",
+        "faixas": [
+          "dourado"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\输入框图标框\\金钱写字框.tga",
+        "elemento": "Marcadores e localização",
+        "grupo": "detalhes",
+        "faixas": [
+          "dourado"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\按钮\\图形按钮\\进度条箭头右_高亮.tga",
+        "elemento": "Marcadores e localização",
+        "grupo": "botoes",
+        "faixas": [
+          "dourado"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\按钮\\图形按钮\\进度条箭头右_暗.tga",
+        "elemento": "Marcadores e localização",
+        "grupo": "botoes",
+        "faixas": [
+          "dourado"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\按钮\\图形按钮\\关闭_普通.tga",
+        "elemento": "Marcadores e localização",
+        "grupo": "botoes",
+        "faixas": [
+          "dourado"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\按钮\\图形按钮\\关闭_按下.tga",
+        "elemento": "Marcadores e localização",
+        "grupo": "botoes",
+        "faixas": [
+          "dourado"
+        ]
+      },
+      {
+        "caminho": "surfaces\\version02\\按钮\\图形按钮\\关闭_高亮.tga",
+        "elemento": "Marcadores e localização",
+        "grupo": "botoes",
+        "faixas": [
+          "dourado"
+        ]
+      },
+      {
+        "caminho": "surfaces\\procbar-1024.tga",
+        "elemento": "Barra de carregamento",
+        "grupo": "botoes",
+        "faixas": [
+          "azul"
+        ]
+      },
+      {
+        "caminho": "surfaces\\ingame\\procbar-1024.tga",
+        "elemento": "Barra de carregamento",
+        "grupo": "botoes",
+        "faixas": [
+          "azul"
+        ],
+        "faixas_graus": {
+          "azul": [
+            180,
+            290
+          ]
+        }
+      },
+      {
+        "caminho": "surfaces\\procbar-1280.tga",
+        "elemento": "Barra de carregamento",
+        "grupo": "botoes",
+        "faixas": [
+          "azul"
+        ]
+      },
+      {
+        "caminho": "surfaces\\ingame\\procbar-1280.tga",
+        "elemento": "Barra de carregamento",
+        "grupo": "botoes",
+        "faixas": [
+          "azul"
+        ],
+        "faixas_graus": {
+          "azul": [
+            180,
+            290
+          ]
+        }
+      },
+      {
+        "caminho": "surfaces\\procbar-16-9.tga",
+        "elemento": "Barra de carregamento",
+        "grupo": "botoes",
+        "faixas": [
+          "azul"
+        ]
+      },
+      {
+        "caminho": "surfaces\\ingame\\procbar-16-9.tga",
+        "elemento": "Barra de carregamento",
+        "grupo": "botoes",
+        "faixas": [
+          "azul"
+        ],
+        "faixas_graus": {
+          "azul": [
+            180,
+            290
+          ]
+        }
+      }
+    ],
+    "textos": [
+      {
+        "layout": "interfaces\\tmpl_msgbox.xml",
+        "controle": "Tmpl_Msgbox",
+        "atributo": "TextLowerColor"
+      },
+      {
+        "layout": "interfaces\\mark.xml",
+        "controle": "*",
+        "atributo": "Color"
+      }
+    ],
+    "nao_alteraveis": [
+      {
+        "elemento": "Títulos das missões no rastreador",
+        "motivo": "cor vem do texto da missão (servidor), não do layout"
+      },
+      {
+        "elemento": "Etiquetas e mensagens do chat (Global, Batalha, itens)",
+        "motivo": "cor definida pelo servidor/executável por canal"
+      },
+      {
+        "elemento": "Nome e nível do personagem na seleção",
+        "motivo": "texto desenhado pelo executável"
+      },
+      {
+        "elemento": "Logos de terceiros na tela de login",
+        "motivo": "marcas; ficam como estão"
+      },
+      {
+        "elemento": "Fundos de pergaminho do login",
+        "motivo": "arte de fundo, fora do pedido"
+      },
+      {
+        "elemento": "surfaces\\version02\\背景图\\一级底图\\通用一级底框.tga",
+        "motivo": "moldura genérica usada em 265 janelas (candidata para depois)"
+      },
+      {
+        "elemento": "surfaces\\version02\\背景图\\二级底图\\小框.tga",
+        "motivo": "moldura de slot usada em 202 janelas (candidata para depois)"
+      },
+      {
+        "elemento": "surfaces\\version02\\背景图\\二级底图\\小框.tga",
+        "motivo": "moldura de slot de item usada em 202 janelas (candidata para depois)"
+      }
+    ],
+    "aprovadas": {
+      "surfaces\\version02\\系统\\技能栏\\打开高亮.tga": "b94c3231e80834a9c67b638ab2fd009f2097091f48b105356ae5bb0bf4706f3a",
+      "surfaces\\version02\\系统\\技能栏\\打开正常.tga": "04d28fcc480e29329fb375d87db6a6fad6b4cce0da8c16ffcdb365e891293039",
+      "surfaces\\version02\\系统\\技能栏\\锁定按钮点亮.tga": "24925d7db5818bf7fe60654e435dcbd77a803140cb451dbfdfa3e5d25e2a24cf",
+      "surfaces\\version02\\系统\\技能栏\\锁定按钮.tga": "4f67bc3e90746de891f08ba5b1806c43e963e874b21db4b6e0940183f58b1599",
+      "surfaces\\version02\\系统\\技能栏\\换页按钮上点亮.tga": "e9da7fbe3885c92ede7e62c0b19cc6d13d6e89f1f298b64783db4e3837283047",
+      "surfaces\\version02\\系统\\技能栏\\换页按钮上正常.tga": "9ff48efa78724877d3ab76e1e10923a1bce86fc6a32d76ce9a3b5ced264b8b45",
+      "surfaces\\version02\\系统\\技能栏\\换页按钮下点亮.tga": "76908f1f9bbc37d30fa2c5af128b85e69aaad734e6d48db61e8781dc6fb924a8",
+      "surfaces\\version02\\系统\\技能栏\\换页按钮下正常.tga": "02771caec523f52273d7f38fc5a44c03cc56972200a4fa39aa8e7f6a1cb72113",
+      "surfaces\\version02\\系统\\技能栏\\翻转按钮点亮.tga": "55b3d18f284998aa731c742a59e962c58925d3a6d7200c5b863114091e72fd3c",
+      "surfaces\\version02\\系统\\技能栏\\翻转按钮正常.tga": "fdc8ae529377e362c517cffa2c68845f1fb44abbf56b4b3b2365d28ff42aaae0",
+      "surfaces\\version02\\系统\\技能栏\\拖拽区域普通.tga": "2f97cc9b2d59fb96adde93a21d09098a3bc079a4417378431e4a6e66e5bcb707",
+      "surfaces\\expand_skill.tga": "1161e2cfe8f75d7931819930726b9f404e3cb84cd7f85615be869d1da3bd180c",
+      "surfaces\\version01\\技能栏\\未激活.tga": "90269d19f8b3d93dff9a345acd2d09ab3f497719257648e55ea3b98e5b0d842b",
+      "surfaces\\version01\\技能栏\\激活.tga": "27b0ee945d0e13adf4db37efb4fff58b0453595da97fed2edacd9bcd3e5d242e",
+      "surfaces\\version02\\系统\\技能栏\\换页按钮左上点亮.tga": "12f1fdcf98e173d326f19bcb62454d403c214c3cec82aa76ce3bb24c08ede046",
+      "surfaces\\version02\\系统\\技能栏\\换页按钮左上正常.tga": "0be39f5d0cf79a32aeea143a8cacd23bbb5835634eef1d9138addcd133360273",
+      "surfaces\\version02\\系统\\技能栏\\换页按钮左点亮.tga": "7ac74ce9a611ee927871d0774f6cdad6575c90864649bf314197fb2bbca190bc",
+      "surfaces\\version02\\系统\\技能栏\\换页按钮左正常.tga": "896568e0a60ca37e7b11b69f9f4b7d9e5464bb69f2520045c1d4956a1e9fd4c1",
+      "surfaces\\version02\\系统\\技能栏\\换页按钮右点亮.tga": "fd6d84a5731e91e0fdea9fa77cb59e392e300eb51d93ca90410ae3f0d6c4b58a",
+      "surfaces\\version02\\系统\\技能栏\\换页按钮右正常.tga": "55b04117df98041d8dd8291ef9f608863d986d427858769ba48a2a961a4b7e07",
+      "surfaces\\version02\\背景图\\一级底图\\右键悬浮1.tga": "18697a96ebdc2372bc70d417f1db9e54d6950af10368f6f0e09552360d198453",
+      "surfaces\\version02\\按钮\\通用按钮\\通用中按钮普通.tga": "78fe5828baab44d1b8f2381cc214bc5da80ccd93dc02eb1e4daa55a40384bb95",
+      "surfaces\\version02\\按钮\\通用按钮\\通用中按钮按下.tga": "f364c74ab810d9d7b3d199a38fba2e22fd0191f0242d009bcd6e39e6845bc523",
+      "surfaces\\version02\\按钮\\通用按钮\\通用中按钮高亮.tga": "83ba2e1d926d2d0f128d0cebe08c6b1a42d6a5b1f030a9867fecd17189fa0270",
+      "surfaces\\version02\\滑动条\\滑动箭头上.tga": "e9f840778e94dd436df0d0f46c5b0e236cd310b7626706d2984a1b60f1c74b6c",
+      "surfaces\\version02\\滑动条\\滑动箭头下.tga": "177432ffa6f54ae09a416419e0c5a205acf0e26842716308220ed81799886747",
+      "surfaces\\version02\\滑动条\\滑动槽.tga": "5ee3f5b78a6eeec8310cca4ed50a8aa8b3263b6b8313bd5ef5ab22c3c10a26cc",
+      "surfaces\\version02\\滑动条\\滑块.tga": "56857b050d7a656192177fee4db2a2ce296b08f32f3026eb0b56f1f1f2b7cebf",
+      "surfaces\\version02\\系统\\小队面板\\组队信息1.tga": "79fa78062b4dab730173feca060b4ea7128fd4fd56d287d31689a8baec9636cb",
+      "surfaces\\version02\\按钮\\单选按钮\\中普通.tga": "00aca9178a8b7985c24215371809b8aaf2904f9eb0bb6d67ee180692bb49e46f",
+      "surfaces\\version02\\按钮\\单选按钮\\中选中.tga": "672a1e8e887fb300a0b207b30c67d42936b7babb02251e9a5078d259ebeec33d",
+      "surfaces\\version02\\按钮\\图形按钮\\展开按钮_普通.tga": "8268024d35db11d1b81d8fe1da631702bcac238baeddb5759ae4e3e7b1e97063",
+      "surfaces\\version02\\按钮\\图形按钮\\收起按钮_普通.tga": "837ec8992299a9ef9f578c21f36c346a286a5d8f526167a979443367dc4cd2aa",
+      "surfaces\\version02\\按钮\\图形按钮\\展开按钮_选中.tga": "56ecb4ebffa908a1ea5cead6151e85968cf55f2740a4163895fa54d83428a66a",
+      "surfaces\\version02\\按钮\\图形按钮\\收起按钮_选中.tga": "0c5e055b81f108756b4b83289fd9f5f6dc696bcaf3b1e51b6436200ab8fac9ce",
+      "surfaces\\version02\\按钮\\图形按钮\\喇叭_普通.tga": "7a6b5f49afc2373bbf1e07fff95e9ca662eff822554d30fcc7c8a4d299303e9a",
+      "surfaces\\version02\\按钮\\图形按钮\\喇叭_按下.tga": "986ee73fc1ab5433687cb2eda9ea6a31e3f2a7d0e74ff8f10207d55d9ff0fa12",
+      "surfaces\\version02\\按钮\\图形按钮\\任务追踪m键_普通.tga": "8086b14adf5922cc4df0290e068f88ef3eb1d1aed6ad46192dddda3dd6597500",
+      "surfaces\\version02\\按钮\\图形按钮\\任务追踪m键_按下.tga": "732a195c47d24caa7b0f8e200435a7dcbaf5ca6b0dbdc2f71bef3a802dae95b0",
+      "surfaces\\version02\\按钮\\图形按钮\\任务追踪x键_正常.tga": "7e2a33cc0ee439bd7e13cb16990dd26e4238a574bc385fa1e7def51b1a306df3",
+      "surfaces\\version02\\按钮\\图形按钮\\任务追踪x键_按下.tga": "07f66a6ba74a979ad54bf0578f4e27020602d98060c7e9f3bb8264640c178723",
+      "surfaces\\version02\\按钮\\图形按钮\\问号_普通.tga": "e56b08015967213a0e36c51372c216c8ae4cfb9ff66d437f5359fe9a940c0f81",
+      "surfaces\\version02\\系统\\主界面\\二级\\gm【常态】.tga": "f14f84e8de80d16a2a4930bb6eb6a47e018f2cd4859b981ed8aeab8be9f00872",
+      "surfaces\\version02\\系统\\主界面\\二级\\gm【按下】.tga": "20fbac832a9bccb1b8f90de82624bc9a3cc5b23ffb3ed5eebc5e34905af051d7",
+      "surfaces\\version02\\系统\\主界面\\二级\\gm【高亮】.tga": "8e91e398c37d96fb3bf4e3d8658c11a0b5415deb70ae26988423f7989e205766",
+      "surfaces\\version02\\系统\\主界面\\二级\\帮助【常态】.tga": "68b74c1fc63ba2dd3966a6fe0187de0c5c1c33269d6539352cfdbe53a3331871",
+      "surfaces\\version02\\系统\\主界面\\二级\\帮助【按下】.tga": "e306533361ad45557ea70c77fc2192670875704390fe480b1c39977fc488e541",
+      "surfaces\\version02\\系统\\主界面\\二级\\帮助【高亮】.tga": "fe469b322d7a3226225e39442e2e0050cbc23e74bfa1f0cba18ca7e4c2bc3653",
+      "surfaces\\version02\\系统\\主界面\\二级\\系统设置【常态】.tga": "3efd1c28f351c8a9f7d0a1e27de9d86de523bab376aed12989de53981d0377d9",
+      "surfaces\\version02\\系统\\主界面\\二级\\系统设置【按下】.tga": "908229e14219b9aaaa343ccf297148f13b96e217423fddd6902178941318cefd",
+      "surfaces\\version02\\系统\\主界面\\二级\\系统设置【高亮】.tga": "cce6b6838733e9a2a3673ac0437e875e3eb5619092dd219f9c9c7145c4f91efd",
+      "surfaces\\version02\\系统\\主界面\\二级\\重新选角色【常态】.tga": "c105b81b58a258ce22ea6c2bede68eb99e723326b119de45902476f8e2344b8e",
+      "surfaces\\version02\\系统\\主界面\\二级\\重新选角色【按下】.tga": "697407eedd143d3cd4e2919b103b2b6c2b3f8b816641fcda1d897765eeb42980",
+      "surfaces\\version02\\系统\\主界面\\二级\\重新选角色【高亮】.tga": "4328b8c2dd414cb78cf34110164e322289419df76f6e110f2a619a4ad5fdfc0a",
+      "surfaces\\version02\\系统\\主界面\\二级\\退出【常态】.tga": "09c6973681f943478e21e14b5f7c08053c8e9f153bfdf62b816be5f1e266e2c9",
+      "surfaces\\version02\\系统\\主界面\\二级\\退出【按下】.tga": "b9381d561142879ea22a6f2b2a8136a95d8040c68de85cd3cba4992554e60a5e",
+      "surfaces\\version02\\系统\\主界面\\二级\\退出【高亮】.tga": "b71c30bb1bd01c3ed1998ba143be8e8409671fa7af2a5dc3e88bc8907a974bb3",
+      "surfaces\\window\\图片_gm.bmp": "a76756ff5c6b38c30c9b0414be153062ab0c36847c6749f8d3f86d257d97652b",
+      "surfaces\\window\\图片_gm1.bmp": "9ab27afa9ed0b98ff7c98849f640c7c0b6319463531c76540de380282087cd83",
+      "surfaces\\version02\\输入框图标框\\写字框_通用.tga": "173094d87648ff341a5d24b697a4efc99fd6c0091be9a7214b124ead48b242b1",
+      "surfaces\\version02\\列表\\列表框_反显3.dds": "ce56438f4b843f6ce1e9b2b117b81c346ecb7756c3e849e7f7917a3c70472eab",
+      "surfaces\\version02\\列表\\列表框_反显2.dds": "9b8296a146290de00da1904ae9839668ec1ff7edf8a30cfc6aa40dd369fa2ad7",
+      "surfaces\\version02\\系统\\聊天\\背景颜色按钮.tga": "bee7d6bb906cbd36be040b8dd31e79932b102e3688bd9d181a525d46be59aefc",
+      "surfaces\\version02\\系统\\聊天\\聊天窗口大小普通.tga": "7bde597d7a847307882e05424dca164e665d5e2fbcbebb994c4f0c657802e8cd",
+      "surfaces\\version02\\系统\\聊天\\聊天窗口大小按下.tga": "12f3672f2fa7847336b5c409fe4fff6326d1592fb891a03332bef8c2668b5be4",
+      "surfaces\\version02\\系统\\聊天\\聊天表情.tga": "750aaee433314311733eab3ddb253c32c804ebf4536fb6aaf3dbbf371a17be41",
+      "surfaces\\version02\\系统\\聊天\\聊天表情按下.tga": "15a341be71708d73006f6a8d2d36f15cb4d809bfe5fe389ee4c793e86bfeaa5d",
+      "surfaces\\version02\\系统\\聊天\\聊天设置.tga": "85a01d132a4c2af5139bd2a5639e2ddb9460f3b4ca41b0fdeceda19371109b08",
+      "surfaces\\version02\\系统\\聊天\\聊天设置按钮按下.tga": "d31f0347fc924aa22f666fd327d92945c8fa082c393343b6fb29bb6834398a8b",
+      "surfaces\\version02\\系统\\聊天\\清屏普通.tga": "3e19286d1b47e6c5f7b8f2acce25932dfb0ca23d0d1d3ab030abf052d44ff764",
+      "surfaces\\version02\\系统\\聊天\\清屏按下.tga": "1eec730e77b795a61b3f81a4a603ade08931bc0ac6eece06b827466ec3ba18c3",
+      "surfaces\\version02\\系统\\聊天\\聊天按钮中普通态.tga": "205ada0108765bb772e871e1286ab56837a07aac756336b650fb0b43ff59c3fa",
+      "surfaces\\version02\\系统\\聊天\\聊天按钮中高亮态.tga": "a40df0ada7fb947fa4ef44032285c1e892e7d3cce94f148cd2ca25643a288d35",
+      "surfaces\\version02\\系统\\聊天\\箭头下普通.tga": "eccda7cf15a661223c02131373dee07270973d565f02dbbc63ce638da7b5403e",
+      "surfaces\\version02\\系统\\聊天\\箭头下高亮.tga": "aba2a9ba66ef3aa629f9b90ed0817d22f74833aaf49d6816d27fa6809acb5880",
+      "surfaces\\version02\\系统\\聊天\\聊天按钮大普通态.tga": "18d5627e8e609f8c0328fe71727c2fe0e9d09d9428f68358a51c0d62a4d937c5",
+      "surfaces\\version02\\系统\\聊天\\聊天按钮大高亮态.tga": "b3d2de6c92c794d7667d2a2fd2de8e78e9e13e2213fadf2479f9bf893ee7d138",
+      "surfaces\\version02\\系统\\聊天\\小按钮-常态.tga": "bd5460b4025feced05917de851ee460b343080eaad40229c2fa3e47ceb36d81c",
+      "surfaces\\version02\\系统\\聊天\\小按钮-高亮.tga": "31229ac26ad8be54d1aa5d448a41debfeb6445eb6a67e09d9fe3cc3a275ef53d",
+      "surfaces\\button\\按钮_标记e1.tga": "75a99f929ea5a8375f651fd4c23dd063678508dcb82a272e0fd4a80ca2b67fff",
+      "surfaces\\button\\按钮_左移1.tga": "ef321a65032ba54c93659e4c6077e9b458222d8e7f96fc9286af853065761eb1",
+      "surfaces\\button\\按钮_文本2.dds": "2d402441f81b69397596e67c267bda3a5a0e906a4c4b726e653524b0de07592e",
+      "surfaces\\listbox\\列表框_上移.bmp": "eb80ca36b65721a4d53181eb62541738305c30ff0570e87b62f5fd65e09d20d2",
+      "surfaces\\listbox\\列表框_下移.bmp": "94ef46562490c20bfe55d446f592139132f7df96bf4ad8a121c84059b683ca46",
+      "surfaces\\listbox\\列表框_拖动按钮1.bmp": "fa873f51348185b7d4ff37ba5b966c34806ac8d409d26d2decd4ca779bd49c8c",
+      "surfaces\\button\\左转.dds": "ef7f07903b7df26597117cd1e7edf06e7628fe107d019a82cc937d398e98c6c6",
+      "surfaces\\button\\右转.dds": "3ef542f45646c6eb3b2aead02cb72b9b747286977a09069d0928d14cc7183b4e",
+      "surfaces\\version02\\输入框图标框\\金钱写字框.tga": "72bddb91114a5deea1d65da4e60d024fbb3056b700ddcca5449b630eaa53d456",
+      "surfaces\\version02\\按钮\\图形按钮\\进度条箭头右_高亮.tga": "94c53f0f97e2f58f1b8bc252673c72e4a484a99069e857bf2b4f0e9110e0dd2c",
+      "surfaces\\version02\\按钮\\图形按钮\\进度条箭头右_暗.tga": "644439451e584815af4a202277472c21808f36ad197a39a80f92ce81cbb42d4e",
+      "surfaces\\version02\\按钮\\图形按钮\\关闭_普通.tga": "5e6764e47898d7b5398ec7e2fd43da8309f077cf64cb9c826eecd3d71274ccf7",
+      "surfaces\\version02\\按钮\\图形按钮\\关闭_按下.tga": "4a3114b333e678c4969c6b43a327e7bd3178d188a8b4ac4cb8f1db3ba083bda4",
+      "surfaces\\version02\\按钮\\图形按钮\\关闭_高亮.tga": "a3ee0fd9c236735a5053113249f0bc0c12bb46de15fe96cb2ca235e6011c6cce",
+      "textos": "a7372adfed565ff00d5fed89810861109fa971a2f138334179c08c2d1034c57d",
+      "surfaces\\procbar-1024.tga": "15d4ddfdf45c5b09916a2e45dbced6e593db9766605949e32eca549bad20a6b1",
+      "surfaces\\ingame\\procbar-1024.tga": "ab026e696d967801c75a3fc62d55ac46583e09323de0b62854e66bdd7aa1770e",
+      "surfaces\\procbar-1280.tga": "20a4687b855039e5c4def10bfcc8d23b9d080613cad78443715fa1654a926ecd",
+      "surfaces\\ingame\\procbar-1280.tga": "72e65a67d8a7c5071d28de6e0e4c1a9b9cf0c749fab0558b8b91ca2e0eada488",
+      "surfaces\\procbar-16-9.tga": "20a4687b855039e5c4def10bfcc8d23b9d080613cad78443715fa1654a926ecd",
+      "surfaces\\ingame\\procbar-16-9.tga": "72e65a67d8a7c5071d28de6e0e4c1a9b9cf0c749fab0558b8b91ca2e0eada488"
+    },
+    "preservar_layouts": {
+      "nota": "v1.2.1, depois do teste no jogo (03/12): telas de entrada (as janelas do loginui.dcf + enterwait) ficam com as cores originais; nos marcadores, só os botões (imagens). Peça recolorida que também aparece no jogo: nessas janelas o FileName passa a apontar para uma cópia da original em 0ZiG\\original\\. A montagem aborta se uma peça ou cor de texto da lista só aparecer nas janelas inteiras preservadas.",
+      "layouts": [
+        "addid",
+        "agreement",
+        "chooseeye",
+        "chooseeye2",
+        "chooseface",
+        "chooseface2",
+        "choosefacepainting",
+        "choosehair",
+        "choosenosemouth",
+        "choosenosemouth2",
+        "chooseprecustomize",
+        "choosestature",
+        "createbutton1",
+        "createbutton2",
+        "creategendername",
+        "createinfo0",
+        "createinfo1",
+        "createinfo10",
+        "createinfo11",
+        "createinfo2",
+        "createinfo3",
+        "createinfo4",
+        "createinfo5",
+        "createinfo6",
+        "createinfo7",
+        "createinfo8",
+        "createinfo9",
+        "createprofession",
+        "createrace",
+        "customize",
+        "enterwait",
+        "explorer",
+        "facename",
+        "findserver",
+        "instruction",
+        "login",
+        "loginaccounttime",
+        "loginbutton",
+        "loginother",
+        "loginpage",
+        "loginqueuenormal",
+        "loginqueuevip",
+        "loginserverlist",
+        "loginserverlistbutton",
+        "loginversion",
+        "loginwait",
+        "manage",
+        "manage2",
+        "profradar0",
+        "profradar1",
+        "profradar10",
+        "profradar11",
+        "profradar2",
+        "profradar3",
+        "profradar4",
+        "profradar5",
+        "profradar6",
+        "profradar7",
+        "profradar8",
+        "profradar9",
+        "pwdhint",
+        "pwdprotect",
+        "pwdprotect1",
+        "pwdprotect2",
+        "raceinfo0",
+        "raceinfo1",
+        "raceinfo2",
+        "raceinfo3",
+        "raceinfo4",
+        "raceinfo5",
+        "select",
+        "softkb",
+        "switchnewcharequip",
+        "tmpl_bbspage",
+        "tmpl_hint",
+        "tmpl_msgbox_login",
+        "web_roletrade",
+        "web_tradeinfo"
+      ],
+      "imagens": [
+        {
+          "layouts": [
+            "mark",
+            "bigmapmark"
+          ],
+          "texturas": [
+            "button\\按钮_标记e1.tga"
+          ],
+          "nota": "Marcadores: a janela fica vermelha; só os botões de marcador ficam com as cores originais (B1, C1 e D1 nem estão na lista; o E1 também aparece na janela question, que fica vermelha)."
+        }
+      ]
+    }
+  }
 }

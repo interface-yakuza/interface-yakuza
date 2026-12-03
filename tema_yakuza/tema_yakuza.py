@@ -55,6 +55,7 @@ import efeitos as EF
 import mapas as MP
 import servidor as SV
 import elementos as EL
+import cores_cla as CC
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # yakuza-pw (projeto.py)
 import projeto as PJ  # noqa: E402
 
@@ -1490,6 +1491,35 @@ def _abertura_controle(nome_controle):
     return re.compile(r'<(\w+)\s+Name="' + re.escape(nome_controle) + r'"[^>]*?/?>', re.S)
 
 
+def remendar_colunas(im, r, onde):
+    """Cobre as colunas [x0, x1) com as colunas a partir de 'de' (mesmas linhas), com transição linear de 'suave'
+    pixels nas duas emendas; com 'casar_bordas': k, o trecho copiado é corrigido para casar com as k colunas de
+    fora em cada lado. Ex.: apagar um selo de uma barra de textura uniforme."""
+    x0, x1 = r["colunas"]
+    sx, s = r["de"], r.get("suave", 0)
+    w = x1 - x0
+    if not (0 <= x0 < x1 <= im.width and 0 <= sx and sx + w <= im.width and 0 <= s <= w // 2):
+        sys.exit(f"texturas_derivadas: remendo {r} fora de {onde} ({im.width}x{im.height}); nada foi gravado.")
+    a = np.asarray(im.convert("RGBA")).astype(np.float64)
+    novo = a[:, sx:sx + w].copy()
+    k = r.get("casar_bordas", 0)
+    if k:
+        # Diferença (por linha e canal) entre as k colunas logo fora do remendo e as k primeiras/últimas do trecho
+        # copiado, distribuída linearmente pela largura: as emendas ficam sem degrau de brilho ou cor.
+        if x0 - k < 0 or x1 + k > im.width:
+            sys.exit(f"texturas_derivadas: remendo {r} sem {k} coluna(s) de cada lado em {onde}; nada foi gravado.")
+        dl = a[:, x0 - k:x0].mean(axis=1) - novo[:, :k].mean(axis=1)
+        dr = a[:, x1:x1 + k].mean(axis=1) - novo[:, -k:].mean(axis=1)
+        t = np.linspace(0, 1, w)[None, :, None]
+        novo += dl[:, None, :] * (1 - t) + dr[:, None, :] * t
+    peso = np.ones(w)
+    if s:
+        rampa = (np.arange(s) + 1) / (s + 1)
+        peso[:s], peso[-s:] = rampa, rampa[::-1]
+    a[:, x0:x1] = novo * peso[None, :, None] + a[:, x0:x1] * (1 - peso[None, :, None])
+    return Image.fromarray(np.clip(np.rint(a), 0, 255).astype(np.uint8), "RGBA")
+
+
 def ajustar_controle(texto, nome_controle, atributos):
     """Muda só os atributos de posição/tamanho na tag de abertura do controle. Devolve (texto, n), onde n é o
     número de controles com esse Name (só ajusta quando n == 1)."""
@@ -1763,11 +1793,13 @@ def mapa_do_tamanho(dados, nome, cfg=None):
         for a, v in attrs.items():
             if _atributo(tag, a) != v:
                 raise ErroDirecoes(f"{onde}: o controle {c} não ficou com {a}={v}")
+    texto = _imagem_aviso_carta(texto, cfg, nome, onde)
     cx, cy, w, h = _centro(texto, cfg["radar"], onde)
     for c in cfg["centrados"]:
         x2, y2, _w, _h = _centro(texto, c, onde)
         if (x2, y2) != (cx, cy):
             raise ErroDirecoes(f"{onde}: o controle {c} tem o centro em {x2:g},{y2:g}, e o radar em {cx:g},{cy:g}")
+    conferir_aviso_carta(texto, cfg, onde)
     var = TEMA["direcoes_minimapa"]["variantes"].get(tam["letras"])
     if not var or (var["largura"], var["altura"]) != (w, h):
         raise ErroDirecoes(f"{onde}: a textura das letras ({tam['letras']}) não tem o tamanho do radar ({w}x{h})")
@@ -1777,18 +1809,134 @@ def mapa_do_tamanho(dados, nome, cfg=None):
     return novo
 
 
+def _imagem_aviso_carta(texto, cfg, nome, onde):
+    """Põe no aviso de carta a imagem do tamanho (aviso_carta.imagens[nome]), se houver."""
+    ac = cfg.get("aviso_carta") or {}
+    arq = (ac.get("imagens") or {}).get(nome)
+    if not arq:
+        return texto
+    pad = re.compile(r'(<(\w+)\s+Name="' + re.escape(ac["controle"]) + r'"[^>]*>.*?<CheckedImage\s+FileName=")'
+                     r'[^"]*(".*?</\2\s*>)', re.S)
+    if len(pad.findall(texto)) != 1:
+        raise ErroDirecoes(f"{onde}: o aviso de carta ({ac['controle']}) não tem exatamente uma CheckedImage")
+    return pad.sub(lambda m: m.group(1) + arq + m.group(3), texto)
+
+
+def retangulo_envelope(texto, cfg, onde):
+    """(x, y, w, h) do envelope desenhado pelo jogo: o executável põe o controle em aviso_carta.origem_jogo (ignora o
+    x/y do layout) e estica a imagem para Width x Height; a imagem do tema tem o envelope no canto inferior direito."""
+    ac = cfg["aviso_carta"]
+    tag = _tag_controle(texto, ac["controle"], onde)
+    x, y, w, h = (_atributo(tag, a) for a in ("x", "y", "Width", "Height"))
+    if None in (x, y, w, h) or not w or not h:
+        raise ErroDirecoes(f"{onde}: o aviso de carta ({ac['controle']}) precisa de x, y, Width e Height")
+    if not ac.get("origem_jogo"):
+        return x, y, w, h
+    ox, oy = ac["origem_jogo"]
+    if (x, y) != (ox, oy):
+        raise ErroDirecoes(f"{onde}: o aviso de carta está em {x},{y}, mas o jogo sempre o desenha em {ox},{oy} "
+                           "(ignora o x/y do layout); mude Width/Height e a imagem, não a posição")
+    if x + w > 440 or y + h > 440:
+        raise ErroDirecoes(f"{onde}: o aviso de carta ({x},{y} {w}x{h}) sai do minimapa (440x440)")
+    ew, eh = ac["envelope"]
+    if w < ew or h < eh:
+        raise ErroDirecoes(f"{onde}: o aviso de carta ({w}x{h}) é menor que o envelope ({ew}x{eh})")
+    return x + w - ew, y + h - eh, ew, eh
+
+
+def _retangulos_visiveis(texto):
+    """{controle: (x, y, w, h)} dos controles com posição dentro do minimapa (440x440)."""
+    r = {}
+    for m in re.finditer(r'<(\w+)\s+Name="([^"]+)"[^>]*?/?>', texto):
+        tag = m.group(0)
+        x, y, w, h = (_atributo(tag, a) for a in ("x", "y", "Width", "Height"))
+        if x is None or y is None or not (0 <= x < 440 and 0 <= y < 440):
+            continue
+        r[m.group(2)] = (x, y, w or 0, h or 0)
+    return r
+
+
+def conferir_aviso_carta(texto, cfg, onde):
+    """O aviso de carta tem que ficar dentro do minimapa, fora do círculo do radar, da área dos textos (que crescem
+    conforme o nome do lugar) e dos outros controles visíveis. Aborta (ErroDirecoes) dizendo tamanho e controle."""
+    ac = cfg.get("aviso_carta")
+    if not ac:
+        return
+    x, y, w, h = retangulo_envelope(texto, cfg, onde)
+    if x < 0 or y < 0 or x + w > 440 or y + h > 440:
+        raise ErroDirecoes(f"{onde}: o aviso de carta ({x},{y} {w}x{h}) sai do minimapa (440x440)")
+
+    def cruza(a, b):
+        return a[0] < b[0] + b[2] and b[0] < a[0] + a[2] and a[1] < b[1] + b[3] and b[1] < a[1] + a[3]
+
+    aviso = (x, y, w, h)
+    rets = _retangulos_visiveis(texto)
+    lmax, alt = ac["largura_max_textos"], ac["altura_linha"]
+    areas = {}
+    for c in ac.get("textos_direita", []):
+        if c in rets:
+            tx, ty = rets[c][:2]
+            areas[c + " (área do texto)"] = (tx - lmax, ty, lmax, alt)
+    for c in ac.get("textos_esquerda", []):
+        if c in rets:
+            tx, ty = rets[c][:2]
+            areas[c + " (área do texto)"] = (tx, ty, lmax, alt)
+    for c, rr in rets.items():
+        if c != ac["controle"] and c not in ac.get("ignorar", []) and rr[2] and rr[3]:
+            areas[c] = rr
+    for c, rr in areas.items():
+        if cruza(aviso, rr):
+            raise ErroDirecoes(f"{onde}: o aviso de carta ({x},{y} {w}x{h}) encosta em {c} {rr}")
+    cx, cy, rw, rh = _centro(texto, cfg["radar"], onde)
+    px, py = min(max(cx, x), x + w), min(max(cy, y), y + h)
+    if (px - cx) ** 2 + (py - cy) ** 2 < (min(rw, rh) / 2) ** 2:
+        raise ErroDirecoes(f"{onde}: o aviso de carta ({x},{y} {w}x{h}) fica sobre o círculo do radar")
+
+
 def gerar_tamanhos_minimapa(interfaces, surfaces):
     """{tamanho: {"map.xml": bytes, "minimapdir.tga": bytes}} dos tamanhos que diferem do tema, para o instalador.
 
     interfaces/surfaces: Pck abertos da versão publicada (só leitura). Os pacotes do tema não mudam."""
     cfg, dcfg = TEMA["minimapa_tamanhos"], TEMA["direcoes_minimapa"]
-    return tamanhos_do_minimapa(interfaces.read_name(cfg["arquivo"]), surfaces.read_name(dcfg["arquivo"]))
+    base = interfaces.read_name(cfg["arquivo"])
+    r = tamanhos_do_minimapa(base, surfaces.read_name(dcfg["arquivo"]))
+    conferir_imagem_aviso(base, surfaces, cfg, "minimapa grande")
+    for nome, arqs in r.items():
+        conferir_imagem_aviso(arqs["map.xml"], surfaces, cfg, f"minimapa {nome}")
+    return r
+
+
+def conferir_imagem_aviso(dados, surfaces, cfg, onde):
+    """A imagem do aviso de carta existe no surfaces.pck e tem o tamanho do controle (o jogo a estica)."""
+    ac = cfg.get("aviso_carta") or {}
+    if not ac.get("origem_jogo"):
+        return
+    texto = decodificar_xml(dados)[0] if isinstance(dados, bytes) else dados
+    m = re.search(r'<(\w+)\s+Name="' + re.escape(ac["controle"]) + r'"[^>]*>.*?<CheckedImage\s+FileName="([^"]+)"'
+                  r'.*?</\1\s*>', texto, re.S)
+    if not m:
+        raise ErroDirecoes(f"{onde}: o aviso de carta ({ac['controle']}) não tem CheckedImage")
+    chave = "surfaces\\" + m.group(2).lower()
+    if surfaces.find(chave) is None:
+        raise ErroDirecoes(f"{onde}: a imagem do aviso de carta ({m.group(2)}) não está no surfaces.pck")
+    tag = _tag_controle(texto, ac["controle"], onde)
+    tam = (_atributo(tag, "Width"), _atributo(tag, "Height"))
+    im = abrir_imagem(surfaces.read_name(chave))
+    if im.size != tam:
+        raise ErroDirecoes(f"{onde}: a imagem do aviso de carta tem {im.width}x{im.height}, e o controle "
+                           f"{tam[0]}x{tam[1]}; o jogo a esticaria e o envelope sairia do lugar")
+    ew, eh = ac["envelope"]
+    caixa = im.convert("RGBA").getchannel("A").getbbox()
+    if caixa is None or caixa[0] < tam[0] - ew or caixa[1] < tam[1] - eh:
+        raise ErroDirecoes(f"{onde}: a imagem do aviso de carta tem desenho fora do canto inferior direito "
+                           f"({ew}x{eh}): {caixa}")
 
 
 def tamanhos_do_minimapa(base_map, base_tga):
     """Como gerar_tamanhos_minimapa, a partir do map.xml e das letras do grande (bytes)."""
     cfg, dcfg = TEMA["minimapa_tamanhos"], TEMA["direcoes_minimapa"]
     r = {}
+    conferir_aviso_carta(decodificar_xml(base_map)[0], cfg, "minimapa grande")
     for nome, tam in cfg["tamanhos"].items():
         mapa = mapa_do_tamanho(base_map, nome, cfg)
         im = desenhar_direcoes(dcfg, tam["letras"])
@@ -1816,7 +1964,7 @@ def _compor_minimapa(mapa, tga, surfaces, fundo, modo, cor=(58, 74, 62, 255)):
     tela.alpha_composite(letras, (int(cx - letras.width / 2), int(cy - letras.height / 2)))
     for m in re.finditer(r"<(\w+) Name=\"([^\"]+)\"[^>]*?(/?)>(.*?)(?=</\1>|<\w+ Name=|$)", texto, re.S):
         tag, nome, corpo = m.group(0)[:m.group(0).index(">") + 1], m.group(2), m.group(4)
-        if nome in ("cover", "cover1") and nome != modo or nome in ("Chk_Mail", "Hide_2", "Win_Map"):
+        if nome in ("cover", "cover1") and nome != modo or nome in ("Hide_2", "Win_Map"):
             continue
         arq = re.search(r'FileName="([^"]+)"', corpo if not m.group(3) else "")
         x, y, w2, h2 = (_atributo(tag, a) for a in ("x", "y", "Width", "Height"))
@@ -2206,6 +2354,68 @@ def cmd_aprovar(args):
     print(f"Aprovado: {args.slot} v{args.versao}")
 
 
+# ================================================================ cores do clã (v1.2.1)
+
+PASTA_ORIGENS_CORES = os.path.join(SAIDA, "cores_cla_origens")
+
+
+def cmd_cores_prancha(args):
+    """Antes e depois das peças de cores_cla, a partir das origens guardadas pela última montagem e dos
+    parâmetros atuais do tema.json (ajustar parâmetros não pede montagem nova). Telas de entrada à parte."""
+    cfg = TEMA.get("cores_cla")
+    if not cfg:
+        sys.exit("tema.json não tem cores_cla.")
+    try:
+        origens = CC.Origens(PASTA_ORIGENS_CORES)
+    except CC.CoresErro as ex:
+        sys.exit(str(ex))
+    faltam = [p["caminho"] for p in cfg["pecas"] if origens.find(p["caminho"]) is None]
+    if faltam:
+        print(f"  aviso: {len(faltam)} peça(s) sem origem na última montagem (rode o empacotar): {', '.join(faltam[:5])}")
+    os.makedirs(SAIDA, exist_ok=True)
+    grupos_jogo = [g for g in cfg["alvo"] if g != "entrada"]
+    for nome, grupos, titulo in (("prancha_cores_cla.png", grupos_jogo, "Cores do clã — dentro do jogo (antes | depois)"),
+                                 ("prancha_cores_cla_login.png", ["entrada"], "Cores do clã — login e seleção (antes | depois)")):
+        destino = os.path.join(SAIDA, nome)
+        n = CC.prancha(origens, cfg, destino, grupos, titulo)
+        print(f"Prancha: {destino} ({n} peça(s); * = ainda não aprovada)")
+
+
+def cmd_cores_aprovar(args):
+    """Grava em tema.json -> cores_cla.aprovadas a impressão digital (origem da última montagem + parâmetros)."""
+    p = os.path.join(AQUI, "tema.json")
+    with open(p, encoding="utf-8") as f:
+        bruto = json.load(f)
+    cfg = bruto.get("cores_cla")
+    if not cfg:
+        sys.exit("tema.json não tem cores_cla.")
+    try:
+        origens = CC.Origens(PASTA_ORIGENS_CORES)
+    except CC.CoresErro as ex:
+        sys.exit(str(ex))
+    caminhos = None
+    if args.grupo:
+        caminhos = [x["caminho"] for x in cfg["pecas"] if x.get("grupo", "detalhes") in args.grupo]
+        if cfg.get("textos_alvo", "detalhes") in args.grupo:
+            caminhos.append(CC.CHAVE_TEXTOS)
+    elif args.caminho:
+        caminhos = args.caminho
+    elif not args.todas:
+        sys.exit("Diga o que aprovar: --todas, --grupo <grupo> ou --caminho <caminho>.")
+    faltam = [x["caminho"] for x in cfg["pecas"] if origens.find(x["caminho"]) is None
+              and (caminhos is None or x["caminho"] in caminhos)]
+    if faltam:
+        sys.exit(f"{len(faltam)} peça(s) sem origem na última montagem; rode o empacotar antes: {', '.join(faltam[:5])}")
+    try:
+        n = CC.aprovar(origens, cfg, caminhos)
+    except CC.CoresErro as ex:
+        sys.exit(str(ex))
+    with open(p, "w", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps(bruto, ensure_ascii=False, indent=2) + "\n")
+    TEMA["cores_cla"]["aprovadas"] = cfg["aprovadas"]
+    print(f"Aprovadas: {n} entrada(s) de cores_cla. Rode o empacotar para elas entrarem no pacote.")
+
+
 # ================================================================ empacotar
 
 def montar_pacote(destino, novos, base_path=None, conferir=abrir_imagem):
@@ -2375,6 +2585,7 @@ class Montagem:
         for k, v in novos_if.items():
             self.inter.definir(k, v)
         self.derivadas()
+        self.cores_cla()
         print(f"  tema: {usados} slots, {len(novos_if)} layouts ajustados")
         for nome, n in relatorio:
             print(f"    {nome}: {n} ajuste(s)")
@@ -2383,18 +2594,73 @@ class Montagem:
         return previa
 
     def derivadas(self):
-        """Texturas feitas por código a partir de outra do pacote (tema.json -> texturas_derivadas): tamanho e
-        opacidade. Ex.: os botões discretos da janela de grupo e o realce deles."""
+        """Texturas feitas por código a partir de outra do pacote (tema.json -> texturas_derivadas): recorte, tamanho,
+        opacidade e tela transparente. Ex.: os botões discretos da janela de grupo e o aviso de carta do minimapa."""
         for d in TEMA.get("texturas_derivadas", []):
             orig = self.surf.read_name(d["de"])
             im = abrir_imagem(orig).convert("RGBA")
+            if d.get("recorte"):
+                x0, y0, x1, y1 = d["recorte"]
+                if not (0 <= x0 < x1 <= im.width and 0 <= y0 < y1 <= im.height):
+                    sys.exit(f"texturas_derivadas: recorte {d['recorte']} fora de {d['de']} ({im.width}x{im.height}); "
+                             "nada foi gravado.")
+                im = im.crop((x0, y0, x1, y1))
+            for r in d.get("remendos", []):
+                im = remendar_colunas(im, r, d["de"])
             if d.get("tamanho"):
                 im = im.resize(tuple(d["tamanho"]), Image.LANCZOS)
             if d.get("opacidade", 1) != 1:
                 im.putalpha(im.getchannel("A").point(lambda v, o=d["opacidade"]: int(round(v * o))))
+            if d.get("tela"):  # tela transparente maior, com a imagem no canto inferior direito
+                tw, th = d["tela"]
+                if not (isinstance(tw, int) and isinstance(th, int) and tw >= im.width and th >= im.height):
+                    sys.exit(f"texturas_derivadas: tela {d['tela']} menor que a imagem de {d['de']} "
+                             f"({im.width}x{im.height}); nada foi gravado.")
+                tela = Image.new("RGBA", (tw, th), (0, 0, 0, 0))
+                tela.paste(im, (tw - im.width, th - im.height))
+                im = tela
             self.surf.definir(d["para"].lower(), gravar(im, {"formato": d["para"].rsplit(".", 1)[1].lower()}, orig))
         if TEMA.get("texturas_derivadas"):
             print(f"  texturas derivadas: {len(TEMA['texturas_derivadas'])}")
+
+    def cores_cla(self):
+        """Peças e cores de texto aprovadas passam para o vermelho do clã (tema.json -> cores_cla). Por último, para
+        partir da versão que já iria para o pacote. Relatório em saida\\cores_cla.json."""
+        cfg = TEMA.get("cores_cla")
+        if not cfg:
+            return
+        iguais_srv = set()  # layouts que hoje vão iguais aos do servidor: mudar a cor faz a interface substituí-los
+        try:
+            candidatos = [t["layout"].lower() for t in cfg.get("textos", [])] + \
+                [n.lower() for n in CC.alvos_preservacao(self.inter, cfg)]
+        except CC.CoresErro as ex:
+            sys.exit(f"Cores do clã: {ex}; nada foi gravado.")
+        if self.srv_if:
+            for k in candidatos:
+                if self.srv_if.find(k) is not None and self.inter.find(k) is not None \
+                        and self.srv_if.read_name(k) == self.inter.read_name(k):
+                    iguais_srv.add(k)
+        try:
+            uso = CC.janelas_por_textura(self.inter)
+            CC.guardar_origens(self.surf, cfg, PASTA_ORIGENS_CORES, uso)
+            rel = CC.aplicar(self.surf, self.inter, cfg, uso)
+        except CC.CoresErro as ex:
+            sys.exit(f"Cores do clã: {ex}; nada foi gravado.")
+        rel["janelas_novas"] = sorted({t["layout"] for t in rel["textos"]
+                                       if t["cores_trocadas"] and t["layout"].lower() in iguais_srv}
+                                      | {n for n in rel["layouts_preservados"] if n.lower() in iguais_srv})
+        if rel["janelas_novas"]:
+            print(f"  aviso: janelas que passam a ser substituídas por causa da cor do texto ou das cópias originais: "
+                  f"{', '.join(rel['janelas_novas'])}")
+        self.rel["cores_cla"] = {"recoloridas": len(rel["pecas"]), "recusadas": len(rel["recusadas"])}
+        with open(os.path.join(SAIDA, "cores_cla.json"), "w", encoding="utf-8") as f:
+            json.dump({**rel, "data": agora()}, f, ensure_ascii=False, indent=1)
+        trocas = sum(t["cores_trocadas"] for t in rel["textos"])
+        print(f"  cores do clã: {len(rel['pecas'])} peça(s) recolorida(s), {trocas} cor(es) de texto; "
+              f"{len(rel['preservadas'])} cópia(s) original(is) em {len(rel['layouts_preservados'])} janela(s) preservada(s)")
+        if rel["recusadas"]:
+            print(f"  AVISO: {len(rel['recusadas'])} peça(s) de cores_cla ficaram com a cor original "
+                  f"(não aprovadas ou mudaram na origem); veja saida\\cores_cla.json e rode 'cores prancha'")
 
     def direcoes(self, previa):
         """Letras de direção do minimapa geradas por código (tema.json -> direcoes_minimapa)."""
@@ -3327,6 +3593,15 @@ def main():
     mm = sub.add_parser("minimapas", help="prévia dos tamanhos do minimapa do instalador (não muda os pacotes)")
     mm.add_argument("--versao", help="versão publicada de onde parte (padrão: a atual)")
     mm.set_defaults(f=cmd_minimapas)
+    co_ = sub.add_parser("cores", help="peças recoloridas para o vermelho do clã (tema.json -> cores_cla)")
+    cos = co_.add_subparsers(dest="cores_cmd", required=True)
+    cos.add_parser("prancha", help="antes e depois das peças (origens da última montagem)").set_defaults(
+        f=cmd_cores_prancha)
+    coa = cos.add_parser("aprovar", help="grava a aprovação das peças (impressão digital)")
+    coa.add_argument("--todas", action="store_true")
+    coa.add_argument("--grupo", nargs="+", choices=["botoes", "detalhes", "entrada"])
+    coa.add_argument("--caminho", nargs="+")
+    coa.set_defaults(f=cmd_cores_aprovar)
     i = sub.add_parser("instalar")
     i.add_argument("--pacote")
     i.add_argument("--logo-cla", action="store_true", help="aplica o logo do clã (tema.json -> logo_cla) após instalar")

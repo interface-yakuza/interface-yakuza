@@ -108,12 +108,15 @@ def main():
             print("ok   versão depois da v1.2.0 sem o elements.data público nem skins_publicas; a v1.2.0 continua igual")
             # referência: a versão publicada da qual a saida atual veio (desde 25/11/2026, a v1.2.0, que mudou o
             # gfx.pck sem o voo do coelho; antes, a v1.1.0, a v1.0.0 e a beta2)
-            ref = json.load(open(os.path.join(dist, "v1.2.0", "versao.json"), encoding="utf-8"))
+            # desde 03/12/2026, a saida vem da v1.2.1 (interfaces.pck novo: cores do clã, carta e marcadores; gfx e
+            # trees com o mesmo conteúdo da v1.2.0)
+            atual = TY.TEMA["versao_atual"]
+            ref = json.load(open(os.path.join(dist, atual, "versao.json"), encoding="utf-8"))
             nova = json.load(open(os.path.join(dist, versao, "versao.json"), encoding="utf-8"))
             assert nova["pacotes"]["interfaces.pck"] == ref["pacotes"]["interfaces.pck"], "interfaces.pck"
             for n in ("gfx.pck", "trees.pck"):  # vêm da base recriada: mesmas entradas, não os mesmos bytes do arquivo
-                assert mesmo_conteudo(os.path.join(dist, versao, n), os.path.join(dist, "v1.2.0", n)), n
-            print("ok   ligar a receita não muda os pacotes públicos (interfaces, gfx, trees iguais aos da v1.2.0)")
+                assert mesmo_conteudo(os.path.join(dist, versao, n), os.path.join(dist, atual, n)), n
+            print(f"ok   ligar a receita não muda os pacotes públicos (interfaces, gfx, trees iguais aos da {atual})")
 
             # 4.1: pasta privada com o conjunto
             pv = os.path.join(priv, versao)

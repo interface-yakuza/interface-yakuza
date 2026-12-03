@@ -1,8 +1,9 @@
 """Testes dos tamanhos do minimapa do instalador.
 
-    python testar_minimapas.py
+    python testar_minimapas.py [--de-saida]
 
-Lê a versão publicada só para leitura. Nenhum pacote é gravado.
+Lê a versão publicada só para leitura (ou, com --de-saida, o grande recém-montado em saida\\tema, antes de publicar).
+Nenhum pacote é gravado.
 """
 import copy
 import hashlib
@@ -33,7 +34,9 @@ def controles(dados):
 
 
 def sem_geometria(dados):
+    """XML sem posição e tamanho e sem a imagem do aviso de carta (que muda por tamanho)."""
     t, e, b = TY.decodificar_xml(dados)
+    t = re.sub(r'(<CheckedImage FileName=")0ZiG\\mapa\\email_aviso_\w+\.tga(")', r"\1\2", t)
     return re.sub(r'\s(?:x|y|Width|Height)="-?\d+"', "", t), e, b
 
 
@@ -46,9 +49,10 @@ def aborta(dados, cfg, nome, trecho):
 
 
 def main():
-    pasta = TY.pasta_versao(TY.TEMA["versao_atual"])
+    de_saida = "--de-saida" in sys.argv
+    pasta = TY.SAIDA if de_saida else TY.pasta_versao(TY.TEMA["versao_atual"])
     antes = {n: TY.carimbo(os.path.join(pasta, n)) for n in ("interfaces.pck", "surfaces.pck")}
-    mini = (TY.ler_versao(TY.TEMA["versao_atual"]) or {}).get("minimapa")  # avulsos com outro tamanho
+    mini = None if de_saida else (TY.ler_versao(TY.TEMA["versao_atual"]) or {}).get("minimapa")  # avulsos
     with Pck(os.path.join(pasta, "interfaces.pck")) as i, Pck(os.path.join(pasta, "surfaces.pck")) as s:
         nos_pacotes = {"map.xml": i.read_name(CFG["arquivo"]), "minimapdir.tga": s.read_name(TY.TEMA["direcoes_minimapa"]["arquivo"])}
         if mini:  # o grande do tema fica guardado na versão; os tamanhos saem dele
@@ -120,7 +124,54 @@ def main():
             conferir(False, "letra fora do círculo aborta")
         except TY.ErroDirecoes as ex:
             conferir("compacto" in str(ex) and "letra" in str(ex), f"letra fora do círculo aborta ({ex})")
-    conferir(antes == {n: TY.carimbo(os.path.join(pasta, n)) for n in antes}, "os pacotes publicados não mudaram")
+        print("4) Aviso de carta")
+        ac = CFG["aviso_carta"]
+        t_base = TY.decodificar_xml(base)[0]
+        TY.conferir_aviso_carta(t_base, CFG, "minimapa grande")
+        conferir(True, "grande: aviso de carta livre")
+        todos = {"grande": base, **{n: a["map.xml"] for n, a in tams.items()}}
+        for nome, dados in todos.items():
+            t = TY.decodificar_xml(dados)[0]
+            tag = controles(dados)["Chk_Mail"]
+            conferir((TY._atributo(tag, "x"), TY._atributo(tag, "y")) == tuple(ac["origem_jogo"]),
+                     f"{nome}: controle no ponto onde o jogo o desenha {tuple(ac['origem_jogo'])}")
+            env = TY.retangulo_envelope(t, CFG, nome)
+            xyz, hora = controles(dados)["Txt_xyz"], controles(dados)["Img_SystemTime"]
+            conferir(env[0] > TY._atributo(xyz, "x") and env[1] >= TY._atributo(hora, "y") + TY._atributo(hora, "Height"),
+                     f"{nome}: envelope {env[:2]} abaixo do ícone de horário e à direita das coordenadas")
+            conferir(ac["imagens"][nome] in re.search(r'Name="Chk_Mail".*?</CHECK>', t, re.S).group(0),
+                     f"{nome}: imagem do próprio tamanho")
+            if de_saida or mini:
+                try:
+                    TY.conferir_imagem_aviso(dados, s, CFG, nome)
+                    conferir(True, f"{nome}: imagem no pacote, do tamanho do controle, envelope no canto")
+                except TY.ErroDirecoes as ex:
+                    conferir(False, f"{nome}: {ex}")
+
+        def aviso_aborta(attrs, trecho, nome="compacto"):
+            novo, _n = TY.ajustar_controle(t_base, "Chk_Mail", attrs)
+            return aborta(bom + novo.encode(enc), CFG, nome, trecho)
+        # nos tamanhos derivados, Width/Height vêm da configuração; para testar a conferência, troca a configuração
+        def cfg_com(nome, w, h):
+            c = copy.deepcopy(CFG)
+            c["tamanhos"][nome]["ajustar_controles"]["Chk_Mail"] = {"Width": w, "Height": h}
+            return c
+        conferir(aborta(base, cfg_com("compacto", 80, 211), "compacto", "Txt_Address"),
+                 "envelope na área do nome do lugar aborta")
+        conferir(aborta(base, cfg_com("compacto", 32, 54), "compacto", "círculo do radar"),
+                 "envelope sobre o radar aborta")
+        conferir(aborta(base, cfg_com("compacto", 160, 238), "compacto", "sai do minimapa"),
+                 "envelope fora do minimapa aborta")
+        conferir(aborta(base, cfg_com("compacto", 130, 186), "compacto", "Shop"),
+                 "envelope por cima de um botão aborta")
+        conferir(aviso_aborta({"x": 178, "y": 194}, "ignora o x/y"), "controle fora do ponto do jogo aborta")
+        sem_xy = re.sub(r'(<CHECK Name="Chk_Mail")[^>]*>', r'\1 Width="152" Height="270">', t_base)
+        try:
+            TY.conferir_aviso_carta(sem_xy, CFG, "minimapa grande")
+            conferir(False, "aviso sem posição (como na v1.2.0) aborta")
+        except TY.ErroDirecoes as ex:
+            conferir("x, y" in str(ex), "aviso sem posição (como na v1.2.0) aborta")
+    conferir(antes == {n: TY.carimbo(os.path.join(pasta, n)) for n in antes}, "os pacotes lidos não mudaram")
     print("\nTodos os testes passaram." if not falhas else f"\n{len(falhas)} FALHAS")
     return 1 if falhas else 0
 
