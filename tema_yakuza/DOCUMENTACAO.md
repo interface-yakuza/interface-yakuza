@@ -92,6 +92,8 @@ Linha de comando: `python tema_yakuza.py <comando>`
 | `restaurar [--versao V] [--logo-cla]` | instala uma versão publicada (os 4 pacotes, inclusive o `trees.pck`, + o `elements.data` e os arquivos do anel, se a versão tiver) |
 | `sincronizar [--origem P] [--logo-cla]` | fluxo completo da seção 6 |
 | `calibrar` | telas-grade para posicionar a faixa do cupom |
+| `cores prancha` | antes e depois das peças de `cores_cla` (seção 9.7), a partir das origens guardadas pela última montagem: `saida\prancha_cores_cla.png` (jogo) e `saida\prancha_cores_cla_login.png` (entrada); `*` marca peça ainda não aprovada |
+| `cores aprovar` | grava em `cores_cla.aprovadas` a impressão digital de cada peça (origem + parâmetros); só peça aprovada é recolorida na montagem |
 
 ### Instalação transacional
 `instalar_pacotes` cuida de `surfaces`, `interfaces`, `gfx`, `trees` e do `elements.data` (destino `data\elements.data`), na mesma transação:
@@ -402,6 +404,40 @@ regiões são refeitas em cada nível a partir do nível 0 novo, senão o jogo m
 - **Inventário sem o Meridiano:** `Btn_Meridians` e `Btn_FashionShop` (`inventory_m.xml`/`inventory_f.xml`) ficavam
   empilhados no meio dos equipamentos com o contorno amarelo `0ZiG\bag\roupa_image.tga`. O tema os manda para fora
   da tela com os mesmos `x` do servidor. Eles não são apagados, porque o cliente os procura pelo nome.
+- **Aviso de carta nova** (`tema.json → minimapa_tamanhos.aviso_carta`, v1.2.1): o cliente desenha o controle
+  `Chk_Mail` do `map.xml` **sempre em (291, 23)** da janela do minimapa, qualquer que seja o `x`/`y` do layout, e estica a
+  imagem para `Width`×`Height` (medido nos prints do grande e do compacto). Por isso o tema deixa o controle em
+  `origem_jogo` e usa, para cada tamanho, uma imagem do tamanho exato do controle com o envelope no canto inferior
+  direito (saída de `texturas_derivadas`: recorte do envelope numa tela transparente). O envelope fica abaixo do ícone de
+  horário, à direita das coordenadas: (416, 300) no grande, (416, 244) no compacto e (416, 188) no original. A geração
+  confere o envelope desenhado contra a área dos textos (nome do lugar e coordenadas crescem para a esquerda; a distância
+  do tanque cresce para a direita até x = 415), os outros controles visíveis, o círculo do radar e a borda, e aborta
+  dizendo o tamanho. Enquanto o aviso aparece, o controle (transparente) cobre a metade direita do radar, como na versão
+  base; os botões da fileira vêm depois dele no layout e ficam por cima.
+
+### 9.7 Cores do clã (`cores_cla.py`, `tema.json → cores_cla`, v1.2.1)
+Peças douradas, verdes e azuis da interface (botões genéricos, bordas, barra de skills, ícones da barra principal,
+chat, barras de rolagem, caixas de pergunta, barras de carregamento) passam para o vermelho do clã **por código**, com o
+mesmo desenho:
+- **Troca de matiz em HSV:** nos pixels com saturação acima de `saturacao_min` e matiz numa das `faixas` da peça
+  (dourado, verde, azul), o matiz vai para o vermelho `alvo` do grupo (`botoes`, `detalhes`, `entrada`) e a saturação é
+  multiplicada pelo ganho. Brilho e alfa não mudam; neutros (preto, cinza, branco) e vermelhos ficam como estão. Nas
+  bordas das faixas a troca é gradual (`rampa_graus`), sem degraus.
+- **Passo da montagem:** lê a versão da peça que já iria para o pacote (a do tema ou a do servidor), recolore e grava no
+  formato original (DDS com os mesmos mipmaps refeitos, TGA, BMP ou PNG). `pecas` lista o caminho, o grupo e as faixas
+  de cada uma; `textos` troca cores de texto no XML só onde não havia imagem (títulos dourados); `nao_alteraveis` registra
+  cores que vêm do servidor ou do executável (texto de missão, cores de canal do chat, raridade dos itens), com o motivo.
+- **Aprovação por impressão digital:** `cores prancha` e `cores aprovar` (seção 3). Se o servidor mudar a origem de uma
+  peça ou um parâmetro mudar, a impressão digital deixa de bater e a peça volta para a prancha (a montagem avisa e não a
+  recolore).
+- **Janelas com as cores originais** (`preservar_layouts`): as 77 janelas do `loginui.dcf` (login e seleção de
+  personagem), a `enterwait` e, nos marcadores (`mark`/`bigmapmark`), só os botões. Peça recolorida que também aparece
+  no jogo ganha uma cópia da original em `surfaces\0ZiG\original\<caminho>`, e o `FileName` é trocado só nessas
+  janelas. A montagem aborta se sobrar na lista uma peça ou cor de texto que só aparece nas janelas preservadas.
+- **Barras de carregamento:** o selo com texto do servidor sai das três barras do login (`texturas_derivadas` com
+  `remendos` e `casar_bordas`, para não deixar emenda) e as seis `procbar` são recoloridas.
+- **Relatório:** `saida\cores_cla.json` (peças recoloridas, cópias originais e janelas que passaram a ser substituídas por
+  causa de cor de texto). Teste: `testar_cores_cla.py`.
 
 ## 10. Skins de armas (`skins_armas.py`)
 
@@ -635,6 +671,8 @@ O tema declara `INTERFACE_EXTENSAO` (hoje 1); uma receita que requer outra vers�
   (`loginui.dcf` com 59 janelas a mais); ela não é puxada.
 - **2560×1024:** o cliente só tem três famílias de telas de carregamento (`载入1024`, `载入1280`, `载入16-9`).
   Telas ultrawide usam a 16:9.
+- **Moldura genérica dourada:** a janela do Navegador e outras que usam a moldura `通用一级底框.tga` (265 janelas)
+  continuam douradas; recolorir mudaria coisa demais (decisão de 03/12/2026).
 - **DDS gravados sem compressão** nos mapas editados (o cliente aceita; o pacote fica alguns MB maior).
 - **Mapa detalhado:** os 65 tiles vêm da interface de referência (data da importação). Materiais novos do servidor não aparecem
   sozinhos e mudanças do servidor nesses tiles são sobrescritas.
@@ -716,6 +754,9 @@ O tema declara `INTERFACE_EXTENSAO` (hoje 1); uma receita que requer outra vers�
 | 26/11 | **Exportar Yokebone em `.ini` (padrão) ou `.yokebone`** | os sites compartilham o `.ini` puro; o `.yokebone` leva a classe, mas só o Configurador abre | só `.yokebone` |
 | 26/11 | **Brilho (`Gamma`) só com aviso, nunca gravado** | o jogo só o aplica em tela cheia; o usuário viu o 100 dele aparecer ao trocar de modo | controle de brilho na aba |
 | 26/11 | **Radar refeito sem aviso ao trocar a resolução pelo Configurador** | a correção elimina as linhas finas em todas as resoluções testadas | avisar e pedir Reparar |
+| 02/12 | **Cores do clã por troca de matiz** (v1.2.1), com aprovação por prancha e impressão digital | mesmo estilo, só a cor; reproduzível e refeito sozinho quando o servidor muda uma peça | colorizar a imagem inteira; arte nova por IA; editar à mão |
+| 03/12 | **Login, seleção de personagem e marcadores com as cores originais** | o vermelho ficou forte demais nessas telas no teste do jogo | recolorir tudo; tirar da lista as peças compartilhadas (o vermelho foi aprovado nelas dentro do jogo) |
+| 03/12 | **Aviso de carta pela imagem, não pela posição** | o executável ignora o `x`/`y` do `Chk_Mail`; a imagem do tamanho do controle põe o envelope onde se quer | mover o controle (sem efeito) |
 | 11/11 | **Sincronização com a instalação Default** (`--origem "C:\The Classic Games - Default\The Classic PW 1.2.6"`) | é onde o usuário baixa as atualizações do servidor | a origem padrão do `tema.json` |
 
 ---
@@ -1318,6 +1359,13 @@ em que foram enviados. Desde a v1.2.0 a página só oferece o GitHub. O endereç
   site, e a versão seguinte sai com `Atualizador.Permitida = false`. Nada de contornar a detecção.
 - Testes: `instalador\testes\testar_atualizacao.py` (motor) e `testar_aviso.py` (Configurador de teste com servidor local:
   conteúdo, `.exe`, quedas, domínio fora da lista, adulteração, journal interrompido).
+- Teste com as releases de verdade: `instalador\testes\testar_atualizacao_real.py --de vA --para vB` serve localmente as
+  partes reais das duas versões (com a assinatura verdadeira), atualiza uma instalação da versão antiga e desfaz depois
+  (v1.2.0 → v1.2.1: baixa só conteúdo, programa e texturas).
+- **Arquivos que não mudaram:** se a base for recriada, um `.pck` pode sair com bytes novos e o mesmo conteúdo. Antes de
+  registrar a release, confira com `montar.py pacote`: um `mudou` em `gfx.pck`/`trees.pck` sem mudança de efeitos ou
+  árvores pede comparação entrada por entrada; sendo igual, use na pasta da versão um hardlink do arquivo da versão
+  anterior e o `versao.json` dela (feito na v1.2.1), para não reenviar 1,3 GB nem quebrar a atualização só com os alterados.
 
 **`interfaces.pck` por diferenças:** `gerar_conteudo.py` gera para ele a camada do tema como para o `surfaces.pck` e o
 `tema\interfaces.pck.rem`, com os nomes que o servidor tem e a versão tirou (513 na v1.2.0, quase todos de

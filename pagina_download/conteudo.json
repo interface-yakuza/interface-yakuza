@@ -1,11 +1,11 @@
 {
-  "versao": "v1.2.0",
+  "versao": "v1.2.1",
   "downloads": {
     "surfaces.pck": [
       {
         "servico": "GitHub",
-        "url": "https://github.com/interface-yakuza/interface-yakuza/releases/download/v1.2.0/surfaces.pck",
-        "sha256": "28df1b48344ff52f014120c3fbda6bf846bcd014a00a028bc92a73539239ad86"
+        "url": "https://github.com/interface-yakuza/interface-yakuza/releases/download/v1.2.1/surfaces.pck",
+        "sha256": "34b55ccb48c0930fbfba92710ccaf83bbbc257326571cde4b901c13e2dbfd02e"
       },
       {
         "servico": "Pixeldrain",
@@ -21,8 +21,8 @@
     "interfaces.pck": [
       {
         "servico": "GitHub",
-        "url": "https://github.com/interface-yakuza/interface-yakuza/releases/download/v1.2.0/interfaces.pck",
-        "sha256": "e966061493c21d888a84d83b6f83b5b4a0277d7f2d18b6c76b27449ecb48209d"
+        "url": "https://github.com/interface-yakuza/interface-yakuza/releases/download/v1.2.1/interfaces.pck",
+        "sha256": "44dda1a7b13a1d87daeffb198d24796a09abbe80769406aca264640fe2301a2d"
       },
       {
         "servico": "Pixeldrain",
@@ -83,13 +83,10 @@
     ]
   },
   "instalador": {
-    "versao": "v1.2.0",
+    "versao": "v1.2.1",
     "novidades": [
-      "Instalador com três tamanhos de minimapa",
-      "Visual de cada painel, imagem do grupo, HP/MP e chi à escolha",
-      "Anéis das torres: nenhum, o de 30 m, o de 35 m ou os 2",
-      "Efeitos um a um; skins das bestas ou de qualquer arma do seu jogo",
-      "Yokebones, resolução e Caça ao Tesouro direto no Configurador"
+      "Mais vermelho do clã: botões, bordas, barra de skills, chat e caixas de pergunta",
+      "Aviso de carta nova inteiro no minimapa, logo abaixo do horário, nos três tamanhos"
     ],
     "recursos": {
       "porque": {
@@ -368,8 +365,8 @@
     "links": [
       {
         "servico": "GitHub",
-        "url": "https://github.com/interface-yakuza/interface-yakuza/releases/download/v1.2.0/Instalador-Yakuza-v1.2.0.exe",
-        "sha256": "2eebed4d9d87aeee1753cf14a3589a0ec194ce15261e8e2f3f85a1365cb24df2"
+        "url": "https://github.com/interface-yakuza/interface-yakuza/releases/download/v1.2.1/Instalador-Yakuza-v1.2.1.exe",
+        "sha256": "9b6a609ca9d67ace26293ab464015e1c217e4651eabc5f4f029c4d2459234448"
       }
     ],
     "skins_grupos": {
@@ -568,6 +565,10 @@
     }
   ],
   "changelog": [
+    {
+      "versao": "v1.2.1",
+      "texto": "Mais vermelho do clã dentro do jogo: botões, bordas, barra de skills, ícones da barra principal, chat, barras de rolagem e caixas de pergunta, que ainda tinham dourado, azul ou verde, passam para o vermelho, com o mesmo desenho, luz e sombra. As telas de login e de seleção de personagem e os marcadores de localização continuam com as cores de sempre. No minimapa, o aviso de carta nova aparece inteiro, logo abaixo do ícone de horário, sem ficar escondido pelo mapa nem pelas coordenadas, nos três tamanhos. Nos arquivos avulsos mudaram só o surfaces.pck e o interfaces.pck."
+    },
     {
       "versao": "v1.2.0",
       "texto": "Chega o instalador: um arquivo só, com três tamanhos de minimapa, visual de cada painel, imagem do grupo, HP/MP e chi, efeitos, árvores, anéis das torres e skins das três bestas, cada um à escolha, e com opções de mudar, reparar e desfazer. Nos arquivos avulsos, o minimapa passa a ser o compacto, um meio-termo entre o original e o grande, a tela de carregamento 5 ganha arte nova, o título e os botões da janela de grupo ficam logo acima da imagem, o selo do mapa de teleporte fica dentro do mapa, sem cobrir a borda, e o efeito do voo do coelho volta a ser o do servidor: mudaram o surfaces.pck, o interfaces.pck e o gfx.pck. Na aba Skins, o modo Avançado deixa trocar o visual de qualquer arma do seu jogo por outro compatível, com ícones, filtros, exportar e importar. O Configurador ganha a aba Caça ao Tesouro: cole o print do mapa da quest e veja a coordenada do baú."
