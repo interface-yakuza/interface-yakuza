@@ -1,5 +1,5 @@
 {
-  "versao": "v1.2.1",
+  "versao": "v1.2.2",
   "downloads": {
     "surfaces.pck": [
       {
@@ -83,10 +83,11 @@
     ]
   },
   "instalador": {
-    "versao": "v1.2.1",
+    "versao": "v1.2.2",
     "novidades": [
-      "Mais vermelho do clã: botões, bordas, barra de skills, chat e caixas de pergunta",
-      "Aviso de carta nova inteiro no minimapa, logo abaixo do horário, nos três tamanhos"
+      "Rótulo \"bônus\" visível em qualquer escala do Windows",
+      "Aviso de versão nova conferido por assinatura, como as atualizações automáticas",
+      "Página mais curta: histórico de versões e problemas comuns recolhidos"
     ],
     "recursos": {
       "porque": {
@@ -365,8 +366,8 @@
     "links": [
       {
         "servico": "GitHub",
-        "url": "https://github.com/interface-yakuza/interface-yakuza/releases/download/v1.2.1/Instalador-Yakuza-v1.2.1.exe",
-        "sha256": "9b6a609ca9d67ace26293ab464015e1c217e4651eabc5f4f029c4d2459234448"
+        "url": "https://github.com/interface-yakuza/interface-yakuza/releases/download/v1.2.2/Instalador-Yakuza-v1.2.2.exe",
+        "sha256": "45e3d7fbc0b74811d527f561cd71d5b0c0c07e47e63977ee0a355aadea0c745a"
       }
     ],
     "skins_grupos": {
@@ -566,6 +567,10 @@
     }
   ],
   "changelog": [
+    {
+      "versao": "v1.2.2",
+      "texto": "O Configurador mostra o rótulo \"bônus\" da Caça ao Tesouro e o \"extensão\" das abas de extensão em qualquer escala do Windows, inclusive 125%. O aviso de versão nova passa a ser conferido por assinatura, como as atualizações automáticas. Na página, o histórico de versões e os problemas comuns ficam recolhidos, com um botão para ver o resto, e a animação da aba Interface mostra o botão de ampliar a prévia. O conteúdo do jogo é o mesmo da v1.2.1: nenhum arquivo avulso mudou."
+    },
     {
       "versao": "v1.2.1",
       "texto": "Mais vermelho do clã dentro do jogo: botões, bordas, barra de skills, ícones da barra principal, chat, barras de rolagem e caixas de pergunta, que ainda tinham dourado, azul ou verde, passam para o vermelho, com o mesmo desenho, luz e sombra. As telas de login e de seleção de personagem e os marcadores de localização continuam com as cores de sempre. No minimapa, o aviso de carta nova aparece inteiro, logo abaixo do ícone de horário, sem ficar escondido pelo mapa nem pelas coordenadas, nos três tamanhos. Nos arquivos avulsos mudaram só o surfaces.pck e o interfaces.pck."
