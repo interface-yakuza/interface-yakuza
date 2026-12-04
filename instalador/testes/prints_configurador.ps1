@@ -3,7 +3,14 @@
 # temporário: instala com opções de exemplo, põe cada aba num estado fixo, recorta a janela a partir da linha das abas
 # (sem o título nem a linha "Pasta do jogo") e grava pagina_download\prints\<aba>.png e o prints.json.
 # Nenhuma instalação do usuário é tocada; tudo é desfeito no fim. Feche o Configurador antes.
+# -Abas interface[,efeitos...] grava só essas animações (padrão: todas); as outras mantêm arquivo e aprovação.
+param([string[]]$Abas = @('resumo', 'interface', 'efeitos', 'skins', 'resolucao', 'yokebones', 'tesouro'))
 $ErrorActionPreference = 'Stop'
+$todas = 'resumo', 'interface', 'efeitos', 'skins', 'resolucao', 'yokebones', 'tesouro'
+$Abas = @($Abas | ForEach-Object { $_ -split ',' } | ForEach-Object { $_.Trim().ToLower() } | Where-Object { $_ })
+$fora = @($Abas | Where-Object { $todas -notcontains $_ })
+if ($fora.Count -or -not $Abas.Count) { Write-Host "Abas desconhecidas: $($fora -join ', '). Use: $($todas -join ', '). Nada foi feito."; exit 1 }
+function Gerar($aba) { $Abas -contains $aba }
 Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes, System.Windows.Forms, System.Drawing
 $A = [System.Windows.Automation.AutomationElement]
 if (Get-Process ConfiguradorYakuza -ErrorAction SilentlyContinue) { Write-Host 'Feche o Configurador Yakuza antes de gerar os prints. Nada foi feito.'; exit 1 }
@@ -206,98 +213,119 @@ try {
     Clicar 'BtnAplicar'
     EsperarResultado
     # Resumo: desce a rolagem (nenhuma extensão instalada no estado temporário; o botão de importar pode aparecer)
-    Start-Sleep -Seconds 3
-    Rolagem 'resumo' 'SvResumo'
-    # Interface: troca o tamanho do minimapa (a prévia muda) e desce pelos estilos; volta ao compacto (sem mudança pendente)
-    Selecionar 'AbaInterface'; $null = Esperar { Achar 'RadCompacto' } 20
-    $rol = Rol 'SvOpcoes'; $rol.SetScrollPercent(-1, 0)
-    $pasta = NovaPastaQuadros 'interface'
-    Quadro $pasta 1600 900
-    Selecionar 'RadOriginal'; Quadro $pasta 1300 700
-    Selecionar 'RadGrande'; Quadro $pasta 1300 700
-    Selecionar 'RadCompacto'; Quadro $pasta 1000 700
-    RolarAte $rol $pasta 100
-    Quadro $pasta 2000 400
-    Animacao 'interface' $pasta
+    if (Gerar 'resumo') {
+        Start-Sleep -Seconds 3
+        Rolagem 'resumo' 'SvResumo'
+    }
+    # Interface: troca o tamanho do minimapa (a prévia muda), amplia a prévia e desce pelos estilos; volta ao compacto
+    if (Gerar 'interface') {
+        Selecionar 'AbaInterface'; $null = Esperar { Achar 'RadCompacto' } 20
+        $rol = Rol 'SvOpcoes'; $rol.SetScrollPercent(-1, 0)
+        $pasta = NovaPastaQuadros 'interface'
+        Quadro $pasta 1600 900
+        Selecionar 'RadOriginal'; Quadro $pasta 1300 700
+        Selecionar 'RadGrande'; Quadro $pasta 1300 700
+        Selecionar 'RadCompacto'; Quadro $pasta 1000 700
+        # o botão de ampliar: a prévia abre por cima da janela e fecha de novo
+        Clicar 'BtnAmpliarPrevia'
+        $null = Esperar { Achar 'BtnFecharAmpliada' } 10
+        Quadro $pasta 2200 700
+        Clicar 'BtnFecharAmpliada'
+        $null = Esperar { if (-not (Achar 'BtnFecharAmpliada')) { $true } } 10
+        Quadro $pasta 700 400
+        RolarAte $rol $pasta 100
+        Quadro $pasta 2000 400
+        Animacao 'interface' $pasta
+    }
     # Efeitos: os efeitos, depois os anéis passando por nenhum, 30 m, 35 m e os dois (o instalado), e as árvores
-    Selecionar 'AbaEfeitos'; $null = Esperar { AcharNaRolagem 'RadAneis2' } 20
-    $rol = Rol 'SvEfeitos'; $rol.SetScrollPercent(-1, 0)
-    $pasta = NovaPastaQuadros 'efeitos'
-    Quadro $pasta 1600 900
-    RolarAte $rol $pasta 45
-    foreach ($r in 'RadAneis0', 'RadAneis30', 'RadAneis35', 'RadAneis2') { Selecionar $r; Quadro $pasta 1300 700 }
-    RolarAte $rol $pasta 100
-    Quadro $pasta 2000 400
-    Animacao 'efeitos' $pasta
+    if (Gerar 'efeitos') {
+        Selecionar 'AbaEfeitos'; $null = Esperar { AcharNaRolagem 'RadAneis2' } 20
+        $rol = Rol 'SvEfeitos'; $rol.SetScrollPercent(-1, 0)
+        $pasta = NovaPastaQuadros 'efeitos'
+        Quadro $pasta 1600 900
+        RolarAte $rol $pasta 45
+        foreach ($r in 'RadAneis0', 'RadAneis30', 'RadAneis35', 'RadAneis2') { Selecionar $r; Quadro $pasta 1300 700 }
+        RolarAte $rol $pasta 100
+        Quadro $pasta 2000 400
+        Animacao 'efeitos' $pasta
+    }
     # Skins: percurso pela troca (lista, arma, visuais, lista), sem salvar
-    Selecionar 'AbaSkins'; $null = Esperar { $b = Achar 'BtnNovaTroca'; if ($b -and $b.Current.IsEnabled) { $b } } 60
-    $pasta = NovaPastaQuadros 'skins'
-    Quadro $pasta 2000 900
-    Clicar 'BtnNovaTroca'
-    Digitar 'TxtBuscaAlvo' 'Entrópico'
-    Quadro $pasta 1800 900
-    PrimeiroDaLista 'LstAlvos'
-    Quadro $pasta 1200 500
-    Clicar 'BtnEditorProximo'
-    Quadro $pasta 1800 900
-    PrimeiroDaLista 'LstVisuais'
-    Quadro $pasta 2000 500
-    Clicar 'BtnEditorCancelar'
-    Quadro $pasta 1400 900
-    Animacao 'skins' $pasta
+    if (Gerar 'skins') {
+        Selecionar 'AbaSkins'; $null = Esperar { $b = Achar 'BtnNovaTroca'; if ($b -and $b.Current.IsEnabled) { $b } } 60
+        $pasta = NovaPastaQuadros 'skins'
+        Quadro $pasta 2000 900
+        Clicar 'BtnNovaTroca'
+        Digitar 'TxtBuscaAlvo' 'Entrópico'
+        Quadro $pasta 1800 900
+        PrimeiroDaLista 'LstAlvos'
+        Quadro $pasta 1200 500
+        Clicar 'BtnEditorProximo'
+        Quadro $pasta 1800 900
+        PrimeiroDaLista 'LstVisuais'
+        Quadro $pasta 2000 500
+        Clicar 'BtnEditorCancelar'
+        Quadro $pasta 1400 900
+        Animacao 'skins' $pasta
+    }
     # Resolução: escolhe tamanhos e o modo (sem aplicar) e desce até o tamanho da interface; volta ao que estava
-    Selecionar 'AbaResolucao'; $null = Esperar { AcharNaRolagem 'Tam_1280x720' } 30
-    $rol = Rol 'SvResolucao'; $rol.SetScrollPercent(-1, 0)
-    $pasta = NovaPastaQuadros 'resolucao'
-    Quadro $pasta 1600 900
-    Selecionar 'Tam_1280x720'; Quadro $pasta 1200 600
-    Selecionar 'Tam_1600x900'; Quadro $pasta 1200 600
-    Selecionar 'RadCheia'; Quadro $pasta 1400 700
-    Selecionar 'RadJanela'; Selecionar 'Tam_1366x768'
-    RolarAte $rol $pasta 100
-    Quadro $pasta 2000 400
-    Animacao 'resolucao' $pasta
+    if (Gerar 'resolucao') {
+        Selecionar 'AbaResolucao'; $null = Esperar { AcharNaRolagem 'Tam_1280x720' } 30
+        $rol = Rol 'SvResolucao'; $rol.SetScrollPercent(-1, 0)
+        $pasta = NovaPastaQuadros 'resolucao'
+        Quadro $pasta 1600 900
+        Selecionar 'Tam_1280x720'; Quadro $pasta 1200 600
+        Selecionar 'Tam_1600x900'; Quadro $pasta 1200 600
+        Selecionar 'RadCheia'; Quadro $pasta 1400 700
+        Selecionar 'RadJanela'; Selecionar 'Tam_1366x768'
+        RolarAte $rol $pasta 100
+        Quadro $pasta 2000 400
+        Animacao 'resolucao' $pasta
+    }
     # Yokebones: importa um (a tela de classe e nome do Configurador), ele aparece na lista, e é excluído com a confirmação
-    Selecionar 'AbaYokebones'; $null = Esperar { $x = Texto 'TxtContagem'; if ($x -eq '1 Yokebone') { $x } } 30
-    $pasta = NovaPastaQuadros 'yokebones'
-    Quadro $pasta 1600 900
-    Clicar 'BtnImportar'
-    EscolherArquivo 'Importar Yokebone' $importar
-    $null = Esperar { Achar 'Dlg_gravar' } 20
-    Quadro $pasta 2000 700
-    Clicar 'Dlg_gravar'
-    $null = Esperar { Achar 'Dlg_ok' } 20
-    Quadro $pasta 1600 700
-    Clicar 'Dlg_ok'
-    $null = Esperar { $x = Texto 'TxtContagem'; if ($x -eq '2 Yokebones') { $x } } 30
-    Quadro $pasta 1800 700
-    Clicar 'Excluir_11_Hana'
-    $null = Esperar { Achar 'Dlg_excluir' } 20
-    Quadro $pasta 1800 700
-    Clicar 'Dlg_excluir'
-    $null = Esperar { $x = Texto 'TxtContagem'; if ($x -eq '1 Yokebone') { $x } } 30
-    Quadro $pasta 1800 700
-    Animacao 'yokebones' $pasta
+    if (Gerar 'yokebones') {
+        Selecionar 'AbaYokebones'; $null = Esperar { $x = Texto 'TxtContagem'; if ($x -eq '1 Yokebone') { $x } } 30
+        $pasta = NovaPastaQuadros 'yokebones'
+        Quadro $pasta 1600 900
+        Clicar 'BtnImportar'
+        EscolherArquivo 'Importar Yokebone' $importar
+        $null = Esperar { Achar 'Dlg_gravar' } 20
+        Quadro $pasta 2000 700
+        Clicar 'Dlg_gravar'
+        $null = Esperar { Achar 'Dlg_ok' } 20
+        Quadro $pasta 1600 700
+        Clicar 'Dlg_ok'
+        $null = Esperar { $x = Texto 'TxtContagem'; if ($x -eq '2 Yokebones') { $x } } 30
+        Quadro $pasta 1800 700
+        Clicar 'Excluir_11_Hana'
+        $null = Esperar { Achar 'Dlg_excluir' } 20
+        Quadro $pasta 1800 700
+        Clicar 'Dlg_excluir'
+        $null = Esperar { $x = Texto 'TxtContagem'; if ($x -eq '1 Yokebone') { $x } } 30
+        Quadro $pasta 1800 700
+        Animacao 'yokebones' $pasta
+    }
     # Caça ao Tesouro: o último print do jogo (tela inteira) abre o recorte com o mapa achado; a busca e a coordenada
-    Selecionar 'AbaTesouro'
-    $null = Esperar { Achar 'BtnTesouroUltimo' } 30
-    $pasta = NovaPastaQuadros 'tesouro'
-    Quadro $pasta 1600 900
-    Clicar 'BtnTesouroUltimo'
-    $condRec = New-Object System.Windows.Automation.PropertyCondition($A::AutomationIdProperty, 'BtnRecorteUsar')
-    $usar = Esperar { $A::RootElement.FindFirst([System.Windows.Automation.TreeScope]::Descendants, $condRec) } 30
-    if (-not $usar) { throw 'a janela de recorte não abriu' }
-    $janRec = Esperar { $w = [System.Windows.Automation.TreeWalker]::ControlViewWalker.GetParent($usar)
-                        while ($w -and $w.Current.ControlType -ne [System.Windows.Automation.ControlType]::Window) {
-                            $w = [System.Windows.Automation.TreeWalker]::ControlViewWalker.GetParent($w) }; $w } 10
-    QuadroJanela $pasta $janRec 2600
-    $usar.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
-    $null = Esperar { $x = Texto 'TxtTesouroStatus'; if ($x -match 'Procurando|Lendo|Preparando') { $x } } 10
-    Quadro $pasta 900 50
-    $c = Esperar { $x = Texto 'TxtTesouroCoord'; if ($x -match '^\d+ \d+$') { $x } } 240
-    if (-not $c) { throw 'a Caça ao Tesouro não achou a coordenada no print sintético' }
-    Quadro $pasta 2600 700
-    Animacao 'tesouro' $pasta
+    if (Gerar 'tesouro') {
+        Selecionar 'AbaTesouro'
+        $null = Esperar { Achar 'BtnTesouroUltimo' } 30
+        $pasta = NovaPastaQuadros 'tesouro'
+        Quadro $pasta 1600 900
+        Clicar 'BtnTesouroUltimo'
+        $condRec = New-Object System.Windows.Automation.PropertyCondition($A::AutomationIdProperty, 'BtnRecorteUsar')
+        $usar = Esperar { $A::RootElement.FindFirst([System.Windows.Automation.TreeScope]::Descendants, $condRec) } 30
+        if (-not $usar) { throw 'a janela de recorte não abriu' }
+        $janRec = Esperar { $w = [System.Windows.Automation.TreeWalker]::ControlViewWalker.GetParent($usar)
+                            while ($w -and $w.Current.ControlType -ne [System.Windows.Automation.ControlType]::Window) {
+                                $w = [System.Windows.Automation.TreeWalker]::ControlViewWalker.GetParent($w) }; $w } 10
+        QuadroJanela $pasta $janRec 2600
+        $usar.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
+        $null = Esperar { $x = Texto 'TxtTesouroStatus'; if ($x -match 'Procurando|Lendo|Preparando') { $x } } 10
+        Quadro $pasta 900 50
+        $c = Esperar { $x = Texto 'TxtTesouroCoord'; if ($x -match '^\d+ \d+$') { $x } } 240
+        if (-not $c) { throw 'a Caça ao Tesouro não achou a coordenada no print sintético' }
+        Quadro $pasta 2600 700
+        Animacao 'tesouro' $pasta
+    }
     $ok = $true
 }
 finally {
@@ -307,6 +335,6 @@ finally {
     Remove-Item -Recurse -Force $estado, $base -ErrorAction SilentlyContinue
 }
 if ($ok) {
-    & python (Join-Path $PSScriptRoot 'prints_manifesto.py') manifesto $saidaPrints $versao
+    & python (Join-Path $PSScriptRoot 'prints_manifesto.py') manifesto $saidaPrints $versao ($Abas -join ',')
     Write-Host "Prints em $saidaPrints. Aprove-os antes de montar o site."
 } else { exit 1 }

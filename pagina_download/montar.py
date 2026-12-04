@@ -4,6 +4,10 @@
     python montar.py site     gera site\\ a partir de modelo.html, conteudo.json e pacote.json
     python montar.py tudo     os dois, nessa ordem
 
+O instalador.json (arquivo de versão lido pelo Configurador) sai com o instalador.sig, assinado com a chave das
+atualizações no processo isolado de instalador\\assinar.py. Sem a chave, a montagem para: sem assinatura, os programas
+publicados ignorariam o aviso.
+
 A versão anunciada é definida só em conteudo.json ("versao").
 """
 import argparse
@@ -22,7 +26,10 @@ BASE = Path(__file__).resolve().parent
 RAIZ = BASE.parent
 sys.path.insert(0, str(RAIZ))  # yakuza-pw (projeto.py)
 import projeto as PJ  # noqa: E402
+sys.path.insert(0, str(RAIZ / "instalador"))
+import assinar as AS  # noqa: E402
 DISTRIBUICAO = Path(PJ.DIST_PUBLICA)
+CHAVE_ATUALIZACOES_PUB = RAIZ / "instalador" / "motor" / "chave_atualizacoes.pub"
 ARTE = RAIZ / "tema_yakuza" / "arte" / "aprovada"
 LOGO = Path(PJ.LOGO) / "24_oni_original.png"
 PACOTE = Path(PJ.SAIDA_PAGINA) / "pacote"
@@ -665,6 +672,22 @@ def arquivo_de_versao(inst):
     return dados
 
 
+def assinar_arquivo_de_versao(dados, assinar=None, publica=CHAVE_ATUALIZACOES_PUB):
+    """instalador.sig: assinatura do aviso (com o prefixo próprio) sobre os bytes exatos do instalador.json, conferida com
+    a chave pública que vai nos programas. assinar só é passado nos testes."""
+    try:
+        sig = (assinar or (lambda b: AS.assinar(b, "aviso")))(dados)
+    except AS.ErroAssinatura as ex:
+        raise ErroMontagem(f"O arquivo de versão não pôde ser assinado ({ex}). Sem a assinatura, os programas publicados "
+                           "ignoram o aviso. Nada foi gravado.")
+    sys.path.insert(0, str(RAIZ / "instalador" / "motor"))
+    import ed25519 as ED
+    pub = bytes.fromhex(Path(publica).read_text(encoding="ascii").split()[0])
+    if len(sig) != 64 or not ED.verificar(pub, AS.mensagem("aviso", dados), sig):
+        raise ErroMontagem("A assinatura do arquivo de versão não confere com a chave pública do programa. Nada foi gravado.")
+    return sig
+
+
 def pendencias_instalador(inst):
     if not inst:
         return []
@@ -979,17 +1002,41 @@ def cartao_skins_avulsos(pacote, conteudo):
             + "".join(blocos) + "</div></article>\n</div>")
 
 
+PROBLEMAS_VISIVEIS = 4  # padrão de conteudo.json -> problemas_visiveis
+
+
+def problemas_visiveis(conteudo):
+    """Quantos problemas ficam abertos na página (inteiro >= 1; padrão PROBLEMAS_VISIVEIS)."""
+    n = conteudo.get("problemas_visiveis", PROBLEMAS_VISIVEIS)
+    if type(n) is not int or n < 1:
+        raise ErroMontagem(f"problemas_visiveis no conteudo.json tem de ser um número inteiro de 1 para cima (está {n!r}). "
+                           "Nada foi gravado.")
+    return n
+
+
+def recolhidos(titulo, quantos, corpo):
+    """Bloco "Ver ... (N)" que abre o resto da lista, sem JavaScript."""
+    return f'<details class="mais"><summary>{html.escape(titulo)} ({quantos})</summary>\n{corpo}\n</details>'
+
+
 def render_problemas(conteudo):
-    return "\n".join(
-        f'<details><summary>{html.escape(p["pergunta"])}</summary><p>{p["resposta"]}</p></details>'
-        for p in conteudo["problemas"]
-    )
+    """Os primeiros problemas abertos; os outros atrás de "Ver mais problemas (N)"."""
+    n = problemas_visiveis(conteudo)
+    itens = [f'<details><summary>{html.escape(p["pergunta"])}</summary><p>{p["resposta"]}</p></details>'
+             for p in conteudo["problemas"]]
+    resto = itens[n:]
+    return "\n".join(itens[:n] + ([recolhidos("Ver mais problemas", len(resto), "\n".join(resto))] if resto else []))
 
 
 def render_changelog(conteudo):
-    return "\n".join(
-        f'<li><strong>{html.escape(c["versao"])}</strong> {html.escape(c["texto"])}</li>' for c in conteudo["changelog"]
-    )
+    """A versão atual à vista; as anteriores atrás de "Ver versões anteriores (N)"."""
+    itens = [f'<li><strong>{html.escape(c["versao"])}</strong> {html.escape(c["texto"])}</li>' for c in conteudo["changelog"]]
+    atual = f'<ul class="changelog">\n{itens[0]}\n</ul>' if itens else '<ul class="changelog"></ul>'
+    resto = itens[1:]
+    if not resto:
+        return atual
+    return atual + "\n" + recolhidos("Ver versões anteriores", len(resto),
+                                      '<ul class="changelog">\n' + "\n".join(resto) + "\n</ul>")
 
 
 def render_recrutamento(conteudo):
@@ -1034,8 +1081,9 @@ def conferir_avulsos_sem_skins(conteudo, pacote):
 
 
 def montar_site(destino=SITE, conteudo=None, conferir=conferir_instalador, instalador_saida=INSTALADOR_SAIDA,
-                prints=PRINTS):
-    """conteudo/conferir/instalador_saida/prints só são passados nos testes e nas prévias."""
+                prints=PRINTS, assinar=None, publica=CHAVE_ATUALIZACOES_PUB):
+    """conteudo/conferir/instalador_saida/prints/assinar/publica só são passados nos testes e nas prévias."""
+    PJ.exigir_ambiente_da_montagem(para_publicar=False)  # a publicação (site-github) exige; aqui só avisa
     conteudo = conteudo or json.loads((BASE / "conteudo.json").read_text(encoding="utf-8"))
     versao = conteudo["versao"]
     arquivo_pacote = PACOTE / "pacote.json"
@@ -1109,7 +1157,13 @@ def montar_site(destino=SITE, conteudo=None, conferir=conferir_instalador, insta
     shutil.copy(BASE / "script.js", temporario)
     versao_json = arquivo_de_versao(inst)
     if versao_json:
+        try:
+            sig = assinar_arquivo_de_versao(versao_json, assinar, publica)
+        except ErroMontagem:
+            shutil.rmtree(temporario)
+            raise
         (temporario / "instalador.json").write_bytes(versao_json)
+        (temporario / "instalador.sig").write_bytes(sig)
     (temporario / "fonte").mkdir()
     shutil.copy(BASE / "fonte" / "ProtestRevolution.woff2", temporario / "fonte")
     shutil.copy(BASE / "fonte" / "OFL.txt", temporario / "fonte")
@@ -1123,6 +1177,7 @@ def montar_site(destino=SITE, conteudo=None, conferir=conferir_instalador, insta
     if destino.exists():
         shutil.rmtree(destino)
     os.replace(temporario, destino)
+    registrar_montagem(destino)
 
     total = sum(f.stat().st_size for f in destino.rglob("*") if f.is_file())
     print(f"Site gerado: {destino} ({total / 1_000_000:.1f} MB)")
@@ -1172,6 +1227,31 @@ def registrar_release(conteudo, pacote, inst_dados=None):
     return enviar
 
 
+def registro_da_montagem(site):
+    return Path(site).with_name(Path(site).name + ".montagem.json")  # ao lado do site, nunca dentro (não é publicado)
+
+
+def registrar_montagem(site):
+    """Grava em que ambiente o site foi montado, com o SHA-256 de cada arquivo, para o site-github conferir."""
+    arquivos = {f.relative_to(site).as_posix(): sha256_arquivo(f) for f in sorted(Path(site).rglob("*")) if f.is_file()}
+    registro_da_montagem(site).write_text(json.dumps({"ambiente_da_montagem": PJ.no_ambiente_da_montagem(),
+                                                      "arquivos": arquivos}, indent=1), encoding="utf-8")
+
+
+def conferir_montagem(site, exigir_ambiente=True):
+    """O site a publicar é o da última montagem, feita no ambiente próprio da montagem."""
+    reg = registro_da_montagem(site)
+    if not reg.is_file():
+        raise ErroMontagem(f"Monte o site de novo (falta {reg.name}).")
+    d = json.loads(reg.read_text(encoding="utf-8"))
+    agora = {f.relative_to(site).as_posix(): sha256_arquivo(f) for f in sorted(Path(site).rglob("*")) if f.is_file()}
+    if agora != d.get("arquivos"):
+        raise ErroMontagem("O site mudou depois da montagem. Monte de novo antes de publicar.")
+    if exigir_ambiente and not d.get("ambiente_da_montagem"):
+        raise ErroMontagem("O site foi montado fora do ambiente próprio da montagem (.venv-montagem). Monte de novo com "
+                           ".venv-montagem\\Scripts\\python pagina_download\\montar.py site.")
+
+
 def git(*args, cwd):
     import subprocess
     r = subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True, encoding="utf-8", errors="replace")
@@ -1180,11 +1260,15 @@ def git(*args, cwd):
     return r.stdout
 
 
-def preparar_site_github(site=SITE, destino=SITE_GITHUB, remoto=REPO_SITE):
+def preparar_site_github(site=SITE, destino=SITE_GITHUB, remoto=REPO_SITE, exigir_ambiente=True):
     """Copia o site montado para a raiz de um clone do repositório do site (interface-yakuza.github.io) e faz o
-    commit. Não envia nada: o envio é pedido à parte (git push no clone)."""
+    commit. Não envia nada: o envio é pedido à parte (git push no clone). Só aceita o site da última montagem, feita no
+    ambiente próprio da montagem; com instalador.json, exige o instalador.sig."""
     if not (Path(site) / "index.html").is_file():
         raise ErroMontagem(f"Monte o site antes ({site}).")
+    conferir_montagem(site, exigir_ambiente)
+    if (Path(site) / "instalador.json").is_file() and not (Path(site) / "instalador.sig").is_file():
+        raise ErroMontagem("O site tem o instalador.json sem o instalador.sig. Monte de novo.")
     destino = Path(destino)
     if not (destino / ".git").exists():
         destino.parent.mkdir(parents=True, exist_ok=True)

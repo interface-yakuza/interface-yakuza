@@ -3,8 +3,8 @@
   "abas": {
     "interface": {
       "arquivo": "interface.webp",
-      "sha256": "047423e49af9140c33dcbdf37c3266d4813c1933fb09ab366e13d38e66336bc9",
-      "versao": "v1.2.0",
+      "sha256": "12ef50df0ff1f9dcf5d51c42ac3d973429eec049661d45cda7e4cb805c3f1060",
+      "versao": "v1.2.1",
       "aprovado": true
     },
     "efeitos": {

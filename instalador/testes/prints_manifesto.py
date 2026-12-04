@@ -100,11 +100,21 @@ def animar(quadros, destino):
     print(f"{destino}: {len(imagens)} quadros, {os.path.getsize(destino) // 1024} KB")
 
 
-def manifesto(pasta, versao):
+def manifesto(pasta, versao, geradas=None):
+    """geradas: abas gravadas agora (padrão: todas); as outras ficam como estavam no prints.json."""
     arq = os.path.join(pasta, "prints.json")
     antigo = json.load(open(arq, encoding="utf-8")).get("abas", {}) if os.path.isfile(arq) else {}
+    geradas = list(ABAS) if geradas is None else geradas
+    fora = [a for a in geradas if a not in ABAS]
+    if fora or not geradas:
+        raise SystemExit(f"abas desconhecidas: {fora}; use {', '.join(ABAS)}")
     abas, mudaram = {}, []
     for aba in ABAS:
+        if aba not in geradas:
+            if aba not in antigo:
+                raise SystemExit(f"a aba {aba} não foi gerada agora e não está no prints.json: gere todas as abas")
+            abas[aba] = antigo[aba]
+            continue
         # animação (.webp) ou print fixo (.png); só um dos dois pode existir
         achados = [f"{aba}{e}" for e in (".webp", ".png") if os.path.isfile(os.path.join(pasta, f"{aba}{e}"))]
         if len(achados) != 1:
@@ -133,6 +143,6 @@ if __name__ == "__main__":
     elif sys.argv[1:2] == ["animar"]:
         animar(sys.argv[2], sys.argv[3])
     elif sys.argv[1:2] == ["manifesto"]:
-        manifesto(sys.argv[2], sys.argv[3])
+        manifesto(sys.argv[2], sys.argv[3], sys.argv[4].split(",") if len(sys.argv) > 4 else None)
     else:
         raise SystemExit(__doc__)

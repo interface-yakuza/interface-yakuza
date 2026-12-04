@@ -131,7 +131,7 @@
       ]
     }
   },
-  "versao_atual": "v1.2.1",
+  "versao_atual": "v1.2.2",
   "provedor": {
     "prioridade": [
       "openai",

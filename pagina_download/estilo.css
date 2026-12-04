@@ -110,6 +110,14 @@ h1 { margin: 2px 0 12px; color: #fff; font-size: clamp(2.5rem, 7vw, 3.8rem); }
 .perguntas details { border-bottom: 1px solid var(--linha); }
 .perguntas summary { padding: 13px 4px; color: var(--creme); font-weight: 600; cursor: pointer; }
 .perguntas summary:hover { color: #fff; }
+/* listas recolhidas (histórico e problemas): o resto da lista abre sem JavaScript */
+.perguntas details.mais, details.mais { border-bottom: 0; margin-top: 14px; }
+details.mais > summary { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 16px; border: 1px solid var(--creme); color: var(--creme); font-weight: 700; cursor: pointer; list-style: none; }
+details.mais > summary::-webkit-details-marker { display: none; }
+details.mais > summary::before { content: ""; border-left: 7px solid var(--vermelho); border-top: 5px solid transparent; border-bottom: 5px solid transparent; transition: transform .15s; }
+details.mais[open] > summary::before { transform: rotate(90deg); }
+details.mais > summary:hover { background: var(--creme); color: #000; }
+details.mais[open] > summary { margin-bottom: 6px; }
 .perguntas p { margin: 0 4px 16px; }
 
 /* Skins de armas */

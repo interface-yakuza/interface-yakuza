@@ -202,7 +202,8 @@ def teste_conteudo_real_ordem(raiz):
     assert set(conteudo["downloads"]) == set(montar.ARQUIVOS_PUBLICOS) | {montar.ARQUIVO_SKINS}
     assert set(conteudo["arquivos"]) == set(conteudo["downloads"])
     for opcoes in conteudo["downloads"].values():
-        assert [o["servico"] for o in opcoes] == ["Pixeldrain", "Mega"]
+        servicos = [o["servico"] for o in opcoes]  # desde a v1.2.0, o GitHub (Releases) vem antes dos espelhos
+        assert servicos in (["Pixeldrain", "Mega"], ["GitHub", "Pixeldrain", "Mega"]), servicos
 
 
 def teste_skins_liberadas(raiz):
@@ -660,6 +661,42 @@ def teste_site_completo_com_instalador(raiz):
     assert "<code>elements.data</code>" not in html[html.index('id="download"'):], "download sem o elements.data"
 
 
+def problemas_falsos(n):
+    return [{"pergunta": f"Pergunta {i}", "resposta": f"Resposta {i}"} for i in range(n)]
+
+
+def teste_historico_recolhido(raiz):
+    """A versão atual à vista; as anteriores atrás de "Ver versões anteriores (N)", com o texto no HTML."""
+    seis = {"changelog": [{"versao": f"v1.{i}", "texto": f"texto {i}"} for i in range(5, -1, -1)]}
+    h = montar.render_changelog(seis)
+    assert h.count('<details class="mais">') == 1 and "Ver versões anteriores (5)</summary>" in h, h
+    assert h.index("v1.5") < h.index('<details class="mais">') < h.index("v1.4"), "só a atual fora do bloco"
+    assert all(f"texto {i}" in h for i in range(6)), "o texto recolhido continua no HTML (busca do navegador)"
+    um = montar.render_changelog({"changelog": seis["changelog"][:1]})
+    assert "<details" not in um and "v1.5" in um, um
+    assert "<details" not in montar.render_changelog({"changelog": []})
+
+
+def teste_problemas_recolhidos(raiz):
+    """Os problemas_visiveis primeiros abertos; o resto atrás de "Ver mais problemas (N)"."""
+    h = montar.render_problemas({"problemas": problemas_falsos(14)})
+    antes, depois = h.split('<details class="mais">')
+    assert antes.count("<details>") == 4 and "Ver mais problemas (10)</summary>" in depois and depois.count("<details>") == 10
+    assert all(f"Resposta {i}" in h for i in range(14)), "o texto recolhido continua no HTML"
+    assert "mais" not in montar.render_problemas({"problemas": problemas_falsos(3)}), "3 de 4: sem controle"
+    assert "mais" not in montar.render_problemas({"problemas": problemas_falsos(4)}), "4 de 4: sem controle"
+    h2 = montar.render_problemas({"problemas": problemas_falsos(5), "problemas_visiveis": 2})
+    assert "Ver mais problemas (3)</summary>" in h2, h2
+    for ruim in (0, -1, 2.5, "4", True, None):
+        try:
+            montar.render_problemas({"problemas": problemas_falsos(5), "problemas_visiveis": ruim})
+            raise AssertionError(f"problemas_visiveis={ruim!r} aceito")
+        except montar.ErroMontagem as e:
+            assert "problemas_visiveis" in str(e), e
+    conteudo = json.loads((montar.BASE / "conteudo.json").read_text(encoding="utf-8"))
+    assert conteudo.get("problemas_visiveis") == 4, "conteudo.json com problemas_visiveis"
+
+
 def teste_termos_com_e_sem_instalador(raiz):
     pagina = Path(raiz) / "index.html"
     for texto, com, sem in (("anéis das torres e a distância de alcance", True, False), ("skins e elements.data", True, True),
@@ -696,6 +733,66 @@ def teste_rascunho_do_instalador(raiz):
     assert not [t for t in montar.TERMOS_EXTRAS if t in texto]
     assert "recursos exclusivos" in texto and "anéis das torres" in texto and "skins de armas" in texto
     assert montar.arquivo_de_versao(inst) is None, "sem link, ninguém é avisado"
+
+
+def chave_de_teste(raiz):
+    """Par de chaves de teste (semente em hex) e o assinador do aviso que usa o processo isolado com ela."""
+    import os
+    sys.path.insert(0, str(montar.RAIZ / "instalador" / "motor"))
+    import ed25519 as ED
+    semente = os.urandom(32)
+    k, kp = Path(raiz) / "teste.key", Path(raiz) / "teste.pub"
+    k.write_text(semente.hex(), encoding="ascii")
+    kp.write_text(ED.chave_publica(semente).hex(), encoding="ascii")
+    return (lambda b: montar.AS.assinar(b, "aviso", arquivo_chave=str(k))), kp, ED
+
+
+def conteudo_com_link():
+    conteudo = json.loads((montar.BASE / "conteudo.json").read_text(encoding="utf-8"))
+    v = conteudo["versao"]
+    conteudo["instalador"] = dict(rascunho()["instalador"], versao=v, links=[
+        {"servico": "GitHub", "url": f"{montar.RELEASES}{v}/Instalador-Yakuza-{v}.exe", "sha256": SHA_INST}])
+    return conteudo
+
+
+def teste_site_assina_arquivo_de_versao(raiz):
+    """Com link válido, o site leva o instalador.json e o instalador.sig, que confere com a chave pública."""
+    assinar, kp, ED = chave_de_teste(raiz)
+    conteudo = conteudo_com_link()
+    destino = Path(raiz) / "site"
+    montar.montar_site(destino, conteudo, lambda v: aprovado(v), saida_instalador(raiz, versao=conteudo["versao"]),
+                       prints_falsos(raiz), assinar=assinar, publica=kp)
+    dados, sig = (destino / "instalador.json").read_bytes(), (destino / "instalador.sig").read_bytes()
+    pub = bytes.fromhex(kp.read_text(encoding="ascii"))
+    assert len(sig) == 64 and ED.verificar(pub, b"yakuza-aviso-v1\n" + dados, sig), "assinatura do aviso"
+    assert not ED.verificar(pub, dados, sig), "a assinatura do aviso não vale como manifesto"
+    assert json.loads(dados)["versao"] == conteudo["versao"]
+    assert montar.registro_da_montagem(destino).is_file() and not (destino / "site.montagem.json").exists()
+    montar.conferir_montagem(destino, exigir_ambiente=False)
+    # assinatura que não confere com a chave pública do programa: nada é gravado
+    outra = Path(raiz) / "outra.pub"
+    outra.write_text(ED.chave_publica(b"\x01" * 32).hex(), encoding="ascii")
+    antes = (destino / "index.html").read_bytes()
+    erro = espera_erro(montar.montar_site, destino, conteudo, lambda v: aprovado(v),
+                       saida_instalador(Path(raiz) / "b", versao=conteudo["versao"]), prints_falsos(Path(raiz) / "b"),
+                       assinar=assinar, publica=outra)
+    assert "não confere" in erro and (destino / "index.html").read_bytes() == antes
+
+
+def teste_site_sem_chave_nao_monta(raiz):
+    """Sem a chave das atualizações, o site com arquivo de versão não é montado e o anterior fica."""
+    destino = Path(raiz) / "site"
+    destino.mkdir()
+    (destino / "index.html").write_text("anterior", encoding="utf-8")
+    conteudo = conteudo_com_link()
+
+    def sem_chave(_b):
+        raise montar.AS.ErroAssinatura("A chave privada (atualizacoes) não está em X.")
+    erro = espera_erro(montar.montar_site, destino, conteudo, lambda v: aprovado(v),
+                       saida_instalador(raiz, versao=conteudo["versao"]), prints_falsos(raiz), assinar=sem_chave)
+    assert "não pôde ser assinado" in erro and "ignoram o aviso" in erro
+    assert (destino / "index.html").read_text(encoding="utf-8") == "anterior"
+    assert not list(Path(raiz).glob("site*.tmp*")), "sem sobra da montagem"
 
 
 def teste_site_anterior_preservado(raiz):
@@ -820,14 +917,26 @@ def teste_site_github(raiz):
     antigo = dict(os.environ)
     os.environ.update(env)
     try:
-        ref = montar.preparar_site_github(site, destino, remoto)
+        assert "Monte o site de novo" in espera_erro(montar.preparar_site_github, site, destino, remoto, False)
+        montar.registrar_montagem(site)
+        assert "fora do ambiente" in espera_erro(montar.preparar_site_github, site, destino, remoto)
+        (site / "img" / "a.webp").write_bytes(b"y")
+        assert "mudou depois da montagem" in espera_erro(montar.preparar_site_github, site, destino, remoto, False)
+        (site / "img" / "a.webp").write_bytes(b"x")
+        (site / "instalador.json").write_bytes(b"{}")
+        montar.registrar_montagem(site)
+        assert "sem o instalador.sig" in espera_erro(montar.preparar_site_github, site, destino, remoto, False)
+        (site / "instalador.json").unlink()
+        montar.registrar_montagem(site)
+        ref = montar.preparar_site_github(site, destino, remoto, False)
         arquivos = subprocess.run(["git", "ls-tree", "-r", "--name-only", "HEAD"], cwd=destino, capture_output=True, text=True).stdout.split()
         assert ref and sorted(arquivos) == [".nojekyll", "img/a.webp", "index.html"], arquivos
         ramo = subprocess.run(["git", "branch", "--show-current"], cwd=destino, capture_output=True, text=True).stdout.strip()
         assert ramo == "main", ramo
-        assert montar.preparar_site_github(site, destino, remoto) is None, "sem mudança, sem commit"
+        assert montar.preparar_site_github(site, destino, remoto, False) is None, "sem mudança, sem commit"
         (site / "index.html").write_text("<p>novo</p>", encoding="utf-8")
-        assert montar.preparar_site_github(site, destino, remoto)
+        montar.registrar_montagem(site)
+        assert montar.preparar_site_github(site, destino, remoto, False)
     finally:
         os.environ.clear()
         os.environ.update(antigo)

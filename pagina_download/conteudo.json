@@ -526,6 +526,7 @@
       "destino": "Pasta data do jogo"
     }
   },
+  "problemas_visiveis": 4,
   "problemas": [
     {
       "pergunta": "A interface ou os efeitos sumiram. E agora?",
