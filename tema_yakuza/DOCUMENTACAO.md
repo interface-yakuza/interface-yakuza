@@ -1429,8 +1429,9 @@ a v1.2.2 só em processos isolados (seção 20): quem monta recebe só a assinat
 
 **Revogação de extensões:** o campo `extensoes_revogadas` do bloco `instalador` do `conteudo.json` (até 64 SHA-256 do
 manifesto de cada extensão; o gerador de extensões imprime esse identificador) vai para o `instalador.json` do site. O
-Configurador guarda a lista em `<estado>\extensoes\revogadas.json`, que só cresce (tirar um item do site não religa
-nada). O motor desliga a extensão revogada na próxima aplicação, avisa o jogador e recusa importá-la de novo. Serve
+Configurador guarda a lista em `<estado>\extensoes\revogadas_assinadas.json`, que só cresce (tirar um item do site não
+religa nada). Desde a v1.2.2 só entram revogações de um aviso com assinatura válida; o `revogadas.json` das versões
+anteriores, que aceitavam aviso sem assinatura, não é mais lido. O motor desliga a extensão revogada na próxima aplicação, avisa o jogador e recusa importá-la de novo. Serve
 para uma extensão problemática já distribuída; trocar a chave pública das extensões numa versão nova invalida todas as
 assinadas com a antiga.
 
@@ -1463,7 +1464,8 @@ assinadas com a antiga.
   O motor confere a assinatura e devolve só os campos validados: a versão (se for maior), as novidades limpas e cortadas
   e as revogações no formato. Tamanho acima do limite, JSON ilegível, aninhado demais ou de outro formato é recusado.
 - Sem assinatura válida, nada do arquivo aparece: nem aviso, nem novidades, nem o botão da página, e nenhuma revogação é
-  guardada. Só `atualizacao_automatica: false` vale sem assinatura, porque ele só desliga.
+  guardada. Sem aviso assinado também não há atualização automática, então o arquivo sem assinatura não liga nem
+  desliga nada; com assinatura válida, `atualizacao_automatica: false` desliga a atualização automática.
 - O formato do arquivo não mudou: a v1.2.0 e a v1.2.1 continuam lendo como antes e ignoram o `.sig`.
 
 **Atualização que não confere:** o motor usa o código `conferencia` quando o manifesto não confere com a assinatura ou

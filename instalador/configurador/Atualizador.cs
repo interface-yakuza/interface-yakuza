@@ -147,6 +147,8 @@ namespace ConfiguradorYakuza
                 var remover = ((System.Collections.ArrayList)d["remover"]).OfType<string>().ToList();
                 string preparo = (string)d["preparo"];
                 if (r.Versao == null || !Directory.Exists(preparo)) throw new Falha("atualização preparada incompleta");
+                if (!DentroDe(preparo, Pasta) || trocar.Concat(remover).Any(x => !RelSeguro(x)))
+                    throw new Falha("atualização preparada com caminho fora da pasta do programa");
                 Trocar(r.Versao, preparo, trocar, remover);
                 r.Ok = true;
                 r.ExeMudou = trocar.Contains(Exe);
@@ -230,7 +232,28 @@ namespace ConfiguradorYakuza
 
         // ------------------------------------------------------------ troca com journal
 
-        static string NoPrograma(string rel) => Path.Combine(Motor.Raiz, rel.Replace('/', '\\'));
+        /// <summary>Caminho relativo do programa sem saída da pasta: nada absoluto, sem unidade, sem "." nem "..".</summary>
+        static bool RelSeguro(string rel)
+        {
+            if (string.IsNullOrEmpty(rel) || rel.IndexOf(':') >= 0 || rel.StartsWith("/") || rel.StartsWith("\\")) return false;
+            return rel.Split('/', '\\').All(x => x.Length > 0 && x != "." && x != "..");
+        }
+
+        static bool DentroDe(string caminho, string pasta)
+        {
+            try
+            {
+                string c = Path.GetFullPath(caminho).TrimEnd('\\') + "\\", p = Path.GetFullPath(pasta).TrimEnd('\\') + "\\";
+                return c.StartsWith(p, StringComparison.OrdinalIgnoreCase) && c.Length > p.Length;
+            }
+            catch (Exception) { return false; }
+        }
+
+        static string NoPrograma(string rel)
+        {
+            if (!RelSeguro(rel)) throw new Falha("caminho fora da pasta do programa");
+            return Path.Combine(Motor.Raiz, rel.Replace('/', '\\'));
+        }
         static string Guardado(string rel) => rel == Exe ? NoPrograma(rel) + ".old" : Path.Combine(Anterior, rel.Replace('/', '\\'));
 
         static void GravarJournal(Dictionary<string, object> j)
@@ -290,9 +313,11 @@ namespace ConfiguradorYakuza
             bool exe = false;
             if (j == null || !(j.TryGetValue("itens", out var o) && o is System.Collections.ArrayList lista)) return false;
             string preparo = j.TryGetValue("preparo", out var pp) ? pp as string : null;
+            if (preparo != null && !DentroDe(preparo, Pasta)) preparo = null;
             foreach (var it in lista.OfType<Dictionary<string, object>>().Reverse())
             {
-                string rel = (string)it["rel"];
+                string rel = it.TryGetValue("rel", out var ro) ? ro as string : null;
+                if (!RelSeguro(rel)) continue;  // diário alterado: nada fora da pasta do programa é tocado
                 bool novo = (bool)it["novo"], tinha = (bool)it["tinha"];
                 string atual = NoPrograma(rel), velho = Guardado(rel);
                 bool feito = tinha ? File.Exists(velho)

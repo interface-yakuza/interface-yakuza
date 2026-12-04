@@ -175,13 +175,15 @@ namespace ConfiguradorYakuza
         }
     }
 
-    /// <summary>Extensões revogadas pelo autor (SHA-256 do manifesto), em extensoes\revogadas.json. A lista só cresce:
+    /// <summary>Extensões revogadas pelo autor (SHA-256 do manifesto), em extensoes\revogadas_assinadas.json: só entram
+    /// as que vieram num aviso com assinatura válida (o revogadas.json das versões até a v1.2.1 aceitava aviso sem
+    /// assinatura e não é mais lido). A lista só cresce:
     /// o site parar de anunciar ou o PC ficar sem internet não religa nada.</summary>
     public static class Revogacoes
     {
         public const int LimiteSite = 64, LimiteGuardado = 4096;
         static readonly Regex Id = new Regex("^[0-9a-f]{64}\\z");
-        public static string Caminho => Path.Combine(Motor.Estado, "extensoes", "revogadas.json");
+        public static string Caminho => Path.Combine(Motor.Estado, "extensoes", "revogadas_assinadas.json");
 
         public static List<string> Guardadas()
         {

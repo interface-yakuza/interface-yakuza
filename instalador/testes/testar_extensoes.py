@@ -201,6 +201,10 @@ def t_pasta():
         with open(rev, "w", encoding="utf-8") as f:
             json.dump(["nao-e-hash", "A" * 64, 5, guardada.revogacao], f)
         ok(X.revogadas(pasta) == {guardada.revogacao}, "lista de revogadas: só SHA-256 em hexadecimal minúsculo vale")
+        with open(os.path.join(pasta, "revogadas.json"), "w", encoding="utf-8") as f:  # lista das versões até a v1.2.1
+            json.dump(["f" * 64], f)
+        ok("f" * 64 not in X.revogadas(pasta), "a lista antiga (revogadas.json, de avisos sem assinatura) não é lida")
+        os.remove(os.path.join(pasta, "revogadas.json"))
         ativas, avisos, sit = X.carregar(pasta, "v1", CHAVE)
         ok(not ativas and sit[0]["situacao"] == "revogada" and "revogada pelo autor" in avisos[0],
            "extensão revogada fica desligada com aviso")

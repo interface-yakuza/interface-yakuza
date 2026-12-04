@@ -190,6 +190,23 @@ def atualizacao(rodar, app, raiz):
     # preparar só (troca pendente) e falhar no meio da troca: volta tudo
     d = rodar("--atualizar", "v9.0.0", "@", YAKUZA_SO_PREPARAR="1")
     ok(d["ok"] and d["pendente"] == "v9.0.0" and programa(app) == antes, "preparada: os arquivos só mudam na próxima abertura")
+    # troca preparada com caminho fora da pasta do programa (pendente.json alterado): nada é tocado
+    arq_pend = os.path.join(app, "_atualizacao", "pendente.json")
+    original = open(arq_pend, "rb").read()
+    pend = json.loads(original)
+    fora = os.path.join(raiz, "fora_do_programa.txt")
+    for nome, muda in (("caminho com ..", {"trocar": pend["trocar"] + ["../fora_do_programa.txt"]}),
+                       ("caminho absoluto", {"remover": [fora.replace("\\", "/")]}),
+                       ("preparo fora da pasta", {"preparo": raiz})):
+        open(fora, "wb").write(b"fica")
+        rodar("--atualizar", "v9.0.0", "@", YAKUZA_SO_PREPARAR="1")  # a recusa anterior apaga o preparo: prepara de novo
+        pend = json.load(open(arq_pend, encoding="utf-8"))
+        json.dump(dict(pend, **muda), open(arq_pend, "w", encoding="utf-8"))
+        d = rodar("--atualizar", "v9.0.0", "@", YAKUZA_SO_APLICAR="1")
+        ok(d["aplicada"] is False and programa(app) == antes and open(fora, "rb").read() == b"fica"
+           and "fora da pasta do programa" in (d.get("mensagem_troca") or ""),
+           f"pendente.json com {nome}: a troca é recusada e nada muda")
+    rodar("--atualizar", "v9.0.0", "@", YAKUZA_SO_PREPARAR="1")  # volta à troca preparada, sem alteração
     trava = open(os.path.join(app, "conteudo", "conteudo.json"), "rb")  # aberto: o Windows não deixa mover
     try:
         d = rodar("--atualizar", "v9.0.0", "@")
@@ -344,10 +361,15 @@ def main():
         d = consulta(anuncio(novidades="texto solto"))
         ok(d["versao"] == "v1.2.0" and d["novidades"] == [], "novidades de outro tipo são descartadas")
         print("5b) Extensões revogadas (revisão de segurança v1.2.0, M1)")
-        rev = os.path.join(raiz, "estado", "extensoes", "revogadas.json")
+        rev = os.path.join(raiz, "estado", "extensoes", "revogadas_assinadas.json")
+        antigo = os.path.join(raiz, "estado", "extensoes", "revogadas.json")  # das versões até a v1.2.1: não é lido
+        os.makedirs(os.path.dirname(antigo), exist_ok=True)
+        with open(antigo, "w", encoding="utf-8") as f:
+            json.dump(["e" * 64], f)
         h1, h2, h3 = "a" * 64, "b" * 64, "c" * 64
         consulta(anuncio("v1.1.0", extensoes_revogadas=[h1, "NAO-HEX", "A" * 64, 7, h1]))
         ok(json.load(open(rev, encoding="utf-8")) == [h1], "sem versão nova a revogação vale; inválidos e repetidos são ignorados")
+        ok("e" * 64 not in open(rev, encoding="utf-8").read(), "a lista antiga (revogadas.json, sem assinatura) não é levada")
         consulta(anuncio(extensoes_revogadas=[h2]))
         ok(json.load(open(rev, encoding="utf-8")) == [h1, h2], "a lista só cresce")
         consulta(anuncio())

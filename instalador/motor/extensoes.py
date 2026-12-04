@@ -550,7 +550,7 @@ def ler(caminho, chave=None):
 
 # ------------------------------------------------------------------ pasta de extensões importadas
 
-REVOGADAS = "revogadas.json"
+REVOGADAS = "revogadas_assinadas.json"  # só revogações de avisos assinados (o revogadas.json antigo não é lido)
 REVOGADA = "revogada pelo autor"
 RE_REVOGACAO = re.compile(r"[0-9a-f]{64}")
 

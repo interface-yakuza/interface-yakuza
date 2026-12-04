@@ -150,7 +150,9 @@ namespace ConfiguradorYakuza
         {
             string recuperado = Atualizador.Recuperar();
             var etapas = new System.Collections.Generic.List<string>();
-            var r = await Atualizador.Preparar(versao, t => { if (!etapas.Contains(t) && !t.Contains("%")) etapas.Add(t); });
+            // YAKUZA_SO_APLICAR: só aplica a troca já pendente (testes do pendente.json), sem preparar de novo
+            var r = Environment.GetEnvironmentVariable("YAKUZA_SO_APLICAR") != null ? new ResultadoAtualizacao { Ok = true }
+                  : await Atualizador.Preparar(versao, t => { if (!etapas.Contains(t) && !t.Contains("%")) etapas.Add(t); });
             var pendente = Atualizador.VersaoPendente();
             var aplicada = r.Ok && Environment.GetEnvironmentVariable("YAKUZA_SO_PREPARAR") == null ? Atualizador.AplicarPendente() : null;
             System.IO.File.WriteAllText(saida, Motor.Json(new System.Collections.Generic.Dictionary<string, object>
