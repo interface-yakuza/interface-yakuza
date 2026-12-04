@@ -3,8 +3,10 @@ Configurador.
 
     python testar_aviso.py
 
-Precisa do pacote montado (montar.py). Nada é acessado na internet: o arquivo de versão e a release (manifesto
-assinado com uma chave de teste e as partes) vêm do servidor local.
+Precisa do pacote montado (montar.py). Nada é acessado na internet: o arquivo de versão, a assinatura dele e a release
+(manifesto assinado com uma chave de teste e as partes) vêm do servidor local. Sem "sig" na resposta, o servidor assina o
+corpo do arquivo de versão com a chave de teste (aviso legítimo); "sig": None responde 404 e "sig": bytes serve esses
+bytes no lugar da assinatura.
 """
 import http.server
 import json
@@ -44,6 +46,8 @@ class Servidor(http.server.BaseHTTPRequestHandler):
         if self.path.startswith("/rel/") or self.path.startswith("/cdn/"):
             return self.servir_release()
         r = dict(resposta)
+        if self.path == "/instalador.sig":
+            r = self.assinatura(r)
         if self.path == "/outro":
             r = {"status": 200, "corpo": json.dumps({"formato": 1, "versao": "v9.9.9"}).encode()}
         if r.get("espera"):
@@ -63,6 +67,14 @@ class Servidor(http.server.BaseHTTPRequestHandler):
                 self.wfile.write(corpo)
         except OSError:
             pass
+
+    @staticmethod
+    def assinatura(r):
+        if "sig" not in r:
+            return dict(r, status=200, cabecalhos={}, corpo=ED.assinar(SEMENTE, AT.PREFIXO_AVISO + r.get("corpo", b"")))
+        if r["sig"] is None:
+            return {"status": 404}
+        return dict(r, status=200, cabecalhos={}, corpo=r["sig"])
 
     def servir_release(self):
         """/rel/<versão>/<nome>: como o GitHub, pode redirecionar para /cdn/ (o servidor de arquivos)."""
@@ -150,12 +162,25 @@ def atualizacao(rodar, app, raiz):
     open(zp, "wb").write(bom[:-10] + b"x" * 10)
     d = rodar("--atualizar", "v9.0.0", "@")
     ok(not d["ok"] and programa(app) == antes and not d["pendente"], f"parte adulterada: recusa e nada muda ({d['mensagem']})")
+    ok(d["codigo"] == "conferencia", "parte adulterada: código conferencia")
+    resposta.clear()
+    resposta.update(anuncio("v9.0.0"))
+    t = rodar("--relatorio", "@")
+    ok(t["aviso"] and t["codigo_atualizacao"] == "conferencia" and "conferência" in t["titulo"] and not t["botao_pagina"]
+       and any("outro caminho" in n for n in t["novidades"]) and not any("página" in n for n in t["novidades"]),
+       f"parte adulterada na tela: não passou na conferência, sem o botão da página ({t['titulo']})")
     open(zp, "wb").write(bom)
     # queda no meio do download
     release["cair"] = "parte-conteudo.zip"
     d = rodar("--atualizar", "v9.0.0", "@")
     release["cair"] = None
     ok(not d["ok"] and programa(app) == antes and not d["pendente"], f"queda no meio do download: nada muda ({d['mensagem']})")
+    ok(d["codigo"] != "conferencia", "queda no meio do download: não é falha de conferência")
+    release["cair"] = "parte-conteudo.zip"
+    t = rodar("--relatorio", "@")
+    release["cair"] = None
+    ok(t["estado_atualizacao"] == "falhou" and t["codigo_atualizacao"] != "conferencia" and t["botao_pagina"],
+       "queda no meio do download na tela: mensagem de sempre, com o botão da página")
     # redirecionamento para fora da lista
     release["fora"] = True
     d = rodar("--atualizar", "v9.0.0", "@")
@@ -280,9 +305,11 @@ def main():
         print("2) Pedido")
         consulta(anuncio())
         h = {k.lower(): v for k, v in pedidos[0][1].items()}
-        ok(len(pedidos) == 1 and pedidos[0][0] == "/instalador.json" and pedidos[0][2] == "GET", "um único GET, sem parâmetros")
-        ok(set(h) <= {"host", "user-agent", "accept", "connection", "cache-control", "pragma"}
-           and h["user-agent"] == "ConfiguradorYakuza", f"sem cookies nem dados do jogador: {sorted(h)}")
+        ok(sorted(x[0] for x in pedidos) == ["/instalador.json", "/instalador.sig"] and all(x[2] == "GET" for x in pedidos),
+           "um GET do arquivo de versão e um da assinatura, sem parâmetros")
+        hs = [{k.lower(): v for k, v in x[1].items()} for x in pedidos]
+        ok(all(set(h) <= {"host", "user-agent", "accept", "connection", "cache-control", "pragma"}
+               and h["user-agent"] == "ConfiguradorYakuza" for h in hs), f"sem cookies nem dados do jogador: {sorted(h)}")
         print("3) Respostas ruins são ignoradas em silêncio")
         for nome, r in (("404", {"status": 404, "corpo": anuncio()["corpo"]}), ("500", {"status": 500}),
                         ("vazio", {"corpo": b""}), ("não é JSON", {"corpo": b"<html>oi</html>"}),
@@ -298,7 +325,7 @@ def main():
             d = consulta(r)
             ok(d["versao"] is None, nome)
             if nome == "redirecionamento":
-                ok(len(pedidos) == 1, "redirecionamento não é seguido")
+                ok(not [x for x in pedidos if x[0] == "/outro"], "redirecionamento não é seguido")
         print("4) Demora e falta de rede")
         d = consulta(dict(anuncio(), espera=9))
         ok(d["versao"] is None and d["ms"] < 7000, f"servidor lento: desiste em {d['ms']} ms")
@@ -331,6 +358,24 @@ def main():
         consulta(anuncio(extensoes_revogadas=["d" * 64] * 3 + [f"{i:064x}" for i in range(100)]))
         guardadas = json.load(open(rev, encoding="utf-8"))
         ok(len(guardadas) <= 2 + 64, f"no máximo 64 por consulta ({len(guardadas) - 2} acrescentados)")
+        print("5c) Assinatura do aviso")
+        d = consulta(anuncio())
+        ok(d["versao"] == "v1.2.0" and d["novidades"] == ["Uma", "Duas"], "assinatura válida: avisa com as novidades")
+        forjado = anuncio(novidades=["Baixe a versão nova em outro lugar"])
+        for nome, sig in (("sem assinatura (404)", None), ("assinatura vazia", b""),
+                          ("assinatura de manifesto (sem o prefixo do aviso)", ED.assinar(SEMENTE, forjado["corpo"])),
+                          ("assinada por outra chave", ED.assinar(bytes(32), AT.PREFIXO_AVISO + forjado["corpo"])),
+                          ("assinatura de outro arquivo", ED.assinar(SEMENTE, AT.PREFIXO_AVISO + anuncio()["corpo"])),
+                          ("assinatura com 63 bytes", ED.assinar(SEMENTE, AT.PREFIXO_AVISO + forjado["corpo"])[:63]),
+                          ("assinatura com 65 bytes", ED.assinar(SEMENTE, AT.PREFIXO_AVISO + forjado["corpo"]) + b"x")):
+            d = consulta(dict(forjado, sig=sig))
+            ok(d["versao"] is None and not d["novidades"], f"{nome}: nenhum aviso")
+        h4 = "e" * 64
+        consulta(dict(anuncio("v1.1.0", extensoes_revogadas=[h4]), sig=None))
+        ok(h4 not in (open(rev, encoding="utf-8").read() if os.path.exists(rev) else ""),
+           "revogação sem assinatura não é guardada")
+        consulta(anuncio("v1.1.0", extensoes_revogadas=[h4]))
+        ok(h4 in open(rev, encoding="utf-8").read(), "revogação assinada é guardada")
         print("6) Tela e preferência")
         resposta.clear()
         resposta.update(anuncio("v9.9.9"))
@@ -366,15 +411,27 @@ def main():
         ok(d["aviso"] and not d["auto_habilitado"] and not [x for x in pedidos if x[0].startswith("/rel/")],
            "nível 2 desligado no arquivo de versão: só avisa, não baixa nada, e a opção fica indisponível")
         resposta.clear()
+        resposta.update(dict(anuncio("v9.9.9", atualizacao_automatica=False), sig=None))
+        d = rodar("--relatorio", "@")
+        ok(not d["aviso"] and not [x for x in pedidos if x[0].startswith("/rel/")],
+           "desligar sem assinatura: nenhum aviso e nada baixado")
+        resposta.clear()
+        resposta.update(dict(anuncio("v9.9.9"), sig=None))
+        d = rodar("--relatorio", "@")
+        ok(not d["aviso"] and not d["botao_pagina"] and not [x for x in pedidos if x[0].startswith("/rel/")],
+           "aviso sem assinatura: nada na tela, nenhum botão para a página e nada baixado")
+        resposta.clear()
         resposta.update(anuncio("v9.9.9", atualizacao_automatica="nao"))
         d = rodar("--relatorio", "@")
         ok(d["auto_habilitado"], "campo com outro valor é ignorado")
         atualizacao(rodar, app, raiz)
         print("7) Compilação do jogador")
-        b = open(os.path.join(MT.PACOTE, "ConfiguradorYakuza.exe"), "rb").read()
+        b = open(os.path.join(MT.compilar_configurador(versao), "ConfiguradorYakuza.exe"), "rb").read()  # código atual
         ok(b"YAKUZA_SITE_TESTE" not in b and "YAKUZA_SITE_TESTE".encode("utf-16-le") not in b
            and "--relatorio".encode("utf-16-le") not in b, "sem endereço trocável nem modos de teste")
-        ok("https://interface-yakuza.github.io/instalador.json".encode("utf-16-le") in b, "endereço fixo em HTTPS (GitHub Pages)")
+        ok("https://interface-yakuza.github.io/instalador.json".encode("utf-16-le") in b
+           and "https://interface-yakuza.github.io/instalador.sig".encode("utf-16-le") in b,
+           "endereços fixos em HTTPS (GitHub Pages): arquivo de versão e assinatura")
         ok("https://github.com/interface-yakuza/interface-yakuza/releases/download/".encode("utf-16-le") in b
            and "YAKUZA_RELEASE_TESTE".encode("utf-16-le") not in b and "--atualizar".encode("utf-16-le") not in b,
            "release fixa no GitHub, sem endereço trocável")

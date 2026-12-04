@@ -116,19 +116,17 @@ namespace ConfiguradorYakuza
             else if (abaAntes.StartsWith("ext:")) AbaResumo.IsChecked = true;  // a aba sumiu com a extensão
         }
 
-        /// <summary>Título da aba com o selo "extensão" por cima, como o "bônus" da Caça ao Tesouro.</summary>
-        FrameworkElement TituloComSelo(string titulo)
+        /// <summary>Título da aba com o selo "extensão" acima, dentro da aba, como o "bônus" da Caça ao Tesouro.</summary>
+        StackPanel TituloComSelo(string titulo)
         {
-            var g = new Grid();
-            g.Children.Add(new TextBlock { Text = titulo });
-            var c = new Canvas { HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Top, IsHitTestVisible = false };
-            var selo = new TextBlock { Text = "extensão", FontSize = 10, FontWeight = FontWeights.Normal, Opacity = 0.9,
-                                       Foreground = new SolidColorBrush(Color.FromRgb(0xE8, 0xB0, 0x4A)) };
-            Canvas.SetRight(selo, -2);
-            Canvas.SetTop(selo, -12);
-            c.Children.Add(selo);
-            g.Children.Add(c);
-            return g;
+            var p = new StackPanel();
+            p.Children.Add(new TextBlock { Text = "extensão", FontSize = 10, FontWeight = FontWeights.Normal, Opacity = 0.9,
+                                           Foreground = new SolidColorBrush(Color.FromRgb(0xE8, 0xB0, 0x4A)),
+                                           HorizontalAlignment = HorizontalAlignment.Right, LineHeight = 12,
+                                           LineStackingStrategy = LineStackingStrategy.BlockLineHeight, IsHitTestVisible = false,
+                                           Tag = "selo" });
+            p.Children.Add(new TextBlock { Text = titulo });
+            return p;
         }
 
         FrameworkElement ControleDeExtensao(string k, Dictionary<string, object> d, object atual)

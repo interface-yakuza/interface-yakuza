@@ -224,6 +224,8 @@
       <Setter Property="FontWeight" Value="SemiBold"/>
       <Setter Property="Cursor" Value="Hand"/>
       <Setter Property="Margin" Value="0,0,26,0"/>
+      <!-- pela base: a aba com rótulo ("bônus", "extensão") fica mais alta só para cima, e os títulos na mesma linha -->
+      <Setter Property="VerticalAlignment" Value="Bottom"/>
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="RadioButton">

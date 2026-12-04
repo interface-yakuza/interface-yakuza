@@ -49,6 +49,16 @@ namespace ConfiguradorYakuza
                 Shutdown(TesouroLote(e.Args[t + 1], e.Args[t + 2], e.Args[t + 3]));
                 return;
             }
+            int ab = Array.IndexOf(e.Args, "--abas");  // --abas SAIDA [--com-extensao]: mede a barra de abas (testes)
+            if (ab >= 0)
+            {
+                var j = new JanelaPrincipal(null) { WindowStartupLocation = WindowStartupLocation.Manual, Left = -4000, Top = 0,
+                                                    ShowInTaskbar = false, ShowActivated = false };
+                MainWindow = j;
+                j.Show();
+                _ = j.MedirAbas(e.Args[ab + 1], e.Args.Contains("--com-extensao"));
+                return;
+            }
             int l = Array.IndexOf(e.Args, "--relatorio");  // --relatorio SAIDA [--caixa sim|nao]
             if (l >= 0)
             {
@@ -145,7 +155,7 @@ namespace ConfiguradorYakuza
             var aplicada = r.Ok && Environment.GetEnvironmentVariable("YAKUZA_SO_PREPARAR") == null ? Atualizador.AplicarPendente() : null;
             System.IO.File.WriteAllText(saida, Motor.Json(new System.Collections.Generic.Dictionary<string, object>
             {
-                { "ok", r.Ok }, { "versao", r.Versao }, { "mensagem", r.Mensagem }, { "pendente", pendente },
+                { "ok", r.Ok }, { "versao", r.Versao }, { "mensagem", r.Mensagem }, { "codigo", r.Codigo }, { "pendente", pendente },
                 { "aplicada", aplicada?.Ok }, { "exe", aplicada?.ExeMudou }, { "mensagem_troca", aplicada?.Mensagem },
                 { "recuperado", recuperado }, { "etapas", etapas }
             }));

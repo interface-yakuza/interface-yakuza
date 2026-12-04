@@ -12,6 +12,8 @@ Resolução:  resolucao; gravar-resolucao --largura L --altura A --tela-cheia 0|
             (refazer_radar no resultado: a tela chama aplicar com a "tela" nova, como no Reparar)
 Atualização: conferir-atualizacao / preparar-atualizacao --atualizacao PASTA --versao-anunciada vX.Y.Z
             (sem rede: confere o manifesto baixado com a chave das atualizações e prepara PASTA\\preparo)
+Aviso de versão: conferir-aviso --aviso ARQ --assinatura ARQ [--versao-instalada V] (sem rede: só devolve os campos do
+            instalador.json baixado se a assinatura conferir; sem V, compara com a versão do conteúdo instalado)
 Caça ao Tesouro: extrair-mapa --destino PASTA (só lê: tiles surfaces\\maps\\RRC.dds do surfaces.pck para o cache)
 Código de saída: 0 = ok; 1 = impedido ou falhou (o motivo está no resultado).
 """
@@ -54,7 +56,7 @@ def main(argv=None):
                                         "resolucao", "gravar-resolucao", "voltar-resolucao",
                                         "extensoes", "importar-extensao", "remover-extensao", "extrair-mapa",
                                         "catalogo-skins", "exportar-skins", "importar-skins",
-                                        "conferir-atualizacao", "preparar-atualizacao"])
+                                        "conferir-atualizacao", "preparar-atualizacao", "conferir-aviso"])
     ap.add_argument("--jogo")
     ap.add_argument("--conteudo", default=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                                                        "conteudo"))
@@ -74,6 +76,9 @@ def main(argv=None):
     ap.add_argument("--saida", default=None, help="arquivo que recebe as linhas JSON em vez da saída padrão")
     ap.add_argument("--atualizacao", default=None, help="pasta com atualizacao.json, atualizacao.sig e as partes baixadas")
     ap.add_argument("--versao-anunciada", default=None, help="versão do arquivo de versão do site")
+    ap.add_argument("--aviso", default=None, help="instalador.json baixado do site")
+    ap.add_argument("--assinatura", default=None, help="instalador.sig baixado do site")
+    ap.add_argument("--versao-instalada", default=None, help="versão do programa (padrão: a do conteúdo instalado)")
     a = ap.parse_args(argv)
     if a.saida:
         global _saida
@@ -87,6 +92,14 @@ def main(argv=None):
             emitir(dict(tipo="progresso", **k))
 
     try:
+        if a.comando == "conferir-aviso":
+            if not a.aviso or not a.assinatura:
+                raise ErroMotor("aviso_invalido", "Informe o arquivo de versão e a assinatura.")
+            bruto = AT.ler_bytes(a.aviso, AT.LIMITE_AVISO)
+            sig = AT.ler_bytes(a.assinatura, 64)
+            r = AT.conferir_aviso(bruto, sig, a.versao_instalada or CT.Conteudo(a.conteudo).versao)
+            emitir(dict({"tipo": "resultado", "ok": True}, **r))
+            return 0
         if a.comando.endswith("-atualizacao"):
             if not a.atualizacao or not a.versao_anunciada:
                 raise ErroMotor("atualizacao_recusada", "Informe a pasta da atualização e a versão anunciada.")

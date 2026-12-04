@@ -333,6 +333,7 @@ try {
         ClicarNaRolagem 'BtnImportarExtensao'
         EscolherArquivo $ex
         $null = Esperar { Achar 'Dlg_ok' } 30
+        if (-not (Achar 'Dlg_ok')) { Foto 'ext_exemplo_sem_dialogo'; "  diálogo: $(Texto 'TxtDlgTitulo') / $(Texto 'TxtDlgTexto')" }
         Conferir ((Texto 'TxtDlgTitulo') -eq 'Extensão importada') 'formato 2: extensão de exemplo importada'
         Clicar 'Dlg_ok'
         $bau = Esperar { AcharNaRolagem 'AbaExt_exemplo_bau' } 30
@@ -340,7 +341,8 @@ try {
         $ts, $rz = (AcharNaRolagem 'AbaTesouro'), (AcharNaRolagem 'AbaResumo')
         Conferir ($bau -and $luz -and $ts.Current.BoundingRectangle.X -lt $bau.Current.BoundingRectangle.X -and
                   $bau.Current.BoundingRectangle.X -lt $luz.Current.BoundingRectangle.X -and $bau.Current.Name -eq 'Baú' -and
-                  [math]::Abs($bau.Current.BoundingRectangle.Y - $rz.Current.BoundingRectangle.Y) -lt 2) 'abas da extensão por último, depois da Caça ao Tesouro, na mesma linha'
+                  [math]::Abs($bau.Current.BoundingRectangle.Bottom - $rz.Current.BoundingRectangle.Bottom) -lt 2 -and
+                  $bau.Current.BoundingRectangle.Y -lt $rz.Current.BoundingRectangle.Y) 'abas da extensão por último, depois da Caça ao Tesouro, alinhadas pela base (o selo fica dentro da aba, acima)'
         $rol = (AcharNaRolagem 'SvAbas').GetCurrentPattern([System.Windows.Automation.ScrollPattern]::Pattern)
         Conferir ($rol.Current.HorizontallyScrollable) 'com abas demais, a barra rola para o lado'
         Selecionar 'AbaExt_exemplo_bau'

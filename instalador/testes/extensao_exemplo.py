@@ -61,10 +61,10 @@ def gerar(semente=SEMENTE_TESTE, **k):
 
 if __name__ == "__main__":
     semente = SEMENTE_TESTE
-    if "--chave-do-projeto" in sys.argv:
-        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "ferramentas_repo"))
-        import chaves
-        semente = chaves.ler_semente(os.path.join(chaves.PASTA, "chave_extensoes.key"))
+    if "--chave-do-projeto" in sys.argv:  # assinada no processo isolado: a chave não entra neste processo
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+        import assinar as AS
+        semente = lambda b: AS.assinar(b, "extensao")  # noqa: E731
     # o teste de tela importa no Configurador do pacote montado: a extensão declara também a versão dele (senão fica
     # incompatível e sem abas a cada versão nova)
     interfaces = ["v1", "v1.2.0"]

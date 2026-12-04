@@ -79,6 +79,7 @@ namespace ConfiguradorYakuza
         public ResultadoAtualizacao Atualizada;
         string estadoAtualizacao;   // null, "baixando", "pronta" ou "falhou"
         string textoAtualizacao;
+        string codigoAtualizacao;   // código do motor quando "falhou" ("conferencia": não passou na conferência)
         bool preparando;
 
         bool AutomaticaPermitida => Atualizador.Permitida && (nova == null || nova.AutomaticaPermitida);
@@ -100,6 +101,7 @@ namespace ConfiguradorYakuza
         {
             nova = null;
             estadoAtualizacao = null;
+            codigoAtualizacao = null;
             if (Preferencias.AvisarVersao)
             {
                 var v = await Versoes.Consultar(info.Texto("versao"));
@@ -125,12 +127,22 @@ namespace ConfiguradorYakuza
             if (nova != v || !AutomaticaLigada) return;  // o modo mudou no meio: a preparação fica para a próxima vez
             estadoAtualizacao = r.Ok ? "pronta" : "falhou";
             textoAtualizacao = r.Ok ? null : r.Mensagem;
+            codigoAtualizacao = r.Ok ? null : r.Codigo;
             MostrarVersao();
         }
 
         void Nota(string texto) =>
             PnlNovidades.Children.Add(new TextBlock { Text = texto, TextWrapping = TextWrapping.Wrap, FontSize = 13, Margin = new Thickness(0, 4, 0, 0),
                                                       Foreground = Cor("Creme") });
+
+        /// <summary>Falha de conferência: a versão baixada não confere com a assinatura. Sem botão para a página e sem
+        /// sugerir outro caminho: quem alterou a release pode ter alterado também a página.</summary>
+        void NotaConferencia(string versao)
+        {
+            Nota($"A {versao} baixada não passou na conferência de segurança, e nada foi instalado. Não instale essa versão por "
+                 + "outro caminho: o Configurador tenta de novo na próxima abertura.");
+            BtnVersaoNova.Visibility = Visibility.Collapsed;
+        }
 
         void MostrarVersao()
         {
@@ -149,11 +161,22 @@ namespace ConfiguradorYakuza
                     Nota("Use Atualizar no painel para levar a versão nova ao jogo, com o jogo fechado. As suas escolhas foram mantidas.");
                     BtnVersaoNova.Visibility = Visibility.Collapsed;
                 }
+                else if (Atualizada.Conferencia)
+                {
+                    TxtVersaoNova.Text = "A atualização não foi instalada";
+                    NotaConferencia(Atualizada.Versao);
+                }
                 else
                 {
                     TxtVersaoNova.Text = "A atualização não foi instalada";
                     Nota($"O programa continua na versão anterior ({Atualizada.Mensagem}). Baixe a versão nova pela página.");
                 }
+                return;
+            }
+            if (estadoAtualizacao == "falhou" && codigoAtualizacao == "conferencia")
+            {
+                TxtVersaoNova.Text = $"A {nova.Versao} não passou na conferência";
+                NotaConferencia(nova.Versao);
                 return;
             }
             TxtVersaoNova.Text = estadoAtualizacao == "pronta" ? $"A {nova.Versao} está pronta para instalar" : "Há uma versão nova: " + nova.Versao;
@@ -377,6 +400,7 @@ namespace ConfiguradorYakuza
         public async Task Relatorio(string saida, string caixa)
         {
             await Task.Delay(Versoes.LimiteMs + 1500);
+            for (int k = 0; preparando && k < 900; k++) await Task.Delay(100);  // atualização automática em andamento
             if (caixa != null)  // "sim"/"nao" (programa anterior: caixa de aviso) ou o modo
             {
                 string modo = caixa == "sim" ? Preferencias.Avisar : caixa == "nao" ? Preferencias.NaoVerificar : caixa;
@@ -392,8 +416,73 @@ namespace ConfiguradorYakuza
                 { "novidades", PnlNovidades.Children.OfType<TextBlock>().Select(t => t.Text).ToArray() },
                 { "avisar", Preferencias.AvisarVersao }, { "pagina", Versoes.Pagina }, { "modo", Preferencias.Atualizacao },
                 { "estado_atualizacao", estadoAtualizacao }, { "auto_habilitado", RbAtualizarAuto.IsEnabled },
+                { "codigo_atualizacao", codigoAtualizacao },
+                { "botao_pagina", BrdVersao.Visibility == Visibility.Visible && BtnVersaoNova.Visibility == Visibility.Visible
+                                  && (BtnVersaoNova.Content as string) == "Abrir a página" },
                 { "aberta", PagPasta.Visibility == Visibility.Visible || PagPainel.Visibility == Visibility.Visible }
             }));
+            Application.Current.Shutdown();
+        }
+
+        /// <summary>Mede a barra de abas no layout da janela em várias escalas (testes): limites de cada aba, do título e
+        /// do rótulo ("bônus"/"extensão"), recorte de layout e altura da barra; com_extensao acrescenta uma aba de extensão.</summary>
+        public async Task MedirAbas(string saida, bool com_extensao)
+        {
+            await Task.Delay(300);
+            PagPasta.Visibility = Visibility.Collapsed;
+            PagPainel.Visibility = Visibility.Visible;
+            if (com_extensao)
+                PnlAbas.Children.Add(new RadioButton { Content = TituloComSelo("Aba de extensão"), GroupName = "Aba",
+                                                       Style = (Style)FindResource("Aba") });
+            UpdateLayout();
+            // A janela recebe o DPI do monitor (SetRootDpi não vale numa raiz com janela). A barra de abas vai para uma
+            // raiz própria, com o arredondamento de layout de cada escala, e é medida ali.
+            var barra = (Grid)SvAbas.Parent;
+            var pai = (Panel)barra.Parent;
+            int pos = pai.Children.IndexOf(barra);
+            double largura = barra.ActualWidth;
+            pai.Children.Remove(barra);
+            var raiz = new Border { UseLayoutRounding = true, Child = barra, Width = largura };
+            var escalas = new List<object>();
+            foreach (double s in new[] { 1.0, 1.25, 1.5, 1.75, 2.0 })
+            {
+                VisualTreeHelper.SetRootDpi(raiz, new DpiScale(s, s));
+                foreach (var el in FindVisualChildren<UIElement>(raiz)) el.InvalidateMeasure();
+                raiz.InvalidateMeasure();
+                raiz.Measure(new Size(largura, double.PositiveInfinity));
+                raiz.Arrange(new Rect(raiz.DesiredSize));
+                raiz.UpdateLayout();
+                await Task.Delay(50);
+                var abas = new List<object>();
+                foreach (var aba in PnlAbas.Children.OfType<RadioButton>().Where(a => a.Visibility == Visibility.Visible))
+                {
+                    var textos = FindVisualChildren<TextBlock>(aba).ToList();
+                    var rotulo = textos.FirstOrDefault(t => t.Text == "bônus" || (t.Tag as string) == "selo");
+                    var titulo = textos.Last(t => t != rotulo);
+                    Func<FrameworkElement, double[]> caixa = el =>
+                    {
+                        var r = el.TransformToAncestor(PnlAbas).TransformBounds(new Rect(0, 0, el.ActualWidth, el.ActualHeight));
+                        return new[] { r.Left, r.Top, r.Right, r.Bottom };
+                    };
+                    var cadeia = new List<FrameworkElement>();
+                    for (DependencyObject d = rotulo ?? titulo; d != null && d != PnlAbas; d = VisualTreeHelper.GetParent(d))
+                        if (d is FrameworkElement fe) cadeia.Add(fe);
+                    abas.Add(new Dictionary<string, object>
+                    {
+                        { "nome", System.Windows.Automation.AutomationProperties.GetName(aba) is string n && n != "" ? n : titulo.Text },
+                        { "aba", caixa(aba) }, { "titulo", caixa(titulo) }, { "rotulo", rotulo == null ? null : caixa(rotulo) },
+                        { "recortes", cadeia.Where(fe => System.Windows.Controls.Primitives.LayoutInformation.GetLayoutClip(fe) != null).Select(fe => fe.GetType().Name).ToArray() }
+                    });
+                }
+                escalas.Add(new Dictionary<string, object>
+                {
+                    { "escala", s }, { "dpi_aplicado", VisualTreeHelper.GetDpi(PnlAbas).DpiScaleX }, { "altura_barra", SvAbas.ActualHeight },
+                    { "abas", abas }
+                });
+            }
+            raiz.Child = null;
+            pai.Children.Insert(pos, barra);
+            File.WriteAllText(saida, Motor.Json(new Dictionary<string, object> { { "escalas", escalas } }));
             Application.Current.Shutdown();
         }
 #endif

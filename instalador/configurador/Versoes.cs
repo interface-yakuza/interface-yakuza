@@ -20,21 +20,26 @@ namespace ConfiguradorYakuza
     }
 
     /// <summary>
-    /// Aviso de versão nova: lê um arquivo pequeno em um endereço fixo (GitHub Pages) e só compara versões. Não baixa nem
-    /// executa nada, não envia dados do jogador e não usa nenhum endereço vindo do arquivo. A atualização automática
-    /// (Atualizador) vem depois do aviso, só no modo automático.
+    /// Aviso de versão nova: lê um arquivo pequeno e a assinatura dele em dois endereços fixos (GitHub Pages) e só compara
+    /// versões. O motor confere a assinatura (chave das atualizações); sem ela válida, nada do arquivo aparece na tela.
+    /// Não baixa nem executa nada, não envia dados do jogador e não usa nenhum endereço vindo do arquivo. A atualização
+    /// automática (Atualizador) vem depois do aviso, só no modo automático.
     /// </summary>
     public static class Versoes
     {
         public const string Pagina = "https://interface-yakuza.github.io/#download";
         const string Arquivo = "https://interface-yakuza.github.io/instalador.json";
-        public const int LimiteMs = 5000, LimiteBytes = 64 * 1024, LimiteNovidades = 5, LimiteLinha = 120;
+        const string Assinatura = "https://interface-yakuza.github.io/instalador.sig";
+        public const int LimiteMs = 5000, LimiteBytes = 64 * 1024, LimiteNovidades = 5, LimiteLinha = 120, BytesAssinatura = 64;
 
         // Só a compilação de teste pode usar outro endereço; na do jogador ele é fixo.
 #if TESTE
         static string Endereco => Environment.GetEnvironmentVariable("YAKUZA_SITE_TESTE") ?? "http://127.0.0.1:9/";
+        static string EnderecoAssinatura => Endereco.EndsWith(".json") ? Endereco.Substring(0, Endereco.Length - 5) + ".sig"
+                                                                       : Endereco + ".sig";
 #else
         static string Endereco => Arquivo;
+        static string EnderecoAssinatura => Assinatura;
 #endif
 
         static readonly Regex Formato = new Regex(@"^v(\d{1,3})\.(\d{1,3})\.(\d{1,3})(-beta(\d{0,3}))?\z");
@@ -59,36 +64,53 @@ namespace ConfiguradorYakuza
             return false;
         }
 
-        /// <summary>Versão nova anunciada, ou null (sem novidade ou qualquer falha). Nunca lança exceção.</summary>
+        /// <summary>Versão nova anunciada com assinatura válida, ou null (sem novidade, sem assinatura válida ou qualquer
+        /// falha). Nunca lança exceção.</summary>
         public static async Task<VersaoNova> Consultar(string versaoAtual)
         {
+            var pedidos = new List<HttpWebRequest>();
             try
             {
-                var req = (HttpWebRequest)WebRequest.Create(Endereco);
-                req.Method = "GET";
-                req.AllowAutoRedirect = false;
-                req.UserAgent = "ConfiguradorYakuza";
-                req.Accept = "application/json";
-                req.KeepAlive = false;
-                req.CachePolicy = new RequestCachePolicy(RequestCacheLevel.NoCacheNoStore);
-                req.Timeout = req.ReadWriteTimeout = LimiteMs;
-                var tarefa = Task.Run(() => Ler(req));
-                if (await Task.WhenAny(tarefa, Task.Delay(LimiteMs)) != tarefa)
+                var arquivo = Pedido(Endereco, "application/json", pedidos);
+                var assinatura = Pedido(EnderecoAssinatura, "application/octet-stream", pedidos);
+                var tarefas = new[] { Task.Run(() => Ler(arquivo, LimiteBytes)), Task.Run(() => Ler(assinatura, BytesAssinatura)) };
+                var ambas = Task.WhenAll(tarefas);
+                if (await Task.WhenAny(ambas, Task.Delay(LimiteMs)) != ambas)
                 {
-                    _ = tarefa.ContinueWith(t => t.Exception, TaskContinuationOptions.OnlyOnFaulted);
-                    req.Abort();
+                    _ = ambas.ContinueWith(t => t.Exception, TaskContinuationOptions.OnlyOnFaulted);
+                    foreach (var p in pedidos) p.Abort();
                     return null;
                 }
-                return Interpretar(await tarefa, versaoAtual);
+                byte[] dados = tarefas[0].Result, sig = tarefas[1].Result;
+                if (dados == null) return null;
+                bool desligada = DesligaAutomatica(dados);
+                if (sig == null || sig.Length != BytesAssinatura) return null;
+                var r = await Conferir(dados, sig, versaoAtual);
+                if (r != null && desligada) r.AutomaticaPermitida = false;
+                return r;
             }
             catch (Exception) { return null; }
         }
 
-        static byte[] Ler(HttpWebRequest req)
+        static HttpWebRequest Pedido(string endereco, string aceita, List<HttpWebRequest> pedidos)
+        {
+            var req = (HttpWebRequest)WebRequest.Create(endereco);
+            req.Method = "GET";
+            req.AllowAutoRedirect = false;
+            req.UserAgent = "ConfiguradorYakuza";
+            req.Accept = aceita;
+            req.KeepAlive = false;
+            req.CachePolicy = new RequestCachePolicy(RequestCacheLevel.NoCacheNoStore);
+            req.Timeout = req.ReadWriteTimeout = LimiteMs;
+            pedidos.Add(req);
+            return req;
+        }
+
+        static byte[] Ler(HttpWebRequest req, int limite)
         {
             using (var r = (HttpWebResponse)req.GetResponse())
             {
-                if (r.StatusCode != HttpStatusCode.OK || r.ContentLength > LimiteBytes) return null;
+                if (r.StatusCode != HttpStatusCode.OK || r.ContentLength > limite) return null;
                 using (var s = r.GetResponseStream())
                 using (var m = new MemoryStream())
                 {
@@ -97,35 +119,59 @@ namespace ConfiguradorYakuza
                     while ((n = s.Read(buf, 0, buf.Length)) > 0)
                     {
                         m.Write(buf, 0, n);
-                        if (m.Length > LimiteBytes) return null;
+                        if (m.Length > limite) return null;
                     }
                     return m.ToArray();
                 }
             }
         }
 
-        static VersaoNova Interpretar(byte[] dados, string versaoAtual)
+        /// <summary>O campo que desliga a atualização automática vale mesmo sem assinatura válida: ele só desliga, e precisa
+        /// funcionar se a chave se perder. Nada mais do arquivo é usado sem a conferência do motor.</summary>
+        static bool DesligaAutomatica(byte[] dados)
         {
-            if (dados == null) return null;
-            string txt = new UTF8Encoding(false, true).GetString(dados).TrimStart('﻿');
-            var d = new JavaScriptSerializer { MaxJsonLength = LimiteBytes, RecursionLimit = 4 }
-                .Deserialize<Dictionary<string, object>>(txt);
-            if (d == null || !(d.TryGetValue("formato", out var f) && f is int fi && fi == 1)) return null;
-            // extensões revogadas valem mesmo sem versão nova: só desligam, e ficam guardadas no PC
-            if (d.TryGetValue("extensoes_revogadas", out var er) && er is System.Collections.ArrayList rev)
-                Revogacoes.Acrescentar(rev.OfType<string>().Take(Revogacoes.LimiteSite));
-            string v = d.TryGetValue("versao", out var vo) ? vo as string : null;
-            if (!Maior(v, versaoAtual)) return null;
-            var r = new VersaoNova { Versao = v };
-            if (d.TryGetValue("atualizacao_automatica", out var aa) && aa is bool ab && !ab) r.AutomaticaPermitida = false;
-            if (d.TryGetValue("novidades", out var no) && no is System.Collections.ArrayList lista)
-                foreach (var linha in lista.OfType<string>().Take(LimiteNovidades))
+            try
+            {
+                string txt = new UTF8Encoding(false, true).GetString(dados).TrimStart('\uFEFF');
+                var d = new JavaScriptSerializer { MaxJsonLength = LimiteBytes, RecursionLimit = 4 }
+                    .Deserialize<Dictionary<string, object>>(txt);
+                return d != null && d.TryGetValue("atualizacao_automatica", out var aa) && aa is bool b && !b;
+            }
+            catch (Exception) { return false; }
+        }
+
+        /// <summary>O motor confere a assinatura do arquivo de versão (Ed25519, chave das atualizações, uso exclusivo do
+        /// aviso) e devolve só os campos já validados. Assinatura ausente ou inválida: null, sem nada na tela.</summary>
+        static async Task<VersaoNova> Conferir(byte[] dados, byte[] assinatura, string versaoAtual)
+        {
+            string pasta = Path.Combine(Atualizador.Pasta, "aviso-" + Guid.NewGuid().ToString("N"));
+            try
+            {
+                Directory.CreateDirectory(pasta);
+                string arq = Path.Combine(pasta, "instalador.json"), sig = Path.Combine(pasta, "instalador.sig");
+                File.WriteAllBytes(arq, dados);
+                File.WriteAllBytes(sig, assinatura);
+                var c = await Motor.Rodar("conferir-aviso", null, null, false, null, false,
+                                          "--aviso", arq, "--assinatura", sig, "--versao-instalada", versaoAtual ?? "");
+                if (!c.Ok) return null;
+                // revogações assinadas valem mesmo sem versão nova: só desligam, e ficam guardadas no PC
+                Revogacoes.Acrescentar(c.Lista("revogadas").Take(Revogacoes.LimiteSite));
+                string v = c.Dados.TryGetValue("versao", out var vo) ? vo as string : null;
+                if (!Maior(v, versaoAtual)) return null;
+                var r = new VersaoNova { Versao = v, AutomaticaPermitida = c.Verdadeiro("automatica") };
+                foreach (var linha in c.Lista("novidades").Take(LimiteNovidades))
                 {
-                    var limpa = new string(linha.Where(c => !char.IsControl(c)).ToArray()).Trim();
+                    var limpa = new string(linha.Where(ch => !char.IsControl(ch)).ToArray()).Trim();
                     if (limpa.Length > LimiteLinha) limpa = limpa.Substring(0, LimiteLinha) + "…";
                     if (limpa != "") r.Novidades.Add(limpa);
                 }
-            return r;
+                return r;
+            }
+            catch (Exception) { return null; }
+            finally
+            {
+                try { if (Directory.Exists(pasta)) Directory.Delete(pasta, true); } catch (Exception) { }
+            }
         }
     }
 

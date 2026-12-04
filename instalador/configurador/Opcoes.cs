@@ -362,9 +362,10 @@ namespace ConfiguradorYakuza
             }
             foreach (var (aba, _, titulo) in abasExt)  // abas das extensões: o selo "extensão" e a marca de mudança
             {
-                var g = (Grid)TituloComSelo(titulo);
-                if (m.Any(k => AbaIdDaOpcao(k) == (string)aba.Tag))
-                    ((TextBlock)g.Children[0]).Inlines.Add(new Run("  ●") { Foreground = new SolidColorBrush(Color.FromRgb(0xE8, 0xB0, 0x4A)), FontSize = 10 });
+                var g = TituloComSelo(titulo);
+                if (m.Any(k => AbaIdDaOpcao(k) == (string)aba.Tag))  // o título é o texto que não é o selo
+                    g.Children.OfType<TextBlock>().First(x => (x.Tag as string) != "selo")
+                     .Inlines.Add(new Run("  ●") { Foreground = new SolidColorBrush(Color.FromRgb(0xE8, 0xB0, 0x4A)), FontSize = 10 });
                 aba.Content = g;
                 System.Windows.Automation.AutomationProperties.SetName(aba, titulo);
             }

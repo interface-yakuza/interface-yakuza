@@ -676,13 +676,14 @@ def camada_de_entradas(entradas):
     return zlib.compress(json.dumps(indice, separators=(",", ":")).encode(), 9), b"".join(partes)
 
 
-def gerar_bytes(manifesto, dados, semente):
-    """Bytes de um .yakext: manifesto (sem 'arquivos', que é preenchido aqui), dados {nome: bytes} e a chave privada.
-    Zip sem data variável, para o mesmo conteúdo dar sempre o mesmo arquivo."""
+def gerar_bytes(manifesto, dados, assinar):
+    """Bytes de um .yakext: manifesto (sem 'arquivos', que é preenchido aqui), dados {nome: bytes} e quem assina:
+    assinar(bytes) -> 64 bytes (no gerador, o processo isolado de instalador/assinar.py) ou, nos testes, a semente de
+    teste (bytes). Zip sem data variável, para o mesmo conteúdo dar sempre o mesmo arquivo."""
     m = dict(manifesto, arquivos={n: {"tamanho": len(d), "sha256": hashlib.sha256(d).hexdigest()}
                                   for n, d in sorted(dados.items())})
     bruto_m = json.dumps(m, ensure_ascii=False, indent=1, sort_keys=True).encode("utf-8")
-    assinatura = ED.assinar(semente, bruto_m)
+    assinatura = assinar(bruto_m) if callable(assinar) else ED.assinar(assinar, bruto_m)
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
         for n, d in [(MANIFESTO, bruto_m), (ASSINATURA, assinatura)] + sorted(dados.items()):

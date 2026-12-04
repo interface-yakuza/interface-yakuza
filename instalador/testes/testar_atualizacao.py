@@ -43,6 +43,14 @@ def recusa(f):
         return ex.mensagem
 
 
+def codigo(f):
+    try:
+        f()
+        return None
+    except AT.ErroMotor as ex:
+        return ex.codigo
+
+
 def gravar(p, dados):
     os.makedirs(os.path.dirname(p), exist_ok=True)
     with open(p, "wb") as f:
@@ -64,6 +72,65 @@ def programa(raiz, versao, grande=b"G" * 1000, motor=b"print(1)"):
     gravar(os.path.join(raiz, "jogos", "abc", "estado.json"), b"{}")
     gravar(os.path.join(raiz, "extensoes", "e.yakext"), b"ext")
     gravar(os.path.join(raiz, "configurador.json"), b'{"atualizacao":"automatica"}')
+
+
+def aviso_teste(raiz, inst, pub):
+    def assinar_aviso(b, semente=SEMENTE):
+        return ED.assinar(semente, AT.PREFIXO_AVISO + b)
+
+    def conf(b, s, versao="v1.2.0"):
+        return AT.conferir_aviso(b, s, versao, pub)
+
+    def cod(b, s, versao="v1.2.0"):
+        return codigo(lambda: conf(b, s, versao))
+
+    rev = ["a" * 64, "B" * 64, "c" * 63, 7, "d" * 64]
+    linhas = ["Linha boa", "com\x07controle\x1b[31m", "x" * 200, "", "quarta", "quinta", "sexta"]
+    d = {"formato": 1, "versao": "v1.3.0", "data": "2026-12-03", "novidades": linhas, "extensoes_revogadas": rev}
+    b = json.dumps(d, ensure_ascii=False).encode("utf-8")
+    r = conf(b, assinar_aviso(b))
+    ok(r["versao"] == "v1.3.0" and r["automatica"], "aviso assinado: versão nova devolvida, atualização automática ligada")
+    ok(r["novidades"][0] == "Linha boa" and r["novidades"][1] == "comcontrole[31m"
+       and r["novidades"][2] == "x" * 120 + "…" and len(r["novidades"]) == 4,
+       "novidades: sem caracteres de controle, linhas cortadas, vazias fora e no máximo 5 consideradas")
+    ok(r["revogadas"] == ["a" * 64, "d" * 64], "revogadas: só identificadores no formato")
+    ok(conf(b, assinar_aviso(b), "v1.3.0")["versao"] is None and conf(b, assinar_aviso(b), "v1.3.0")["novidades"] == []
+       and conf(b, assinar_aviso(b), "v1.4.0")["revogadas"] == ["a" * 64, "d" * 64],
+       "versão igual ou menor que a instalada: sem aviso nem novidades, revogadas valem")
+    ok(cod(b, b"") == "aviso_invalido", "aviso sem assinatura: recusado")
+    ok(cod(b, ED.assinar(SEMENTE, b)) == "aviso_invalido", "assinatura de manifesto (sem o prefixo) não vale para o aviso")
+    ok(cod(b, assinar_aviso(b, OUTRA)) == "aviso_invalido", "aviso assinado por outra chave: recusado")
+    ok(cod(b.replace(b"v1.3.0", b"v1.9.0"), assinar_aviso(b)) == "aviso_invalido", "aviso alterado depois de assinado: recusado")
+    grande = json.dumps(dict(d, enchimento="x" * AT.LIMITE_AVISO)).encode()
+    ok(cod(grande, assinar_aviso(grande)) == "aviso_invalido", "aviso acima do limite de tamanho: recusado")
+    for nome, bb in (("JSON inválido", b"{nao"), ("formato desconhecido", json.dumps(dict(d, formato=2)).encode()),
+                     ("formato como texto", json.dumps(dict(d, formato="1")).encode()), ("lista", b"[1]"),
+                     ("aninhado demais", b'{"formato":1,"versao":"v9.0.0","a":' + b"[" * 500 + b"]" * 500 + b"}"),
+                     ("aninhado além do limite", b'{"formato":1,"versao":"v9.0.0","a":[[[[1]]]]}')):
+        ok(cod(bb, assinar_aviso(bb)) == "aviso_invalido", f"aviso assinado com {nome}: recusado")
+    desl = json.dumps(dict(d, atualizacao_automatica=False)).encode()
+    ok(conf(desl, assinar_aviso(desl))["automatica"] is False, "aviso assinado que desliga a atualização automática")
+    textos = json.dumps(dict(d, a=[["[[[[", '\\"{{{']])).encode()
+    ok(conf(textos, assinar_aviso(textos))["versao"] == "v1.3.0", "colchetes e aspas escapadas dentro de textos não contam")
+    bom = b"\xef\xbb\xbf" + b
+    ok(conf(bom, assinar_aviso(bom))["versao"] == "v1.3.0", "aviso com BOM: aceito")
+    estranho = json.dumps(dict(d, versao="v1.3", novidades="texto")).encode()
+    r = conf(estranho, assinar_aviso(estranho))
+    ok(r["versao"] is None and r["novidades"] == [], "versão fora do formato: sem aviso")
+
+    pasta = os.path.join(raiz, "aviso")
+    os.makedirs(pasta)
+    gravar(os.path.join(pasta, AT.AVISO), b)
+    gravar(os.path.join(pasta, AT.ASSINATURA_AVISO), assinar_aviso(b))
+    cmd = [sys.executable, os.path.join(inst, "motor", "motor.py"), "conferir-aviso", "--conteudo",
+           os.path.join(inst, "conteudo"), "--aviso", os.path.join(pasta, AT.AVISO),
+           "--assinatura", os.path.join(pasta, AT.ASSINATURA_AVISO)]
+    res = json.loads(subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8").stdout.strip().splitlines()[-1])
+    ok(res["ok"] and res["versao"] == "v1.3.0" and res["novidades"][0] == "Linha boa",
+       "conferir-aviso pela linha de comando (versão comparada com a do conteúdo instalado)")
+    gravar(os.path.join(pasta, AT.ASSINATURA_AVISO), ED.assinar(SEMENTE, b))
+    res = json.loads(subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8").stdout.strip().splitlines()[-1])
+    ok(not res["ok"] and res["codigo"] == "aviso_invalido", "conferir-aviso com a assinatura do manifesto: recusado")
 
 
 def main():
@@ -107,6 +174,11 @@ def main():
                                                          v1, PUB)) or ""), "manifesto alterado é recusado")
         ok(recusa(lambda: AT.conferir(bruto, ED.assinar(OUTRA, bruto), "v1.2.0", "v1.3.0", v1, PUB)) is not None,
            "assinado por outra chave é recusado")
+        ok(codigo(lambda: AT.conferir(bruto.replace(b"v1.3.0", b"v1.3.1", 1), sig, "v1.2.0", "v1.3.0", v1, PUB))
+           == codigo(lambda: AT.conferir(bruto, ED.assinar(OUTRA, bruto), "v1.2.0", "v1.3.0", v1, PUB)) == "conferencia",
+           "assinatura que não confere: código conferencia (a tela não manda baixar de fora)")
+        ok(codigo(lambda: AT.conferir(bruto, sig, "v1.2.0", "v1.3.1", v1, PUB)) == "atualizacao_recusada",
+           "manifesto válido de outra versão: código de recusa comum")
         ok(recusa(lambda: AT.conferir(bruto, sig, "v1.2.0", "v1.3.0", v1, ED.chave_publica(OUTRA))) is not None,
            "a chave das extensões (outra chave pública) não serve")
         ok(recusa(lambda: AT.conferir(bruto, sig, "v1.3.0", "v1.3.0", v1, PUB)) is not None,
@@ -166,6 +238,8 @@ def main():
         os.remove(os.path.join(b2, "parte-conteudo.zip"))
         ok(recusa(lambda: AT.preparar(bruto, sig, "v1.2.0", "v1.3.0", v1, b2, os.path.join(b2, "preparo"), PUB)) is not None,
            "parte ausente: recusa")
+        ok(codigo(lambda: AT.preparar(bruto, sig, "v1.2.0", "v1.3.0", v1, b2, os.path.join(b2, "preparo"), PUB))
+           == "atualizacao_recusada", "parte ausente (download que não terminou): código de recusa comum")
         b3 = os.path.join(raiz, "baixadas3")
         shutil.copytree(baixadas, b3, ignore=shutil.ignore_patterns("preparo"))
         with open(os.path.join(b3, "parte-conteudo.zip"), "r+b") as f:
@@ -173,6 +247,8 @@ def main():
             f.write(b"X")
         ok(recusa(lambda: AT.preparar(bruto, sig, "v1.2.0", "v1.3.0", v1, b3, os.path.join(b3, "preparo"), PUB)) is not None,
            "parte adulterada: recusa")
+        ok(codigo(lambda: AT.preparar(bruto, sig, "v1.2.0", "v1.3.0", v1, b3, os.path.join(b3, "preparo"), PUB))
+           == "conferencia", "parte adulterada: código conferencia")
         # parte com um arquivo a mais, ainda com o sha certo no manifesto (assinado): recusa pelo conteúdo do zip
         b4 = os.path.join(raiz, "baixadas4")
         shutil.copytree(baixadas, b4, ignore=shutil.ignore_patterns("preparo"))
@@ -185,6 +261,9 @@ def main():
         ok(recusa(lambda: AT.preparar(b4m, ED.assinar(SEMENTE, b4m), "v1.2.0", "v1.3.0", v1, b4,
                                       os.path.join(b4, "preparo"), PUB)) is not None,
            "parte com arquivo fora do manifesto: recusa")
+        ok(codigo(lambda: AT.preparar(b4m, ED.assinar(SEMENTE, b4m), "v1.2.0", "v1.3.0", v1, b4,
+                                      os.path.join(b4, "preparo"), PUB)) == "conferencia",
+           "parte com arquivo fora do manifesto: código conferencia")
 
         b5 = os.path.join(raiz, "baixadas5")
         shutil.copytree(baixadas, b5, ignore=shutil.ignore_patterns("preparo"))
@@ -223,6 +302,14 @@ def main():
         cmd[-1] = "v1.9.9"
         res = json.loads(subprocess.run(cmd, capture_output=True, text=True).stdout.strip().splitlines()[-1])
         ok(not res["ok"] and res["codigo"] == "atualizacao_recusada", "versão anunciada diferente: recusa com código próprio")
+        cmd[-1] = "v1.3.0"
+        with open(os.path.join(pasta, AT.ASSINATURA), "wb") as f:
+            f.write(ED.assinar(OUTRA, open(os.path.join(pasta, AT.MANIFESTO), "rb").read()))
+        res = json.loads(subprocess.run(cmd, capture_output=True, text=True).stdout.strip().splitlines()[-1])
+        ok(not res["ok"] and res["codigo"] == "conferencia", "manifesto de outra chave pela linha de comando: código conferencia")
+
+        print("4b) Aviso de versão (instalador.json + instalador.sig)")
+        aviso_teste(raiz, inst, PUB)
 
         print("5) Conferência de publicação")
         rel_pub = {"versao": "v1.3.0", "atualizacao": {"manifesto_sha256": AT.sha_arquivo(os.path.join(rel, AT.MANIFESTO))},

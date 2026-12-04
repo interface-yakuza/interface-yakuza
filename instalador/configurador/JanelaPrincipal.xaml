@@ -106,12 +106,13 @@
           <TextBlock x:Name="TxtPainelTitulo" Text="Sua interface" Style="{StaticResource Titulo}"/>
           <TextBlock x:Name="TxtPainelPasta" FontSize="13" Foreground="{StaticResource Creme}" TextTrimming="CharacterEllipsis"
                      TextWrapping="NoWrap" Margin="0,-2,0,6"/>
-          <Grid Margin="0,4,0,12">
+          <!-- a margem de cima (-8) mantém as abas onde sempre estiveram: a aba com rótulo é 12 mais alta, só para cima -->
+          <Grid Margin="0,-8,0,12">
             <Rectangle Height="1" VerticalAlignment="Bottom" Fill="{StaticResource Linha}"/>
-            <!-- uma linha só; com abas demais (as das extensões ficam por último), a barra rola para o lado. A folga de
-                 12 em cima (compensada na margem) deixa o selo "bônus"/"extensão" dentro da área visível -->
+            <!-- uma linha só; com abas demais (as das extensões ficam por último), a barra rola para o lado. Os rótulos
+                 "bônus"/"extensão" ficam dentro da aba (nada é desenhado fora dela, então nada é recortado em 125%) -->
             <ScrollViewer x:Name="SvAbas" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled"
-                          Margin="0,-12,0,0" PreviewMouseWheel="SvAbas_PreviewMouseWheel" Focusable="False">
+                          PreviewMouseWheel="SvAbas_PreviewMouseWheel" Focusable="False">
               <ScrollViewer.Resources>
                 <Style TargetType="ScrollBar">
                   <Setter Property="Height" Value="5"/>
@@ -137,24 +138,22 @@
                   </Setter>
                 </Style>
               </ScrollViewer.Resources>
-            <StackPanel x:Name="PnlAbas" Orientation="Horizontal" Margin="0,12,0,0">
+            <StackPanel x:Name="PnlAbas" Orientation="Horizontal">
               <RadioButton x:Name="AbaResumo" Content="Resumo" GroupName="Aba" Style="{StaticResource Aba}" IsChecked="True" Checked="Aba_Checked"/>
               <RadioButton x:Name="AbaInterface" Content="Interface" GroupName="Aba" Style="{StaticResource Aba}" Checked="Aba_Checked"/>
               <RadioButton x:Name="AbaEfeitos" Content="Efeitos" GroupName="Aba" Style="{StaticResource Aba}" Checked="Aba_Checked"/>
               <RadioButton x:Name="AbaSkins" Content="Skins" GroupName="Aba" Style="{StaticResource Aba}" Checked="Aba_Checked"/>
               <RadioButton x:Name="AbaResolucao" Content="Resolução" GroupName="Aba" Style="{StaticResource Aba}" Checked="Aba_Checked" ToolTipService.ShowOnDisabled="True"/>
               <RadioButton x:Name="AbaYokebones" Content="Yokebones" GroupName="Aba" Style="{StaticResource Aba}" Checked="Aba_Checked" ToolTipService.ShowOnDisabled="True"/>
-              <!-- "bônus": a Caça ao Tesouro não é configuração da interface; o rótulo fica por cima, sem mudar a altura da aba -->
+              <!-- "bônus": a Caça ao Tesouro não é configuração da interface. O rótulo fica dentro da aba, numa linha de
+                   12 acima do título (a aba cresce só para cima, porque as abas se alinham pela base) -->
               <RadioButton x:Name="AbaTesouro" GroupName="Aba" Style="{StaticResource Aba}" Checked="Aba_Checked" ToolTipService.ShowOnDisabled="True"
                            AutomationProperties.Name="Caça ao Tesouro (bônus)">
-                <Grid>
+                <StackPanel>
+                  <TextBlock x:Name="TxtRotuloBonus" Text="bônus" FontSize="10" FontWeight="Normal" Foreground="{StaticResource Vermelho}" Opacity="0.9"
+                             HorizontalAlignment="Right" LineHeight="12" LineStackingStrategy="BlockLineHeight" IsHitTestVisible="False"/>
                   <TextBlock Text="Caça ao Tesouro"/>
-                  <!-- Canvas não recorta o que desenha fora de si (a margem negativa sumia depois de reinstalar) -->
-                  <Canvas HorizontalAlignment="Right" VerticalAlignment="Top" IsHitTestVisible="False">
-                    <TextBlock Text="bônus" FontSize="10" FontWeight="Normal" Foreground="{StaticResource Vermelho}" Opacity="0.9"
-                               Canvas.Right="-2" Canvas.Top="-12"/>
-                  </Canvas>
-                </Grid>
+                </StackPanel>
               </RadioButton>
             </StackPanel>
             </ScrollViewer>

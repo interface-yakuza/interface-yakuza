@@ -17,6 +17,10 @@ namespace ConfiguradorYakuza
         public bool ExeMudou;
         public string Versao;
         public string Mensagem;
+        /// <summary>Código do motor na falha; "conferencia" = o que foi baixado não confere com a assinatura ou com o
+        /// manifesto assinado (a tela não manda baixar por outro caminho).</summary>
+        public string Codigo;
+        public bool Conferencia => Codigo == "conferencia";
     }
 
     /// <summary>
@@ -49,7 +53,11 @@ namespace ConfiguradorYakuza
         static string Journal => Path.Combine(Pasta, "journal.json");
         static string Anterior => Path.Combine(Pasta, "anterior");
 
-        class Falha : Exception { public Falha(string m) : base(m) { } }
+        class Falha : Exception
+        {
+            public readonly string Codigo;
+            public Falha(string m, string codigo = null) : base(m) { Codigo = codigo; }
+        }
 
         // ------------------------------------------------------------ fluxo
 
@@ -89,7 +97,7 @@ namespace ConfiguradorYakuza
                 });
                 var extras = new[] { "--atualizacao", pasta, "--versao-anunciada", versao };
                 var c = await Motor.Rodar("conferir-atualizacao", null, null, false, null, false, extras);
-                if (!c.Ok) throw new Falha(c.Mensagem);
+                if (!c.Ok) throw new Falha(c.Mensagem, c.Codigo);
                 var partes = c.Lista("partes");
                 double total = Math.Max(1, Convert.ToDouble(c.Dados.TryGetValue("bytes", out var b) ? b : 1));
                 long feito = 0;
@@ -104,7 +112,7 @@ namespace ConfiguradorYakuza
                 }
                 andamento?.Invoke($"Conferindo os arquivos da {versao}…");
                 var p = await Motor.Rodar("preparar-atualizacao", null, null, false, null, false, extras);
-                if (!p.Ok) throw new Falha(p.Mensagem);
+                if (!p.Ok) throw new Falha(p.Mensagem, p.Codigo);
                 var trocar = p.Lista("trocar");
                 foreach (var parte in partes) ApagarArquivoSemErro(Path.Combine(pasta, parte));  // já extraídas
                 string tmp = Pendente + ".tmp";
@@ -119,6 +127,7 @@ namespace ConfiguradorYakuza
             catch (Exception ex)
             {
                 r.Mensagem = ex is Falha ? ex.Message : "falha inesperada (" + ex.Message + ")";
+                r.Codigo = (ex as Falha)?.Codigo;
                 ApagarSemErro(pasta);
             }
             return r;
@@ -205,6 +214,11 @@ namespace ConfiguradorYakuza
                             f.Write(buf, 0, lidos);
                             avancou?.Invoke(lidos);
                         }
+                    }
+                    if (r.ContentLength >= 0 && n != r.ContentLength)  // conexão caiu: falha comum, nunca "conferência"
+                    {
+                        ApagarArquivoSemErro(parcial);
+                        throw new Falha($"o download de {Path.GetFileName(destino)} não terminou (conexão interrompida)");
                     }
                     if (File.Exists(destino)) File.Delete(destino);
                     File.Move(parcial, destino);

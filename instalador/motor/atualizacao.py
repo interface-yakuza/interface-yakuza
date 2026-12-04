@@ -9,6 +9,13 @@ Release (github.com/interface-yakuza/interface-yakuza/releases/download/v<versã
     atualizacao.sig    assinatura Ed25519 (64 bytes) dos bytes exatos do atualizacao.json, com a chave das atualizações
     parte-<grupo>.zip  arquivos do programa, sem compressão, com os caminhos do manifesto
 
+Site (interface-yakuza.github.io):
+    instalador.json    arquivo de versão: formato, versao, data, novidades e, se preciso, atualizacao_automatica (false)
+                       e extensoes_revogadas
+    instalador.sig     assinatura Ed25519 de PREFIXO_AVISO + bytes exatos do instalador.json, com a chave das
+                       atualizações. Sem ela válida, o Configurador não mostra aviso, novidades nem revogações; só o campo
+                       que desliga a atualização automática vale sem assinatura (ele só desliga).
+
 Só as árvores do programa entram (PROGRAMA). A pasta do programa também guarda o estado do jogador (jogos\\,
 extensoes\\, configurador.json): nada fora de PROGRAMA é lido, trocado ou removido.
 """
@@ -24,9 +31,10 @@ import ed25519 as ED
 
 FORMATO = 1
 MANIFESTO, ASSINATURA = "atualizacao.json", "atualizacao.sig"
+AVISO, ASSINATURA_AVISO = "instalador.json", "instalador.sig"
+PREFIXO_AVISO = b"yakuza-aviso-v1\n"  # separa a assinatura do aviso da do manifesto (o mesmo de instalador/assinar.py)
 AQUI = os.path.dirname(os.path.abspath(__file__))
 CHAVE_PUBLICA = os.path.join(AQUI, "chave_atualizacoes.pub")
-CHAVE_PRIVADA = os.path.join(os.path.expanduser("~"), ".yakuza", "chave_atualizacoes.key")
 
 # árvores do programa: arquivos da raiz (nomes exatos) e pastas inteiras
 RAIZ_PROGRAMA = ("ConfiguradorYakuza.exe", "ConfiguradorYakuza.exe.config")
@@ -38,6 +46,8 @@ LIMITE_MANIFESTO = 2 * 2**20
 LIMITE_ARQUIVOS = 20000
 LIMITE_PARTES = 128
 LIMITE_TOTAL = 2 * 2**30
+LIMITE_AVISO = 64 * 1024  # os mesmos limites do Configurador
+LIMITE_NOVIDADES, LIMITE_LINHA, LIMITE_REVOGADAS, LIMITE_PROFUNDIDADE = 5, 120, 64, 4
 RE_VERSAO = re.compile(r"^v(\d{1,3})\.(\d{1,3})\.(\d{1,3})(-beta(\d{0,3}))?\Z")
 RE_PARTE = re.compile(r"^parte-[a-z0-9][a-z0-9._-]{0,80}\.zip\Z")
 RE_SHA = re.compile(r"^[0-9a-f]{64}\Z")
@@ -46,6 +56,11 @@ DATA_ZIP = (2026, 1, 1, 0, 0, 0)  # zips iguais para o mesmo conteúdo
 
 def recusar(msg):
     raise ErroMotor("atualizacao_recusada", msg)
+
+
+def nao_confere(msg):
+    """O que foi baixado não confere com a assinatura ou com o manifesto assinado: a tela não manda baixar de fora."""
+    raise ErroMotor("conferencia", msg)
 
 
 def versao_partes(v):
@@ -123,9 +138,10 @@ def grupo_de(rel, tamanho=0):
     return "parte-conteudo.zip"
 
 
-def gerar(pacote, versao, minima, semente, destino):
+def gerar(pacote, versao, minima, assinar, destino):
     """Gera em destino o manifesto, a assinatura e as partes a partir da árvore do programa em pacote. Devolve o
-    manifesto (dict)."""
+    manifesto (dict). assinar(bytes) -> 64 bytes; na montagem, o processo isolado de instalador/assinar.py (a chave
+    nunca entra aqui); nos testes, pode ser a semente de teste (bytes)."""
     if versao_partes(versao) is None or versao_partes(minima) is None:
         raise ValueError(f"versão inválida: {versao} / {minima}")
     arqs = arquivos_do_programa(pacote)
@@ -155,27 +171,8 @@ def gerar(pacote, versao, minima, semente, destino):
     with open(os.path.join(destino, MANIFESTO), "wb") as f:
         f.write(bruto)
     with open(os.path.join(destino, ASSINATURA), "wb") as f:
-        f.write(ED.assinar(semente, bruto))
+        f.write(assinar(bruto) if callable(assinar) else ED.assinar(assinar, bruto))
     return manifesto
-
-
-def ler_semente(caminho=CHAVE_PRIVADA):
-    if not os.path.isfile(caminho):
-        raise SystemExit(f"A chave privada das atualizações não está em {caminho}. Crie com "
-                         "'python instalador\\criar_chave_atualizacoes.py' (uma vez só) ou restaure a cópia de "
-                         "segurança. Nada foi gerado.")
-    # cifrada pelo Windows (DPAPI): o leitor fica nas ferramentas do repositório, só no PC de quem assina
-    import importlib.util
-    rep = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "ferramentas_repo", "chaves.py")
-    if not os.path.isfile(rep):
-        raise SystemExit("As ferramentas do repositório (ferramentas_repo\\chaves.py) não estão aqui. Nada foi gerado.")
-    spec = importlib.util.spec_from_file_location("chaves_yakuza", rep)
-    ch = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(ch)
-    try:
-        return ch.ler_semente(caminho)
-    except (OSError, ValueError) as ex:
-        raise SystemExit(f"A chave privada das atualizações não pôde ser lida: {ex} Nada foi gerado.")
 
 
 # ------------------------------------------------------------------ conferência
@@ -224,7 +221,7 @@ def conferir(bruto, assinatura, versao_instalada, versao_anunciada, raiz, chave=
     Devolve {versao, partes: [nomes a baixar], bytes, trocar: [caminhos], remover: [caminhos], exe: bool}."""
     chave = chave if chave is not None else ler_chave_publica()
     if len(assinatura) != 64 or not ED.verificar(chave, bruto, assinatura):
-        recusar("assinatura do manifesto inválida (alterado ou de outra origem)")
+        nao_confere("assinatura do manifesto inválida (alterado ou de outra origem)")
     m = validar(bruto)
     if m["versao"] != versao_anunciada:
         recusar(f"o manifesto é da {m['versao']}, mas o site anuncia a {versao_anunciada}")
@@ -265,14 +262,16 @@ def preparar(bruto, assinatura, versao_instalada, versao_anunciada, raiz, pasta_
     for parte, rels in sorted(por_parte.items()):
         zp = os.path.join(pasta_partes, parte)
         esp = m["partes"][parte]
-        if not os.path.isfile(zp) or os.path.getsize(zp) != esp["tamanho"] or sha_arquivo(zp) != esp["sha256"]:
-            recusar(f"a parte {parte} baixada não confere com o manifesto")
+        if not os.path.isfile(zp):  # download que não terminou: falha comum, a tela oferece a página
+            recusar(f"a parte {parte} não foi baixada")
+        if os.path.getsize(zp) != esp["tamanho"] or sha_arquivo(zp) != esp["sha256"]:
+            nao_confere(f"a parte {parte} baixada não confere com o manifesto")
         try:
             with zipfile.ZipFile(zp) as z:
                 nomes = z.namelist()
                 deveriam = sorted(x for x, a in m["arquivos"].items() if a["parte"] == parte)
                 if sorted(nomes) != deveriam:
-                    recusar(f"a parte {parte} não traz exatamente os arquivos do manifesto")
+                    nao_confere(f"a parte {parte} não traz exatamente os arquivos do manifesto")
                 for rel in rels:
                     a = m["arquivos"][rel]
                     destino = os.path.join(preparo, *rel.split("/"))
@@ -287,9 +286,11 @@ def preparar(bruto, assinatura, versao_instalada, versao_anunciada, raiz, pasta_
                             h.update(b)
                             dst.write(b)
                     if n != a["tamanho"] or h.hexdigest() != a["sha256"]:
-                        recusar(f"o arquivo {rel} da parte {parte} não confere com o manifesto")
-        except (zipfile.BadZipFile, OSError) as ex:
-            recusar(f"a parte {parte} está ilegível ({ex})")
+                        nao_confere(f"o arquivo {rel} da parte {parte} não confere com o manifesto")
+        except zipfile.BadZipFile as ex:
+            nao_confere(f"a parte {parte} está ilegível ({ex})")
+        except OSError as ex:  # disco ou permissão ao gravar o preparo: não é a parte que está errada
+            recusar(f"não deu para preparar a parte {parte} ({ex})")
     plano = {"versao": r["versao"], "trocar": r["trocar"], "remover": r["remover"], "exe": r["exe"]}
     with open(os.path.join(preparo, "plano.json"), "w", encoding="utf-8") as f:
         json.dump(plano, f, ensure_ascii=False)
@@ -303,3 +304,67 @@ def ler_bytes(p, limite):
         recusar(f"{os.path.basename(p)} grande demais")
     return d
 
+
+# ------------------------------------------------------------------ aviso de versão (instalador.json do site)
+
+def conferir_aviso(bruto, assinatura, versao_instalada, chave=None):
+    """Campos do arquivo de versão, só se a assinatura conferir (PREFIXO_AVISO + bytes, chave das atualizações).
+
+    Devolve {versao (só se for maior que a instalada, senão None), novidades (limpas e cortadas), revogadas (no
+    formato), automatica (False só se o arquivo desliga)}. Assinatura ausente ou inválida: ErroMotor("aviso_invalido")."""
+    chave = chave if chave is not None else ler_chave_publica()
+    if len(bruto) > LIMITE_AVISO:
+        raise ErroMotor("aviso_invalido", "arquivo de versão grande demais")
+    if len(assinatura) != 64 or not ED.verificar(chave, PREFIXO_AVISO + bruto, assinatura):
+        raise ErroMotor("aviso_invalido", "arquivo de versão sem assinatura válida")
+    try:
+        texto = bruto.decode("utf-8").lstrip("\ufeff")
+        if _profundidade(texto) > LIMITE_PROFUNDIDADE:
+            raise ValueError("aninhado demais")
+        d = json.loads(texto)
+    except (UnicodeDecodeError, ValueError):
+        raise ErroMotor("aviso_invalido", "arquivo de versão ilegível")
+    if not isinstance(d, dict) or type(d.get("formato")) is not int or d["formato"] != 1:
+        raise ErroMotor("aviso_invalido", "formato do arquivo de versão desconhecido")
+    rev = d.get("extensoes_revogadas")
+    revogadas = [x for x in rev if isinstance(x, str) and RE_SHA.match(x)][:LIMITE_REVOGADAS] \
+        if isinstance(rev, list) else []
+    v = d.get("versao")
+    nova = isinstance(v, str) and versao_partes(v) is not None and maior(v, versao_instalada)
+    novidades = []
+    if nova and isinstance(d.get("novidades"), list):
+        for linha in [x for x in d["novidades"] if isinstance(x, str)][:LIMITE_NOVIDADES]:
+            limpa = "".join(c for c in linha if not _controle(c)).strip()
+            if len(limpa) > LIMITE_LINHA:
+                limpa = limpa[:LIMITE_LINHA] + "…"
+            if limpa:
+                novidades.append(limpa)
+    return {"versao": v if nova else None, "novidades": novidades, "revogadas": revogadas,
+            "automatica": d.get("atualizacao_automatica") is not False}
+
+
+def _profundidade(texto):
+    """Maior aninhamento de listas e objetos do JSON (fora dos textos), o mesmo limite que o Configurador usava."""
+    nivel = maximo = 0
+    em_texto = escape = False
+    for c in texto:
+        if em_texto:
+            if escape:
+                escape = False
+            elif c == "\\":
+                escape = True
+            elif c == '"':
+                em_texto = False
+        elif c == '"':
+            em_texto = True
+        elif c in "[{":
+            nivel += 1
+            maximo = max(maximo, nivel)
+        elif c in "]}":
+            nivel -= 1
+    return maximo
+
+
+def _controle(c):
+    import unicodedata
+    return unicodedata.category(c) == "Cc"
