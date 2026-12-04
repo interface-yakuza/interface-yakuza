@@ -5,6 +5,7 @@
 import json
 import os
 import struct
+import subprocess
 import sys
 import tempfile
 
@@ -104,6 +105,33 @@ def main():
         open(k, "w").write(semente.hex() + "\n")
         ok(CF.chave_privada(k)[:1] == chave[:1] and chave[1] in CF.chave_privada(k) and CF.chave_privada(os.path.join(t, "nao.key")) == [],
            "chave privada lida do arquivo (ou nenhuma, sem ele)")
+    # mensagens de commit
+    marcas_msg = [("planej_x", "planejamento", False), ("base_y", "interfaces_de_base", False)]
+    msg = lambda t: CF.conferir_mensagem(t, marcas_msg, ["fulano123"])
+    ok([m for m, _ in msg("Correção de segurança no aviso de versão")] == ["correção de segurança"],
+       "mensagem com \"correção de segurança\" é recusada e diz o termo")
+    ok(msg("CORRECAO DE SEGURANCA no aviso") and msg("fecha uma brecha") and msg("evita exploit") and msg("Security fix"),
+       "sem diferenciar maiúsculas nem acentos; brecha, exploit e security fix também")
+    ok([m for m, _ in msg("Ajuste pedido no planej_x")] == ["planej_x"], "mensagem que cita o planejamento é recusada")
+    ok([m for m, _ in msg("Base vinda da Base_Y")] == ["base_y"], "marca privada na mensagem é recusada")
+    ok(msg("Feito por fulano123") != [], "dado pessoal na mensagem é recusado")
+    ok(msg("Skins com velocidade de ataque da besta") == [], "\"velocidade de ataque\" (vocabulário do jogo) é aceita")
+    ok(msg("Aviso de versão conferido por assinatura\n\nCo-Authored-By: Claude <noreply@anthropic.com>") == [],
+       "mensagem comum é aceita")
+    ok(msg("Aviso de versão\n# correção de segurança (comentário do git, fica de fora)") == [],
+       "linhas de comentário do git ficam de fora")
+    with tempfile.TemporaryDirectory() as t:
+        arq = os.path.join(t, "MSG")
+        open(arq, "w", encoding="utf-8").write("Correção de segurança")
+        r = subprocess.run([sys.executable, "-I", "-S", "-X", "utf8", os.path.join(AQUI, "conferir.py"), "--mensagem", arq],
+                           capture_output=True, text=True, encoding="utf-8", errors="replace")
+        ok(r.returncode == 1 and "correção de segurança" in r.stdout, "conferir.py --mensagem recusa com código 1 e diz o termo")
+        open(arq, "w", encoding="utf-8").write("Página com os problemas recolhidos")
+        r = subprocess.run([sys.executable, "-I", "-S", "-X", "utf8", os.path.join(AQUI, "conferir.py"), "--mensagem", arq],
+                           capture_output=True, text=True, encoding="utf-8", errors="replace")
+        ok(r.returncode == 0, "conferir.py --mensagem aceita a mensagem comum")
+    hook = open(os.path.join(os.path.dirname(AQUI), ".githooks", "commit-msg"), encoding="utf-8").read()
+    ok("conferir.py --mensagem" in hook and "-I -S" in hook, "hook commit-msg chama o conferidor isolado")
     print(f"\n{'TUDO CERTO' if not falhas else f'{len(falhas)} FALHAS'}")
     return 1 if falhas else 0
 

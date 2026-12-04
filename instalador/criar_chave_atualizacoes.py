@@ -17,9 +17,10 @@ import atualizacao as A  # noqa: E402
 import ed25519 as ED  # noqa: E402
 
 CHAVE_EXTENSOES = os.path.join(AQUI, "motor", "chave_extensoes.pub")
+CHAVE_PRIVADA = os.path.join(os.path.expanduser("~"), ".yakuza", "chave_atualizacoes.key")
 
 
-def criar(privada=A.CHAVE_PRIVADA, publica=A.CHAVE_PUBLICA, semente=None):
+def criar(privada=CHAVE_PRIVADA, publica=A.CHAVE_PUBLICA, semente=None):
     if os.path.exists(privada):
         raise SystemExit(f"A chave privada das atualizações já existe ({privada}); nada foi feito.")
     if os.path.exists(publica):
@@ -50,4 +51,8 @@ def main():
 
 
 if __name__ == "__main__":
+    sys.path.insert(0, os.path.join(AQUI, "..", "ferramentas_repo"))
+    import isolado  # a chave nasce num processo isolado, como o da assinatura
+    if not isolado.isolado():
+        sys.exit(isolado.rodar_isolado(__file__, sys.argv[1:]).returncode)
     main()

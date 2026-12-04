@@ -5,6 +5,7 @@
 import json
 import os
 import shutil
+import subprocess
 import sys
 import tempfile
 
@@ -29,21 +30,21 @@ class Cena:
         self.n = 0
         self.raiz = raiz
 
-    def nova(self, exe=b"programa", edicao="publica", pessoais=True, versao="v1.1.9"):
+    def nova(self, exe=b"programa", edicao="publica", pessoais=True, versao="v1.1.9", fonte=None):
         self.n += 1
         self.saida = os.path.join(self.raiz, f"s{self.n}")
         os.makedirs(self.saida)
-        self.montar(exe, edicao, pessoais, versao)
+        self.montar(exe, edicao, pessoais, versao, fonte)
         return self
 
-    def montar(self, exe, edicao="publica", pessoais=True, versao="v1.1.9"):
+    def montar(self, exe, edicao="publica", pessoais=True, versao="v1.1.9", fonte=None):
         p = os.path.join(self.saida, f"Instalador-Yakuza-{versao}.exe")
         with open(p, "wb") as f:
             f.write(exe)
         with open(p[:-4] + ".relatorio.json", "w", encoding="utf-8") as f:
             json.dump({"versao": versao, "edicao": edicao, "sha256": P._sha(p), "montado_em": "2026-12-01T10:00:00",
                        "arquivos": {"ConfiguradorYakuza.exe": "c" * 64},
-                       "dados_pessoais": {"conferido": pessoais}}, f)
+                       "dados_pessoais": {"conferido": pessoais}, **({"fonte": fonte} if fonte else {})}, f)
 
     def conferir(self, versao="v1.1.9"):
         return P.conferir(versao, self.saida)
@@ -55,6 +56,83 @@ def erro(f):
         return ""
     except P.ErroPublicacao as ex:
         return str(ex)
+
+
+def proveniencia(raiz, c):
+    repo = os.path.join(raiz, "repo")
+    os.makedirs(repo)
+    env = dict(os.environ, GIT_AUTHOR_NAME="Teste", GIT_AUTHOR_EMAIL="t@example.invalid", GIT_COMMITTER_NAME="Teste",
+               GIT_COMMITTER_EMAIL="t@example.invalid", GIT_CONFIG_NOSYSTEM="1")
+
+    def git(*args):
+        return subprocess.run(["git", "-c", "core.hooksPath=/dev/null", *args], cwd=repo, env=env, capture_output=True,
+                              text=True, check=True).stdout.strip()
+    git("init", "-q", "-b", "main")
+    with open(os.path.join(repo, ".gitignore"), "w") as f:
+        f.write("ignorado/\n")
+    with open(os.path.join(repo, "a.py"), "w") as f:
+        f.write("a = 1\n")
+    git("add", "-A")
+    git("commit", "-q", "-m", "primeiro")
+    c1 = git("rev-parse", "HEAD")
+    f0 = MT.fonte_do_codigo(repo)
+    ok(f0 == {"commit": c1, "limpa": True}, "montagem de commit limpo: fonte com o commit e limpa")
+    os.makedirs(os.path.join(repo, "ignorado"))
+    open(os.path.join(repo, "ignorado", "x"), "w").write("x")
+    ok(MT.fonte_do_codigo(repo)["limpa"], "arquivo ignorado não suja a árvore")
+    open(os.path.join(repo, "novo.py"), "w").write("b = 2\n")
+    ok(not MT.fonte_do_codigo(repo)["limpa"], "arquivo novo fora do .gitignore suja a árvore")
+    os.remove(os.path.join(repo, "novo.py"))
+    open(os.path.join(repo, "a.py"), "w").write("a = 2\n")
+    ok(not MT.fonte_do_codigo(repo)["limpa"], "mudança fora de commit suja a árvore")
+    ok(not MT.fonte_conferida(f0, repo)["limpa"], "árvore que mudou durante a montagem fica marcada")
+    git("checkout", "-q", "--", "a.py")
+    ok(MT.fonte_conferida(f0, repo) == f0, "árvore igual no começo e no fim: fonte conferida")
+
+    rev = os.path.join(raiz, "revisoes_fonte")
+    zeros = dict.fromkeys(P.SEVERIDADES, 0)
+    P.conferir_atualizacao, antigo = (lambda *a, **k: None), P.conferir_atualizacao
+    try:
+        c.nova(versao="v1.2.2", fonte={"commit": c1, "limpa": False})
+        ok("commit limpo" in erro(lambda: P.conferir("v1.2.2", c.saida, None)), "a partir da v1.2.2: árvore suja reprova")
+        c.nova(versao="v1.2.2")
+        ok("commit limpo" in erro(lambda: P.conferir("v1.2.2", c.saida, None)), "a partir da v1.2.2: sem fonte reprova")
+        ok(erro(lambda: P.conferir("v1.2.1", c.nova(versao="v1.2.1", fonte={"commit": c1, "limpa": False}).saida, None)) == "",
+           "antes da v1.2.2 a fonte não é exigida")
+        c.nova(versao="v1.2.2", fonte={"commit": c1, "limpa": True})
+        ok("crítico ou alto" in erro(lambda: P.registrar_revisao("v1.2.2", "2026-12-04", c.saida, rev, {**zeros, "alta": 1}))
+           and not os.path.exists(os.path.join(rev, "v1.2.2.json")), "item alto pendente: não grava nenhum registro")
+        arq = P.registrar_revisao("v1.2.2", "2026-12-04", c.saida, rev, {**zeros, "media": 1})
+        ok(json.load(open(arq, encoding="utf-8")).get("commit") == c1, "registrar-revisao grava o commit da montagem")
+        ok(sorted(json.load(open(arq, encoding="utf-8"))) == ["aprovado", "commit", "data", "sha256", "versao"],
+           "registro público só com versão, SHA-256, commit, data e aprovação (sem contagem)")
+        ok(P.conferir("v1.2.2", c.saida, rev)["commit"] == c1, "commit limpo e revisado: aprova")
+        sha = P._sha(os.path.join(c.saida, "Instalador-Yakuza-v1.2.2.exe"))
+        r = json.load(open(arq, encoding="utf-8"))
+        json.dump(dict(r, commit="f" * 40), open(arq, "w", encoding="utf-8"))
+        ok("outro commit" in erro(lambda: P.conferir("v1.2.2", c.saida, rev)), "revisão de outro commit reprova")
+        json.dump(r, open(arq, "w", encoding="utf-8"))
+        ok(P.conferir_revisao("v1.2.2", sha, rev, c1) is None, "revisão do mesmo commit passa")
+        # tag no commit da montagem, mesmo com commits depois dele (site, documentação)
+        open(os.path.join(repo, "b.py"), "w").write("b = 1\n")
+        git("add", "-A")
+        git("commit", "-q", "-m", "documentação")
+        commit, criada = P.criar_tag("v1.2.2", c.saida, rev, cwd=repo)
+        ok(criada and commit == c1 and git("rev-parse", "v1.2.2^{commit}") == c1
+           and git("cat-file", "-t", "v1.2.2") == "tag", "tag anotada criada no commit da montagem, não no HEAD")
+        ok(P.criar_tag("v1.2.2", c.saida, rev, cwd=repo) == (c1, False), "tag já no commit certo: nada muda")
+        git("tag", "-d", "v1.2.2")
+        git("tag", "v1.2.2", "HEAD")
+        ok("não é movida" in erro(lambda: P.criar_tag("v1.2.2", c.saida, rev, cwd=repo))
+           and git("rev-parse", "v1.2.2^{commit}") != c1, "tag existente em outro commit: recusa e não move")
+        c.nova(versao="v1.2.2", fonte={"commit": "e" * 40, "limpa": True})
+        json.dump(dict(r, commit="e" * 40, sha256=P._sha(os.path.join(c.saida, "Instalador-Yakuza-v1.2.2.exe"))),
+                  open(arq, "w", encoding="utf-8"))
+        git("tag", "-d", "v1.2.2")
+        ok("não existe neste clone" in erro(lambda: P.criar_tag("v1.2.2", c.saida, rev, cwd=repo)),
+           "commit que não está no clone: nenhuma tag")
+    finally:
+        P.conferir_atualizacao = antigo
 
 
 def main():
@@ -94,24 +172,31 @@ def main():
         gravar_rev(sha256="0" * 64)
         ok("outro .exe" in erro(lambda: P.conferir_revisao("v1.2.0", sha, rev)), "remontou (SHA-256 novo): a aprovação antiga não vale")
         gravar_rev(em_aberto={**zeros, "alta": 1})
-        ok("crítico ou alto" in erro(lambda: P.conferir_revisao("v1.2.0", sha, rev)), "achado alto em aberto: recusa")
+        ok("crítico ou alto" in erro(lambda: P.conferir_revisao("v1.2.0", sha, rev)), "item alto pendente: recusa")
         gravar_rev(aprovado=False)
         ok("não foi aprovada" in erro(lambda: P.conferir_revisao("v1.2.0", sha, rev)), "sem a aprovação do usuário: recusa")
         gravar_rev(em_aberto={"critica": 0})
         ok("inválido" in erro(lambda: P.conferir_revisao("v1.2.0", sha, rev)), "registro incompleto: recusa")
+        with open(os.path.join(rev, "v1.2.0.json"), "w", encoding="utf-8") as f:
+            json.dump({"versao": "v1.2.0", "sha256": sha, "data": "2026-12-04", "aprovado": True}, f)
+        ok("inválido" in erro(lambda: P.conferir_revisao("v1.2.0", sha, rev)), "registro sem contagem e sem commit: recusa")
+        real = os.path.join(os.path.dirname(AQUI), "revisoes")
+        ok(erro(lambda: P.conferir_revisao("v1.2.1", json.load(open(os.path.join(real, "v1.2.1.json")))["sha256"], real)) == "",
+           "registro da v1.2.1, com a contagem, continua valendo")
         os.remove(os.path.join(rev, "v1.2.0.json"))
         P.conferir_atualizacao, antigo = (lambda *a, **k: None), P.conferir_atualizacao
         try:
             ok("Falta a revisão" in erro(lambda: P.conferir("v1.2.0", c.saida, rev)), "conferir: a v1.2.0 exige a revisão")
             ok(erro(lambda: P.conferir("v1.1.9", c.nova().saida, rev)) == "", "versões anteriores à v1.2.0 não exigem")
             c.nova(versao="v1.2.0")
-            ok("crítico ou alto" in erro(lambda: P.registrar_revisao("v1.2.0", zeros, {**zeros, "critica": 1}, "2026-12-02",
-                                                                     c.saida, rev)), "não grava aprovação com achado crítico")
-            arq = P.registrar_revisao("v1.2.0", {**zeros, "media": 2}, zeros, "2026-12-02", c.saida, rev)
-            ok(erro(lambda: P.conferir("v1.2.0", c.saida, rev)) == "" and json.load(open(arq, encoding="utf-8"))["aprovado"],
-               "registrar-revisao grava o SHA-256 do .exe montado e a conferência passa")
+            ok("crítico ou alto" in erro(lambda: P.registrar_revisao("v1.2.0", "2026-12-02", c.saida, rev, {**zeros, "critica": 1})),
+               "não grava aprovação com item crítico")
+            ok("commit" in erro(lambda: P.registrar_revisao("v1.2.0", "2026-12-02", c.saida, rev)),
+               "montagem sem o commit de origem: não grava a aprovação")
         finally:
             P.conferir_atualizacao = antigo
+        print("1c) Proveniência: commit limpo, revisão e tag no mesmo commit")
+        proveniencia(raiz, c)
         print("2) Dados pessoais")
         termos = MT.termos_pessoais()
         ok(os.environ["USERNAME"].lower() in termos and "pw interfaces" in termos, "termos do PC entram sozinhos")

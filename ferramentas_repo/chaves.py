@@ -14,6 +14,8 @@ import os
 import sys
 from ctypes import wintypes
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
 PASTA = os.path.join(os.path.expanduser("~"), ".yakuza")
 CHAVES = ("chave_extensoes.key", "chave_atualizacoes.key")
 PREFIXO = "DPAPI:"
@@ -142,4 +144,7 @@ def confere_publica(caminho, nome):
 
 
 if __name__ == "__main__":
+    import isolado  # lê chaves privadas: só num processo isolado (python -I -S), sem pacotes de terceiros
+    if not isolado.isolado():
+        sys.exit(isolado.rodar_isolado(__file__, sys.argv[1:]).returncode)
     sys.exit(main())

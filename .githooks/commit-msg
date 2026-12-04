@@ -1,0 +1,4 @@
+#!/bin/sh
+# Confere a mensagem do commit (ferramentas_repo/conferir.py --mensagem): nada do planejamento, de marcas privadas ou de
+# dados pessoais, e a mudança descrita pelo que passa a funcionar. Ativado por: git config core.hooksPath .githooks
+exec python -I -S -X utf8 ferramentas_repo/conferir.py --mensagem "$1"

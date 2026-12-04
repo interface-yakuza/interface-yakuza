@@ -31,7 +31,11 @@ def main():
         ok(texto.startswith("DPAPI:") and semente.hex() not in texto.lower()
            and base64.b64encode(semente).decode() not in texto, "arquivo guarda só o bloco cifrado, sem a chave em texto")
         ok(CH.ler_semente(k) == semente, "ida e volta devolve a mesma chave")
-        ok(AT.ler_semente(k) == semente, "a montagem (atualizacao.ler_semente) lê a chave cifrada")
+        sys.path.insert(0, os.path.join(AQUI, "..", "instalador"))
+        import assinar as AS
+        ok(__import__("ed25519").verificar(__import__("ed25519").chave_publica(semente), b"x",
+                                           AS.assinar(b"x", "manifesto", arquivo_chave=k)),
+           "a assinatura da montagem (processo isolado) lê a chave cifrada")
         try:
             CH.gravar_semente(k, os.urandom(32))
             ok(False, "gravar não sobrescreve uma chave existente")

@@ -27,6 +27,7 @@ import projeto as PJ  # noqa: E402
 import camadas as C  # noqa: E402
 import estado as E  # noqa: E402
 import atualizacao as AT  # noqa: E402
+import assinar as AS  # noqa: E402
 import gerar_conteudo as G  # noqa: E402
 import modulos as M  # noqa: E402
 import previa_aneis as PA  # noqa: E402
@@ -42,6 +43,7 @@ MOTOR = ("_base.py", "aparencias.py", "camadas.py", "conteudo.py", "dados_jogo.p
          "launcher.py", "modulos.py", "motor.py", "nucleo.py", "precondicoes.py", "radar.py", "resolucao.py", "skins_avancadas.py",
          "tesouro.py", "chave_extensoes.pub", "atualizacao.py", "chave_atualizacoes.pub")
 DOTNET = r"C:\Program Files\dotnet\dotnet.exe"
+TRAVA_NUGET = os.path.join(AQUI, "configurador", "packages.lock.json")  # versões e SHA-512 dos pacotes do NuGet
 ISCC = os.path.join(os.environ.get("LOCALAPPDATA", ""), "Programs", "Inno Setup 6", "ISCC.exe")
 ATUALIZA_DESDE = "v1.2.0"  # a primeira versão com o atualizador
 LIMITE_MB = 250
@@ -176,6 +178,23 @@ def entradas_locais(com_exe=True):
     if com_exe:
         r.append(("Inno Setup 6", ISCC, "instale o Inno Setup 6 para o usuário atual"))
     return r
+
+
+def fonte_do_codigo(cwd=PROJETO):
+    """Commit de onde a montagem sai e se a árvore está limpa: nenhuma mudança fora de commit nos arquivos versionados e
+    nenhum arquivo novo fora do .gitignore."""
+    def git(*args):
+        r = subprocess.run(["git", *args], capture_output=True, text=True, encoding="utf-8", errors="replace", cwd=cwd)
+        return r.stdout.strip() if r.returncode == 0 else None
+    commit = git("rev-parse", "HEAD")
+    status = git("status", "--porcelain", "--untracked-files=normal")
+    return {"commit": commit, "limpa": bool(commit) and status == ""}
+
+
+def fonte_conferida(inicio, cwd=PROJETO):
+    """A fonte do começo da montagem continua a mesma no fim (nada mudou no meio)."""
+    fim = fonte_do_codigo(cwd)
+    return {"commit": inicio["commit"], "limpa": inicio["limpa"] and fim == inicio}
 
 
 def conferir_entradas_locais(com_exe=True):
@@ -335,9 +354,27 @@ def artes_do_configurador():
     peq.save(os.path.join(rec, "assistente_pequena.bmp"))
 
 
+def ler_trava_nuget(caminho=None):
+    """Bytes da trava dos pacotes do NuGet. Sem ela, o NuGet criaria outra na compilação (mesmo no modo travado)."""
+    try:
+        with open(caminho or TRAVA_NUGET, "rb") as f:
+            return f.read()
+    except FileNotFoundError:
+        sys.exit("Falta instalador\\configurador\\packages.lock.json (trava dos pacotes do NuGet). Nada foi montado.")
+
+
+def conferir_trava_nuget(antes, caminho=None):
+    """A compilação não pode ter mudado a trava: mudar quer dizer pacote diferente do travado."""
+    if ler_trava_nuget(caminho) != antes:
+        sys.exit("A compilação mudou instalador\\configurador\\packages.lock.json: os pacotes do NuGet não são os travados. "
+                 "Confira a mudança antes de aceitar. Nada foi montado.")
+
+
 def compilar_configurador(versao, teste=False):
-    """teste=True: compilação com endereço de consulta trocável, só para os testes (nunca vai ao jogador)."""
+    """teste=True: compilação com endereço de consulta trocável, só para os testes (nunca vai ao jogador).
+    Os pacotes do NuGet vêm travados (packages.lock.json, modo travado) e assinados (nuget.config)."""
     proj = os.path.join(AQUI, "configurador", "Configurador.csproj")
+    trava = ler_trava_nuget()
     saida = os.path.join(SAIDA, "configurador_teste" if teste else "configurador")
     if os.path.isdir(saida):
         shutil.rmtree(saida)
@@ -347,6 +384,7 @@ def compilar_configurador(versao, teste=False):
                        env=dict(os.environ, DOTNET_CLI_TELEMETRY_OPTOUT="1", DOTNET_NOLOGO="1"))
     if r.returncode:
         sys.exit(f"O Configurador não compilou:\n{r.stdout[-3000:]}\n{r.stderr[-1000:]}")
+    conferir_trava_nuget(trava)
     with open(os.path.join(saida, "ConfiguradorYakuza.exe"), "rb") as f:
         exe_c = f.read()
     de_teste = "YAKUZA_SITE_TESTE".encode("utf-16-le") in exe_c
@@ -378,9 +416,17 @@ def main():
     if a.edicao == "completa":
         sys.exit("Não existe edição completa do instalador: recursos extras são entregues como extensão (.yakext), "
                  "importada no Configurador. Nada foi montado.")
+    PJ.exigir_ambiente_da_montagem(para_publicar=not (a.so_pacote or a.usar_conteudo))
     conferir_entradas_locais(com_exe=not a.so_pacote)
+    fonte = fonte_do_codigo()
     if not a.so_pacote:
-        AT.ler_semente()  # sem a chave das atualizações, para antes de montar qualquer coisa
+        try:  # no processo isolado de assinar.py: a chave nunca entra neste processo
+            AS.conferir_chave("atualizacoes")
+        except AS.ErroAssinatura as ex:
+            sys.exit(f"{ex} Nada foi montado.")
+    if not fonte["limpa"]:
+        print("aviso: a árvore tem mudanças fora de commit (ou arquivos novos fora do .gitignore); este instalador fica "
+              "marcado e não passa na conferência de publicação.", file=sys.stderr)
     dist = os.path.join(PJ.DIST_PUBLICA, a.versao)
     if not os.path.isfile(os.path.join(dist, "versao.json")):
         sys.exit(f"Falta a versão {a.versao} publicada em {dist} (rode o empacotar e o publicar do tema). Nada foi montado.")
@@ -455,14 +501,14 @@ def main():
     release = pasta_release(a.versao)
     if os.path.isdir(release):
         shutil.rmtree(release)
-    man = AT.gerar(PACOTE, a.versao, a.minima, AT.ler_semente(), release)
+    man = AT.gerar(PACOTE, a.versao, a.minima, lambda b: AS.assinar(b, "manifesto"), release)
     shutil.copyfile(exe, os.path.join(release, os.path.basename(exe)))
     sha_man = E.sha_arquivo(os.path.join(release, AT.MANIFESTO))
     print(f"   {len(man['partes'])} partes, {sum(p['tamanho'] for p in man['partes'].values()) / 1e6:.1f} MB; "
           f"atualiza a partir da {a.minima}; em {release}")
     rel = {"versao": a.versao, "edicao": a.edicao, "montado_em": datetime.datetime.now().isoformat(timespec="seconds"),
            "arquivo": os.path.basename(exe), "tamanho": tam, "sha256": sha, "modulos": info["modulos"],
-           "python_embutido": PYTHON_VERSAO,
+           "python_embutido": PYTHON_VERSAO, "fonte": fonte_conferida(fonte),
            "dados_pessoais": {"conferido": True, "termos": len(termos)}, "diferencas": info["diferencas"],
            "atualizacao": {"manifesto_sha256": sha_man, "minima": a.minima, "partes": sorted(man["partes"])},
            "arquivos": {os.path.relpath(os.path.join(r_, f), PACOTE).replace(os.sep, "/"):

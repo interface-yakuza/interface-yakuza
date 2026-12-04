@@ -17,6 +17,7 @@ git) pode trocar as pastas: {"pastas": {"entradas": "D:\\\\entradas", "material"
 """
 import json
 import os
+import sys
 
 RAIZ = os.path.dirname(os.path.abspath(__file__))
 _LOCAL = os.path.join(RAIZ, "local.json")
@@ -63,3 +64,26 @@ SAIDA_EXTENSOES = os.path.join(SAIDA, "extensoes")
 def pasta_efeitos(grupo):
     """Pasta dos arquivos de um grupo de efeitos ('servidor', 'base' ou 'referencia')."""
     return os.path.join({"servidor": SERVIDOR, "base": BASE}.get(grupo, REFERENCIA), "efeitos", grupo)
+
+
+# ------------------------------------------------------------------ ambiente da montagem
+VENV_MONTAGEM = os.path.join(RAIZ, ".venv-montagem")
+REQUISITOS_MONTAGEM = os.path.join(RAIZ, "ferramentas_repo", "requirements-montagem.txt")
+
+
+def no_ambiente_da_montagem():
+    """True quando o Python em uso é o do ambiente próprio da montagem (.venv-montagem)."""
+    return os.path.normcase(os.path.abspath(sys.prefix)) == os.path.normcase(os.path.abspath(VENV_MONTAGEM))
+
+
+def exigir_ambiente_da_montagem(para_publicar):
+    """Montagem para publicar só no ambiente próprio, com os pacotes fixados por hash; a de teste só avisa."""
+    if no_ambiente_da_montagem():
+        return
+    msg = ("Esta montagem não está no ambiente próprio da montagem (.venv-montagem). Para criar (uma vez): "
+           "python -m venv .venv-montagem e depois "
+           ".venv-montagem\\Scripts\\python -m pip install --require-hashes -r ferramentas_repo\\requirements-montagem.txt. "
+           "Depois, rode com .venv-montagem\\Scripts\\python.")
+    if para_publicar:
+        raise SystemExit(msg + " Nada foi montado.")
+    print("aviso: " + msg, file=sys.stderr)

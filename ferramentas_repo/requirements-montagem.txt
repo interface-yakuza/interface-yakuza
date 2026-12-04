@@ -1,0 +1,15 @@
+# Pacotes da montagem (instalador, site e prévias), fixados por versão e hash.
+# Só estes dois: o ambiente da montagem não leva mais nada, e a chave nunca é lida nele (instalador\assinar.py roda
+# isolado, só com a biblioteca padrão). As versões são as que geraram as prévias e os pacotes publicados; trocar
+# qualquer uma pede conferir que as prévias continuam iguais byte a byte.
+#
+# Criar (uma vez, na raiz do repositório, com o Python 3.13 de 64 bits):
+#   python -m venv .venv-montagem
+#   .venv-montagem\Scripts\python -m pip install --require-hashes --only-binary=:all: -r ferramentas_repo\requirements-montagem.txt
+# Montar para publicar:
+#   .venv-montagem\Scripts\python instalador\montar.py --edicao publica --versao vX.Y.Z
+#   .venv-montagem\Scripts\python pagina_download\montar.py tudo
+numpy==2.5.4 \
+    --hash=sha256:8b4d2fd2d34e5f8c9235ee787de5631a37a28402b15cb80814df973d2be54129
+pillow==12.3.0 \
+    --hash=sha256:1cca606cd25738df4ed873d5ad46bbdb3d83b5cbca291f6b4ff13a4df6b0bbe8

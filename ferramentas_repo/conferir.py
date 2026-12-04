@@ -24,6 +24,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import re
 import subprocess
 import sys
+import unicodedata
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIMITE = 95 * 10**6
@@ -40,6 +41,9 @@ ARQUIVOS_PROIBIDOS = ("chave_extensoes" + ".key", "chave_atualizacoes" + ".key")
 MARCAS_PROIBIDAS = os.path.join(RAIZ, "extras", "marcas.json")
 CHAVE_PRIVADA = os.path.join(os.path.expanduser("~"), ".yakuza", "chave_extensoes" + ".key")
 CHAVE_ATUALIZACOES = os.path.join(os.path.expanduser("~"), ".yakuza", "chave_atualizacoes" + ".key")
+# mensagens de commit: descrevem o que passa a funcionar, não uma falha corrigida (comparação sem acento e sem caixa)
+TERMOS_MENSAGEM = ("vulnerab", "brecha", "exploit", "correção de segurança", "correções de segurança",
+                   "falha de segurança", "cve-", "security fix", "vulnerability")
 
 
 def git(*args, binario=False):
@@ -151,11 +155,37 @@ def conferir(arquivos, ler, marcas, pessoais, chave=(), ignorar=None):
     return problemas, avisos
 
 
+def simples(texto):
+    """Minúsculas e sem acento, para comparar termos."""
+    return "".join(c for c in unicodedata.normalize("NFKD", texto.lower()) if not unicodedata.combining(c))
+
+
+def conferir_mensagem(texto, marcas, pessoais):
+    """[(termo, motivo)] da mensagem de um commit (as linhas de comentário do git, com '#', ficam de fora)."""
+    t = simples("\n".join(l for l in texto.splitlines() if not l.startswith("#")))
+    problemas = [(termo, "descreve a mudança como correção de falha de segurança") for termo in TERMOS_MENSAGEM
+                 if simples(termo) in t]
+    problemas += [(m, f"marca proibida ({rec})") for m, rec, _so_texto in marcas if simples(m) in t]
+    problemas += [(x, "dado pessoal da máquina") for x in pessoais if simples(x) in t]
+    return problemas
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--tudo", action="store_true")
+    ap.add_argument("--mensagem", metavar="ARQ", help="confere a mensagem de um commit (hook commit-msg)")
     ap.add_argument("arquivos", nargs="*")
     a = ap.parse_args(argv)
+    if a.mensagem:
+        with open(a.mensagem, encoding="utf-8", errors="replace") as f:
+            problemas = conferir_mensagem(f.read(), marcas_proibidas(), termos_pessoais())
+        if problemas:
+            print("Mensagem do commit recusada:")
+            for termo, motivo in problemas:
+                print(f"  '{termo}': {motivo}")
+            print("Reescreva dizendo o que passa a funcionar (ex.: \"Aviso de versão conferido por assinatura\").")
+            return 1
+        return 0
     if a.arquivos:
         arquivos = [os.path.relpath(os.path.abspath(x), RAIZ).replace(os.sep, "/") for x in a.arquivos]
 
@@ -192,4 +222,7 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    import isolado  # lê chaves privadas: só num processo isolado (python -I -S), sem pacotes de terceiros
+    if not isolado.isolado():
+        sys.exit(isolado.rodar_isolado(__file__, sys.argv[1:]).returncode)
     sys.exit(main())
