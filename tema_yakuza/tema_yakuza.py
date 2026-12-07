@@ -1584,9 +1584,74 @@ def trocar_imagens_controle(texto, nome_arquivo, ctl, imagens):
     return texto[:i] + bloco + texto[f:]
 
 
+_RE_ABERTURA_QUALQUER = re.compile(r'<(\w+)\s+Name="([^"]*)"([^>]*?)/?>', re.S)
+
+
+def _retangulos_controles(texto):
+    """[(nome, x, y, largura, altura)] dos controles com área, sem a janela (DIALOG) e sem os escondidos em -9999."""
+    out = []
+    for m in _RE_ABERTURA_QUALQUER.finditer(texto):
+        if m.group(1).upper() == "DIALOG":
+            continue
+
+        def attr(a):
+            r = re.search(r'(?<![A-Za-z])' + a + r'="(-?\d+)"', m.group(3))
+            return int(r.group(1)) if r else 0
+        x, y, w, h = attr("x"), attr("y"), attr("Width"), attr("Height")
+        if x <= -900 or y <= -900 or w <= 0 or h <= 0:
+            continue
+        out.append((m.group(2), x, y, w, h))
+    return out
+
+
+def inserir_controles(texto, nome_arquivo, controles, fundo=()):
+    """Inclui controles novos (cada um: lista das linhas do XML completo do controle, recuo relativo ao da janela)
+    logo antes do </DIALOG>, com o recuo e a quebra de linha do arquivo. Aborta sem gravar se o Name já existe, se
+    o trecho não é um controle só, se cobre outro controle visível (fora os de 'fundo') ou se não fica exatamente
+    uma vez no resultado. Devolve (texto, n)."""
+    if not isinstance(controles, list) or not controles:
+        sys.exit(f"{nome_arquivo}: inserir_controles precisa de uma lista de controles; nada foi gravado.")
+    quebra = "\r\n" if "\r\n" in texto else "\n"
+    for linhas in controles:
+        if not isinstance(linhas, list) or not linhas or not all(isinstance(s, str) for s in linhas):
+            sys.exit(f"{nome_arquivo}: cada controle de inserir_controles é uma lista de linhas; nada foi gravado.")
+        trecho = quebra.join("\t" + s for s in linhas)
+        m = _RE_ABERTURA_QUALQUER.match(trecho.lstrip("\t"))
+        if not m:
+            sys.exit(f"{nome_arquivo}: o controle a incluir não começa com <TIPO Name=\"...\">; nada foi gravado.")
+        ctl = m.group(2)
+        bloco = re.compile(r'<(\w+)\s+Name="' + re.escape(ctl) + r'"(?:[^>]*?/>|[^>]*>.*?</\1\s*>)', re.S)
+        inteiro = bloco.fullmatch(trecho.lstrip("\t"))
+        if not inteiro or len(_RE_ABERTURA_QUALQUER.findall(trecho)) != 1:
+            sys.exit(f"{nome_arquivo}: o trecho do controle {ctl} não é um controle completo e só um; "
+                     "nada foi gravado.")
+        if _abertura_controle(ctl).search(texto):
+            sys.exit(f"{nome_arquivo}: o controle {ctl} a incluir já existe no XML da base; nada foi gravado.")
+        novo = _retangulos_controles(trecho)
+        if len(novo) != 1:
+            sys.exit(f"{nome_arquivo}: o controle {ctl} a incluir precisa de x, y, Width e Height visíveis; "
+                     "nada foi gravado.")
+        _, x, y, w, h = novo[0]
+        for outro, ox, oy, ow, oh in _retangulos_controles(texto):
+            if outro in fundo:
+                continue
+            if x < ox + ow and ox < x + w and y < oy + oh and oy < y + h:
+                sys.exit(f"{nome_arquivo}: o controle {ctl} a incluir cobre o controle {outro}; nada foi gravado.")
+        fim = list(re.finditer(r'</DIALOG\s*>', texto, re.I))
+        if len(fim) != 1:
+            sys.exit(f"{nome_arquivo}: o XML não tem exatamente um </DIALOG>; nada foi gravado.")
+        i = fim[0].start()
+        texto = texto[:i] + trecho + quebra + texto[i:]
+        if len(_abertura_controle(ctl).findall(texto)) != 1:
+            sys.exit(f"{nome_arquivo}: o controle {ctl} não ficou exatamente uma vez no XML; nada foi gravado.")
+    return texto, len(controles)
+
+
 def aplicar_regra_layout(texto, regra, nome_arquivo):
-    """Aplica uma regra do layout_texto (cor de texto, remoção de controles, ajuste de posição/tamanho, texto ou
-    imagens de um controle). Devolve (texto, n)."""
+    """Aplica uma regra do layout_texto (cor de texto, remoção, ajuste de posição/tamanho ou inclusão de controles,
+    texto ou imagens de um controle). Devolve (texto, n)."""
+    if "inserir_controles" in regra:
+        return inserir_controles(texto, nome_arquivo, regra["inserir_controles"], regra.get("fundo", ()))
     if "texto_controles" in regra:
         for ctl, attrs in regra["texto_controles"].items():
             texto = ajustar_texto_controle(texto, nome_arquivo, ctl, attrs)

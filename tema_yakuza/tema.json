@@ -255,6 +255,63 @@
       "nota": "Janela de grupo (T): o 'Esconder PT' da versão base (120x190 sobre a lista de membros) deixava a lista branca em cliques fora dos nicks. Não existe no jogo original; removido na v1.0.0."
     },
     {
+      "arquivos": "interfaces\\quickbar13ha.xml",
+      "ajustar_controles": {
+        "Win_Quickbar13Ha": {
+          "Width": 397
+        }
+      },
+      "nota": "v1.2.2: a janela da segunda barra (horizontal) cresce 385 -> 397 para caber o cadeado à direita das setas (x=383)."
+    },
+    {
+      "arquivos": "interfaces\\quickbar13ha.xml",
+      "inserir_controles": [
+        [
+          "<CHECK Name=\"Chk_Lock\" x=\"383\" y=\"15\" Width=\"12\" Height=\"11\">",
+          "\t<Hint String=\"Ícone de Bloqueio da Habilidade!\"/>",
+          "\t<Text FontName=\"方正细黑一简体\" FontSize=\"15\"/>",
+          "\t<Resource>",
+          "\t\t<NormalImage FileName=\"version02\\系统\\技能栏\\迷你锁正常.tga\"/>",
+          "\t\t<CheckedImage FileName=\"version02\\系统\\技能栏\\迷你锁点亮.tga\"/>",
+          "\t</Resource>",
+          "</CHECK>"
+        ]
+      ],
+      "fundo": [
+        "Back8",
+        "Back12",
+        "Item_10",
+        "Item_11",
+        "Item_12",
+        "Item_13"
+      ],
+      "nota": "v1.2.2: cadeado da segunda barra de skills (horizontal). O jogo original tem o Chk_Lock (trava as skills; ao entrar de novo volta aberto); a versão base o tirou. Mesmo controle do original. O jogo o move junto com os botões da ponta (+111 px com 12 espaços), por isso fica à direita das setas (prancha 2, opção A, 07/12/2026). Item_10 a Item_13 só aparecem com 12 espaços (no tamanho de 9 ficam escondidos e, na base, já cobrem as setas)."
+    },
+    {
+      "arquivos": "interfaces\\quickbar13va.xml",
+      "inserir_controles": [
+        [
+          "<CHECK Name=\"Chk_Lock\" x=\"14\" y=\"373\" Width=\"12\" Height=\"11\">",
+          "\t<Hint String=\"Ícone de Bloqueio da Habilidade!\"/>",
+          "\t<Text FontName=\"方正细黑一简体\" FontSize=\"15\"/>",
+          "\t<Resource>",
+          "\t\t<NormalImage FileName=\"version02\\系统\\技能栏\\迷你锁正常.tga\"/>",
+          "\t\t<CheckedImage FileName=\"version02\\系统\\技能栏\\迷你锁点亮.tga\"/>",
+          "\t</Resource>",
+          "</CHECK>"
+        ]
+      ],
+      "fundo": [
+        "Back8",
+        "Back12",
+        "Item_10",
+        "Item_11",
+        "Item_12",
+        "Item_13"
+      ],
+      "nota": "v1.2.2: cadeado da segunda barra de skills (vertical), embaixo do botão de virar; anda junto com os botões de baixo com 12 espaços (prancha 2, opção A, 07/12/2026)."
+    },
+    {
       "arquivos": "interfaces\\inventory_[mf].xml",
       "ajustar_controles": {
         "Btn_Meridians": {

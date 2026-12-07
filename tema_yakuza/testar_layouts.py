@@ -5,7 +5,9 @@
 Lê o interfaces.pck base (tema.json -> caminhos.interfaces_pck) só para leitura e confere:
 - só o Chk_Surround some do interfaces\\arrangeteamsip.xml; o resto do XML fica igual ao da base;
 - só os arquivos das regras do layout_texto mudam (os outros não entram no resultado);
-- um controle inexistente aborta, sem devolver nada.
+- um controle inexistente aborta, sem devolver nada;
+- inserir_controles inclui o controle antes do </DIALOG> e recusa Name repetido, sobreposição e trecho incompleto;
+- o cadeado (Chk_Lock) entra uma vez em cada XML da segunda barra de skills, no lugar escolhido.
 Nenhum pacote é gravado.
 """
 import contextlib
@@ -137,6 +139,75 @@ def main():
     novo, n = TY.aplicar_regra_layout(xml, {"arquivos": "t.xml", "ajustar_controles": {"Img_B": {"y": -7}}}, "t.xml")
     conferir(n == 1 and novo == xml.replace('Name="Img_B" x="1" y="2"', 'Name="Img_B" x="1" y="-7"'),
              "ajuste válido muda só o atributo pedido")
+
+    print("6) inserir_controles: inclusão e recusas")
+    base_xml = ("﻿<DIALOG Name=\"Win_T\" Width=\"100\" Height=\"40\">\r\n"
+                "\t<IMAGEPICTURE Name=\"Back8\" x=\"-28\" y=\"5\" Width=\"200\" Height=\"40\"/>\r\n"
+                "\t<STILLIMAGEBUTTON Name=\"Btn_S\" x=\"0\" y=\"15\" Width=\"11\" Height=\"11\"/>\r\n"
+                "\t<LABEL Name=\"10\" x=\"-9999\" y=\"28\" Width=\"20\" Height=\"20\"/>\r\n"
+                "</DIALOG>")
+    ctl = ["<CHECK Name=\"Chk_Lock\" x=\"0\" y=\"28\" Width=\"12\" Height=\"11\">",
+           "\t<Resource>", "\t\t<NormalImage FileName=\"a.tga\"/>", "\t</Resource>", "</CHECK>"]
+    regra = {"arquivos": "t.xml", "inserir_controles": [ctl], "fundo": ["Back8"]}
+    novo, n = TY.aplicar_regra_layout(base_xml, regra, "t.xml")
+    esperado_ins = ("\t<CHECK Name=\"Chk_Lock\" x=\"0\" y=\"28\" Width=\"12\" Height=\"11\">\r\n\t\t<Resource>\r\n"
+                    "\t\t\t<NormalImage FileName=\"a.tga\"/>\r\n\t\t</Resource>\r\n\t</CHECK>\r\n")
+    conferir(n == 1 and novo == base_xml.replace("</DIALOG>", esperado_ins + "</DIALOG>"),
+             "o controle entra antes do </DIALOG>, com recuo e \\r\\n do arquivo; o resto fica igual "
+             "(o escondido em -9999 não conta)")
+    dados = b"\xff\xfe" + base_xml.encode("utf-16-le")
+    t, enc, bom = TY.decodificar_xml(dados)
+    t2, _ = TY.aplicar_regra_layout(t, regra, "t.xml")
+    t3, enc3, bom3 = TY.decodificar_xml(bom + t2.encode(enc))
+    conferir((enc3, bom3) == (enc, bom) and t3.startswith("﻿<DIALOG"), "UTF-16LE e os dois BOM preservados")
+
+    def recusa(r, msg, txt=base_xml):
+        try:
+            TY.aplicar_regra_layout(txt, dict({"arquivos": "t.xml"}, **r), "t.xml")
+            return False
+        except SystemExit as e:
+            return msg in str(e) and "nada foi gravado" in str(e)
+    conferir(recusa({"inserir_controles": [ctl], "fundo": ["Back8"]}, "já existe", novo), "Name repetido aborta")
+    conferir(recusa({"inserir_controles": [ctl]}, "cobre o controle Back8"),
+             "sobreposição com a arte aborta quando ela não está em fundo")
+    sobre = [ctl[0].replace('y="28"', 'y="20"')] + ctl[1:]
+    conferir(recusa({"inserir_controles": [sobre], "fundo": ["Back8"]}, "cobre o controle Btn_S"),
+             "sobreposição com um botão aborta e diz qual")
+    conferir(recusa({"inserir_controles": [["<CHECK Name=\"Chk_X\" x=\"0\" y=\"28\" Width=\"12\" Height=\"11\">"]],
+                     "fundo": ["Back8"]}, "não é um controle completo"), "trecho incompleto aborta")
+    conferir(recusa({"inserir_controles": [ctl], "fundo": ["Back8"]}, "exatamente um </DIALOG>",
+                    base_xml.replace("</DIALOG>", "")), "XML sem </DIALOG> aborta")
+    conferir(recusa({"inserir_controles": []}, "precisa de uma lista"), "lista vazia aborta")
+
+    print("7) Cadeado (Chk_Lock) na segunda barra de skills")
+    # o jogo move o cadeado junto com os botões da ponta (+111 px com 12 espaços): fica à direita das setas
+    # (a janela horizontal cresce 385 -> 397) e, na vertical, embaixo do botão de virar
+    lugares = {"interfaces" + B + "quickbar13ha.xml": ("383", "15"), "interfaces" + B + "quickbar13va.xml": ("14", "373")}
+    larguras = {"interfaces" + B + "quickbar13ha.xml": ('Width="385" Height="51">', 'Width="397" Height="51">')}
+    with Pck(TY.caminho("interfaces_pck")) as base:
+        orig_barras = {n: base.read_name(n) for n in lugares}
+        intactos = ["interfaces" + B + "version01" + B + "quickbar13ha.xml",
+                    "interfaces" + B + "quickbar12ha.xml", "interfaces" + B + "quickbar12va.xml"]
+        intactos = [n for n in intactos if base.find(n) is not None]
+    for n, (x, y) in lugares.items():
+        conferir(n.lower() in novos, f"{n} foi ajustado")
+        a, enc_a, bom_a = TY.decodificar_xml(orig_barras[n])
+        b, enc_b, bom_b = TY.decodificar_xml(novos[n.lower()])
+        conferir((enc_a, bom_a) == (enc_b, bom_b), f"{n}: mesma codificação e BOM")
+        blocos = re.findall(r'\t<CHECK Name="Chk_Lock".*?</CHECK>\r\n', b, re.S)
+        sem = b.replace(blocos[0], "", 1) if len(blocos) == 1 else b
+        if n in larguras:
+            de, para = larguras[n]
+            conferir(re.match(r'﻿?<DIALOG[^>]*' + re.escape(para), sem) is not None, f"{n}: janela com {para[:-1]}")
+            sem = sem.replace(para, de, 1)
+        conferir(len(blocos) == 1 and sem == a,
+                 f"{n}: o Chk_Lock aparece uma vez e, sem ele (e com a largura da base), o XML é igual ao da base")
+        if blocos:
+            conferir(f'x="{x}" y="{y}" Width="12" Height="11"' in blocos[0]
+                     and "迷你锁正常.tga" in blocos[0] and "迷你锁点亮.tga" in blocos[0],
+                     f"{n}: em {x},{y}, 12x11, com as imagens aberto/travado do jogo")
+    conferir(not any(n.lower() in novos for n in intactos),
+             "a primeira barra e o version01\\quickbar13ha.xml não mudam")
 
     print()
     if falhas:
