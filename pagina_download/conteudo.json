@@ -21,8 +21,8 @@
     "interfaces.pck": [
       {
         "servico": "GitHub",
-        "url": "https://github.com/interface-yakuza/interface-yakuza/releases/download/v1.2.1/interfaces.pck",
-        "sha256": "44dda1a7b13a1d87daeffb198d24796a09abbe80769406aca264640fe2301a2d"
+        "url": "https://github.com/interface-yakuza/interface-yakuza/releases/download/v1.2.2/interfaces.pck",
+        "sha256": "f89268a7685859fe07a1c479e9a265aac3159e11fcca92b40d866ae97cf7ef03"
       },
       {
         "servico": "Pixeldrain",
@@ -85,6 +85,7 @@
   "instalador": {
     "versao": "v1.2.2",
     "novidades": [
+      "Cadeado na barra de skills, como no jogo original",
       "Rótulo \"bônus\" visível em qualquer escala do Windows",
       "Aviso de versão nova conferido por assinatura, como as atualizações automáticas",
       "Página mais curta: histórico de versões e problemas comuns recolhidos"
@@ -367,7 +368,7 @@
       {
         "servico": "GitHub",
         "url": "https://github.com/interface-yakuza/interface-yakuza/releases/download/v1.2.2/Instalador-Yakuza-v1.2.2.exe",
-        "sha256": "45e3d7fbc0b74811d527f561cd71d5b0c0c07e47e63977ee0a355aadea0c745a"
+        "sha256": "42af8ddcc227d293c19bafce4476314d828dc28356765d950ecc487764a2c296"
       }
     ],
     "skins_grupos": {
@@ -569,7 +570,7 @@
   "changelog": [
     {
       "versao": "v1.2.2",
-      "texto": "O Configurador mostra o rótulo \"bônus\" da Caça ao Tesouro e o \"extensão\" das abas de extensão em qualquer escala do Windows, inclusive 125%. O aviso de versão nova passa a ser conferido por assinatura, como as atualizações automáticas. Na página, o histórico de versões e os problemas comuns ficam recolhidos, com um botão para ver o resto, e a animação da aba Interface mostra o botão de ampliar a prévia. O conteúdo do jogo é o mesmo da v1.2.1: nenhum arquivo avulso mudou."
+      "texto": "A segunda barra de skills ganha o cadeado do jogo original, ao lado das setas: com ele fechado, as skills da barra ficam travadas. O Configurador mostra o rótulo \"bônus\" da Caça ao Tesouro e o \"extensão\" das abas de extensão em qualquer escala do Windows, inclusive 125%. O aviso de versão nova passa a ser conferido por assinatura, como as atualizações automáticas. Na página, o histórico de versões e os problemas comuns ficam recolhidos, com um botão para ver o resto, e a animação da aba Interface mostra o botão de ampliar a prévia. Nos arquivos avulsos mudou só o interfaces.pck."
     },
     {
       "versao": "v1.2.1",
