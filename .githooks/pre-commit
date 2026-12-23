@@ -1,0 +1,4 @@
+#!/bin/sh
+# Conferidor do repositório público (ferramentas/conferir.py). Ativado por: git config core.hooksPath .githooks
+# isolado (-I -S): o conferidor procura as chaves privadas nos arquivos e não carrega pacotes de terceiros
+exec python -I -S -X utf8 ferramentas/conferir.py

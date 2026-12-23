@@ -1,0 +1,512 @@
+{
+  "nota": "Slots de OPÇÃO do instalador. O tema não os empacota: o pacote padrão usa só o slots.json. 'aprovadas' diz, por painel, a versão gerada de cada estilo aprovado pelo usuário (26/11/2026); o estilo 'original' é o do tema (nada a mais) e o 'nenhuma' do grupo sai da textura Yakuza. Melhorias do teste no jogo (26/11/2026, aprovadas pelo usuário): Sombra clareada por código ('clarear', nível médio da prancha_visual_sombra_clara.jpg); faixa do HP/MP com YAKUZA (v4, tamanho médio da prancha_status_yakuza_tamanhos.png, via 'afastar') e Dragão serpenteando (v6); chi Chama (v3) e Sakura (v5), variantes já geradas do slot icone_chi. Segundo teste no jogo (26/11/2026): Sombra do personagem com 'niveis' [4,75,0.9] (opção E da prancha_sombra_personagem.jpg) e do inventário com 'niveis' [6,80,0.9] e 'afastar' [1.35,0.5,0.5] (opção H da prancha_sombra_inventario.jpg; a geração nova ficou para depois, conta da API sem créditos). Também a Sombra da equipe e das habilidades com 'niveis' [4,75,0.9] (opção E da prancha_sombra_equipe_habilidades.jpg), a pedido do usuário. Grupo Dragão com 'base_na_viga' (a cauda que pendia abaixo da viga afastava a imagem do primeiro jogador; o usuário aprovou o corte em vez de gerar dragões novos). YAKUZA centrado na janela da faixa ('afastar' cx 0,56 → 0,5; print ajustes\\yakuza_hp_mp_fora_de_centro.png). Terceiro teste (27/11/2026, artes geradas de novo com créditos novos): Sombra do inventário com uma katana em pé no meio (v7, como veio; prancha_sombra2_inventario.jpg); Sombra das habilidades com tigre x maga (v4, 'niveis' [4,140,0.95], o 'leve 2' da prancha_contraste_habilidades.jpg); Dragão do grupo com a cauda em espiral sobre a viga (v4, nada pende abaixo, sem 'base_na_viga'; prancha_grupo_dragoes.png); janela do clã (painel 'cla', g_background.tga) com Tinta (v1) e Sombra = clã com estandartes (v3, 'niveis' [4,170,0.95], o 'leve 1' da prancha_contraste_cla.jpg). Quarto teste (27/11/2026, print ajustes\\melhorar_posicao_da_espada_no_inventário.png): katana do inventário afastada ('afastar' [1.6,0.5,0.5], opção B) e mais apagada ('niveis' [0,300,1.1], suave 1) na prancha_katana_inventario.jpg. Sombra do clã trocada pelos seis heróis do Original com as espadas erguidas, pontas se tocando (cla_clean v6, gerada com a arte aprovada do clã como referência; 'niveis' [4,170,0.95]; prancha_cla_brinde3.jpg). Os estandartes (v3) saem. Por fim, a Sombra do clã ficou a sacerdotisa alada de cabelo e asas brancas com cajado (cla_clean v10, 'niveis' [4,140,0.95], leve 2 da prancha_cla_sacerdotisa.jpg), no lugar das espadas (v6); a guerreira alada de asas pretas (v8, v9) não entrou. Depois, as asas da v10 não pareciam sair dela: a Sombra do clã ficou a v12 (edição da v10 com as asas nascendo das costas, 'niveis' [4,140,0.95], prancha_cla_sacerdotisa2.jpg). Quinto teste (27/11/2026, prints ajustes\\posicao_espada_inventário.png e imagem_sombra_g_instalador.png): katana do inventário 50 px acima e 10 px à direita ('afastar' [1.6,0.53,0.375], opção A da prancha_espada.png); prévia da Sombra do clã com 'previa_brilho' 0,6 (só a miniatura do Configurador, para parecer com a janela no jogo; a textura não muda).",
+  "slots": [
+    {
+      "id": "equipe_fundo_clean",
+      "opcao": "visual",
+      "estilo_de": "equipe_fundo",
+      "estilo": "clean",
+      "grupo": "painel",
+      "tamanho_geracao": "1024x1536",
+      "fundo": "opaco",
+      "cupom": false,
+      "prompt": "CLEAN version of a game UI panel background: much calmer and more neutral than a full illustration. Most of the area is empty deep black and dark charcoal, with only a very subtle ink-wash texture, so that item icons, text and lists drawn on top stay perfectly readable. No bright areas in the middle. One small motif only, tucked into a single corner and fading into the dark: a short branch of red sakura blossoms with a few falling petals. Everything else is plain near-black with a faint sumi-e texture.",
+      "alvos": [
+        {
+          "caminho": "surfaces\\0zig\\t\\t_fundo.tga",
+          "largura": 330,
+          "altura": 460,
+          "alpha": false,
+          "formato": "tga",
+          "ajuste": "cobrir"
+        }
+      ],
+      "variantes": [
+        {
+          "id": "canto",
+          "prompt": "CLEAN version of a game UI panel background: much calmer and more neutral than a full illustration. Most of the area is empty deep black and dark charcoal, with only a very subtle ink-wash texture, so that item icons, text and lists drawn on top stay perfectly readable. No bright areas in the middle. One small motif only, tucked into a single corner and fading into the dark: a short branch of red sakura blossoms with a few falling petals. Everything else is plain near-black with a faint sumi-e texture."
+        },
+        {
+          "id": "tinta",
+          "prompt": "CLEAN version of a game UI panel background: much calmer and more neutral than a full illustration. Most of the area is empty deep black and dark charcoal, with only a very subtle ink-wash texture, so that item icons, text and lists drawn on top stay perfectly readable. No bright areas in the middle. No figures at all: only abstract sumi-e ink wash, soft charcoal gradients and two or three thin vivid red brush strokes along one edge, like a calligrapher's brush mark."
+        },
+        {
+          "id": "marca",
+          "prompt": "CLEAN version of a game UI panel background: much calmer and more neutral than a full illustration. Most of the area is empty deep black and dark charcoal, with only a very subtle ink-wash texture, so that item icons, text and lists drawn on top stay perfectly readable. No bright areas in the middle. The motif of the panel as a very faint, large silhouette at low contrast, like a dark shadow barely visible over near-black: a lone cherry tree on a tiny island with its reflection in still water. No bright highlights, no red fills, only thin dark red outlines."
+        },
+        {
+          "id": "marca2",
+          "prompt": "CLEAN version of a game UI panel background: much calmer and more neutral than a full illustration. Most of the area is empty deep black and dark charcoal, with only a very subtle ink-wash texture, so that item icons, text and lists drawn on top stay perfectly readable. No bright areas in the middle. The motif of the panel as a large dark silhouette that is faint but clearly recognizable, about 25 to 30 percent brightness, drawn in dark grey ink with thin dark red outlines over near-black: three hooded swordsmen standing side by side seen from behind, katanas at their sides, united like a team. It fills the upper two thirds of the panel and fades out towards the bottom. No bright highlights, no red fills."
+        }
+      ]
+    },
+    {
+      "id": "inventario_clean",
+      "opcao": "visual",
+      "estilo_de": "inventario",
+      "estilo": "clean",
+      "grupo": "painel",
+      "tamanho_geracao": "1024x1536",
+      "fundo": "opaco",
+      "cupom": false,
+      "prompt": "CLEAN version of a game UI panel background: much calmer and more neutral than a full illustration. Most of the area is empty deep black and dark charcoal, with only a very subtle ink-wash texture, so that item icons, text and lists drawn on top stay perfectly readable. No bright areas in the middle. One small motif only, tucked into a single corner and fading into the dark: a short branch of red sakura blossoms with a few falling petals. Everything else is plain near-black with a faint sumi-e texture.",
+      "alvos": [
+        {
+          "caminho": "surfaces\\0zig\\bag\\b_background.tga",
+          "largura": 335,
+          "altura": 400,
+          "alpha": false,
+          "formato": "tga",
+          "ajuste": "cobrir"
+        }
+      ],
+      "variantes": [
+        {
+          "id": "canto",
+          "prompt": "CLEAN version of a game UI panel background: much calmer and more neutral than a full illustration. Most of the area is empty deep black and dark charcoal, with only a very subtle ink-wash texture, so that item icons, text and lists drawn on top stay perfectly readable. No bright areas in the middle. One small motif only, tucked into a single corner and fading into the dark: a short branch of red sakura blossoms with a few falling petals. Everything else is plain near-black with a faint sumi-e texture."
+        },
+        {
+          "id": "tinta",
+          "prompt": "CLEAN version of a game UI panel background: much calmer and more neutral than a full illustration. Most of the area is empty deep black and dark charcoal, with only a very subtle ink-wash texture, so that item icons, text and lists drawn on top stay perfectly readable. No bright areas in the middle. No figures at all: only abstract sumi-e ink wash, soft charcoal gradients and two or three thin vivid red brush strokes along one edge, like a calligrapher's brush mark."
+        },
+        {
+          "id": "marca",
+          "prompt": "CLEAN version of a game UI panel background: much calmer and more neutral than a full illustration. Most of the area is empty deep black and dark charcoal, with only a very subtle ink-wash texture, so that item icons, text and lists drawn on top stay perfectly readable. No bright areas in the middle. The motif of the panel as a very faint, large silhouette at low contrast, like a dark shadow barely visible over near-black: a black dragon descending from the top among sakura branches. No bright highlights, no red fills, only thin dark red outlines."
+        },
+        {
+          "id": "marca2",
+          "prompt": "CLEAN version of a game UI panel background: much calmer and more neutral than a full illustration. Most of the area is empty deep black and dark charcoal, with only a very subtle ink-wash texture, so that item icons, text and lists drawn on top stay perfectly readable. No bright areas in the middle. The motif of the panel as a large dark silhouette that is faint but clearly recognizable, about 25 to 30 percent brightness, drawn in dark grey ink with thin dark red outlines over near-black: a black dragon descending from the top, its long body coiling down, with a few sakura branches. It fills the upper two thirds of the panel and fades out towards the bottom. No bright highlights, no red fills."
+        },
+        {
+          "id": "marca3",
+          "prompt": "CLEAN version of a game UI panel background: calm, most of the area is empty deep pure black with only a very subtle ink-wash texture, so that item icons, text and lists drawn on top stay perfectly readable. The motif is a black Japanese dragon seen from a distance, small enough that its whole body fits in the panel with clear empty black space around it: the full dragon, head, claws and coiled body all visible, occupying only about 45 percent of the panel width, in the upper middle. Drawn with crisp dark grey ink and thin dark red outlines, with good contrast against the pure black background (not washed-out grey, no grey fog), a few small sakura petals near it. No bright highlights, no red fills."
+        },
+        {
+          "id": "marca4",
+          "prompt": "CLEAN version of a game UI panel background: calm, most of the area is empty deep pure black with only a very subtle ink-wash texture, so that item icons, text and lists drawn on top stay perfectly readable. The motif is a black Japanese dragon flying in an S-shaped curve, seen from far away and fully visible from head to tail with empty black space around it, taking about half of the panel height in its upper part. Crisp dark grey ink with thin dark red outlines, clear contrast against the pure black background, no grey haze, no fog; one short sakura branch in a corner. No bright highlights, no red fills."
+        },
+        {
+          "id": "katanas_cruzadas",
+          "prompt": "CLEAN version of a game UI panel background: calm and discreet, most of the area is empty deep pure black with only a very subtle, barely visible ink-wash texture, so that item icons, text and lists drawn on top stay perfectly readable. The motif is two katanas crossed in an X in the upper middle of the panel, blades pointing up, black-wrapped handles with round guards at the bottom of the X, a few small sakura petals around them. The whole pair is fully visible with empty black space around it, taking about 55 percent of the panel width. Drawn with crisp dark grey ink and thin dark red outlines, with good contrast against the pure black background (not washed-out grey, no grey fog, no haze). No bright highlights, no red fills, no text."
+        },
+        {
+          "id": "katanas_bainha",
+          "prompt": "CLEAN version of a game UI panel background: calm and discreet, most of the area is empty deep pure black with only a very subtle, barely visible ink-wash texture, so that item icons, text and lists drawn on top stay perfectly readable. The motif is two katanas crossed in an X in the middle of the panel: one drawn blade and one in its black lacquered scabbard with a red cord, crossing at the guards. The whole pair is fully visible with empty black space around it, taking about half of the panel width. Drawn with crisp dark grey ink and thin dark red outlines, with good contrast against the pure black background (not washed-out grey, no grey fog, no haze). No bright highlights, no red fills, no text."
+        },
+        {
+          "id": "katana_centro",
+          "prompt": "CLEAN version of a game UI panel background: calm and discreet, most of the area is empty deep pure black with only a very subtle, barely visible ink-wash texture, so that item icons, text and lists drawn on top stay perfectly readable. The motif is a single katana standing vertically right in the center of the panel, point down, the black-wrapped handle and round guard at the top, a thin red cord tied below the guard, two or three sakura petals falling beside it. The whole sword is fully visible from pommel to tip with empty black space around it. Drawn with crisp dark grey ink and thin dark red outlines, with good contrast against the pure black background (not washed-out grey, no grey fog, no haze). No bright highlights, no red fills, no text."
+        }
+      ]
+    },
+    {
+      "id": "personagem_clean",
+      "opcao": "visual",
+      "estilo_de": "personagem",
+      "estilo": "clean",
+      "grupo": "painel",
+      "tamanho_geracao": "1024x1536",
+      "fundo": "opaco",
+      "cupom": false,
+      "prompt": "CLEAN version of a game UI panel background: much calmer and more neutral than a full illustration. Most of the area is empty deep black and dark charcoal, with only a very subtle ink-wash texture, so that item icons, text and lists drawn on top stay perfectly readable. No bright areas in the middle. One small motif only, tucked into a single corner and fading into the dark: the lower edge of a huge red moon peeking from one top corner. Everything else is plain near-black with a faint sumi-e texture.",
+      "alvos": [
+        {
+          "caminho": "surfaces\\0zig\\c\\c_background.tga",
+          "largura": 347,
+          "altura": 413,
+          "alpha": false,
+          "formato": "tga",
+          "ajuste": "cobrir"
+        }
+      ],
+      "variantes": [
+        {
+          "id": "canto",
+          "prompt": "CLEAN version of a game UI panel background: much calmer and more neutral than a full illustration. Most of the area is empty deep black and dark charcoal, with only a very subtle ink-wash texture, so that item icons, text and lists drawn on top stay perfectly readable. No bright areas in the middle. One small motif only, tucked into a single corner and fading into the dark: the lower edge of a huge red moon peeking from one top corner. Everything else is plain near-black with a faint sumi-e texture."
+        },
+        {
+          "id": "tinta",
+          "prompt": "CLEAN version of a game UI panel background: much calmer and more neutral than a full illustration. Most of the area is empty deep black and dark charcoal, with only a very subtle ink-wash texture, so that item icons, text and lists drawn on top stay perfectly readable. No bright areas in the middle. No figures at all: only abstract sumi-e ink wash, soft charcoal gradients and two or three thin vivid red brush strokes along one edge, like a calligrapher's brush mark."
+        },
+        {
+          "id": "marca",
+          "prompt": "CLEAN version of a game UI panel background: much calmer and more neutral than a full illustration. Most of the area is empty deep black and dark charcoal, with only a very subtle ink-wash texture, so that item icons, text and lists drawn on top stay perfectly readable. No bright areas in the middle. The motif of the panel as a very faint, large silhouette at low contrast, like a dark shadow barely visible over near-black: a hooded swordsman in front of a huge moon, katana on the shoulder. No bright highlights, no red fills, only thin dark red outlines."
+        }
+      ]
+    },
+    {
+      "id": "habilidades_clean",
+      "opcao": "visual",
+      "estilo_de": "habilidades",
+      "estilo": "clean",
+      "grupo": "painel",
+      "tamanho_geracao": "1536x1024",
+      "fundo": "opaco",
+      "cupom": false,
+      "prompt": "CLEAN version of a game UI panel background: much calmer and more neutral than a full illustration. Most of the area is empty deep black and dark charcoal, with only a very subtle ink-wash texture, so that item icons, text and lists drawn on top stay perfectly readable. No bright areas in the middle. One small motif only, tucked into a single corner and fading into the dark: the tail of a black ink dragon curling into one corner. Everything else is plain near-black with a faint sumi-e texture.",
+      "alvos": [
+        {
+          "caminho": "surfaces\\0zig\\e\\e_background.tga",
+          "largura": 748,
+          "altura": 545,
+          "alpha": false,
+          "formato": "tga",
+          "ajuste": "cobrir"
+        }
+      ],
+      "variantes": [
+        {
+          "id": "canto",
+          "prompt": "CLEAN version of a game UI panel background: much calmer and more neutral than a full illustration. Most of the area is empty deep black and dark charcoal, with only a very subtle ink-wash texture, so that item icons, text and lists drawn on top stay perfectly readable. No bright areas in the middle. One small motif only, tucked into a single corner and fading into the dark: the tail of a black ink dragon curling into one corner. Everything else is plain near-black with a faint sumi-e texture."
+        },
+        {
+          "id": "tinta",
+          "prompt": "CLEAN version of a game UI panel background: much calmer and more neutral than a full illustration. Most of the area is empty deep black and dark charcoal, with only a very subtle ink-wash texture, so that item icons, text and lists drawn on top stay perfectly readable. No bright areas in the middle. No figures at all: only abstract sumi-e ink wash, soft charcoal gradients and two or three thin vivid red brush strokes along one edge, like a calligrapher's brush mark."
+        },
+        {
+          "id": "marca",
+          "prompt": "CLEAN version of a game UI panel background: much calmer and more neutral than a full illustration. Most of the area is empty deep black and dark charcoal, with only a very subtle ink-wash texture, so that item icons, text and lists drawn on top stay perfectly readable. No bright areas in the middle. The motif of the panel as a very faint, large silhouette at low contrast, like a dark shadow barely visible over near-black: a black dragon and an ink tiger facing each other. No bright highlights, no red fills, only thin dark red outlines."
+        },
+        {
+          "id": "tigre_maga",
+          "prompt": "CLEAN version of a game UI panel background: calm and discreet, most of the area is empty deep pure black with only a very subtle, barely visible ink-wash texture, so that item icons, text and lists drawn on top stay perfectly readable. The motif of the panel as a large dark scene that is faint but clearly recognizable, drawn in dark grey ink with thin dark red outlines over pure black, spread across the whole width and fading out towards the edges: a huge ink tiger leaping from the left against an adult sorceress on the right in a long high-collared robe, casting a swirl of magic between them; both fully clothed, dynamic but calm composition. Drawn with crisp dark grey ink and thin dark red outlines, with good contrast against the pure black background (not washed-out grey, no grey fog, no haze). No bright highlights, no red fills, no text."
+        },
+        {
+          "id": "tigre_espadachim",
+          "prompt": "CLEAN version of a game UI panel background: calm and discreet, most of the area is empty deep pure black with only a very subtle, barely visible ink-wash texture, so that item icons, text and lists drawn on top stay perfectly readable. The motif of the panel as a large dark scene that is faint but clearly recognizable, drawn in dark grey ink with thin dark red outlines over pure black, spread across the whole width and fading out towards the edges: a huge ink tiger leaping from the left against a yakuza swordsman on the right in a dark kimono with an irezumi dragon tattoo on his arm, katana raised to strike; dynamic but calm composition. Drawn with crisp dark grey ink and thin dark red outlines, with good contrast against the pure black background (not washed-out grey, no grey fog, no haze). No bright highlights, no red fills, no text."
+        },
+        {
+          "id": "guerreiro_mago",
+          "prompt": "CLEAN version of a game UI panel background: calm and discreet, most of the area is empty deep pure black with only a very subtle, barely visible ink-wash texture, so that item icons, text and lists drawn on top stay perfectly readable. The motif of the panel as a large dark scene that is faint but clearly recognizable, drawn in dark grey ink with thin dark red outlines over pure black, spread across the whole width and fading out towards the edges: an armored warrior on the left with a huge sword charging against an adult male mage on the right in a long robe, casting a swirl of magic between them; both fully clothed, dynamic but calm composition. Drawn with crisp dark grey ink and thin dark red outlines, with good contrast against the pure black background (not washed-out grey, no grey fog, no haze). No bright highlights, no red fills, no text."
+        }
+      ]
+    },
+    {
+      "id": "cla_clean",
+      "opcao": "visual",
+      "estilo_de": "cla",
+      "estilo": "clean",
+      "grupo": "painel",
+      "tamanho_geracao": "1536x1024",
+      "fundo": "opaco",
+      "cupom": false,
+      "prompt": "CLEAN version of a game UI panel background: much calmer and more neutral than a full illustration. Most of the area is empty deep black and dark charcoal, with only a very subtle ink-wash texture, so that item icons, text and lists drawn on top stay perfectly readable. No bright areas in the middle. No figures at all: only abstract sumi-e ink wash, soft charcoal gradients and two or three thin vivid red brush strokes along one edge, like a calligrapher's brush mark. Wide panoramic composition: keep the motif inside a horizontal band through the middle of the image.",
+      "alvos": [
+        {
+          "caminho": "surfaces\\0zig\\g\\g_background.tga",
+          "largura": 605,
+          "altura": 297,
+          "alpha": false,
+          "formato": "tga",
+          "ajuste": "cobrir"
+        }
+      ],
+      "variantes": [
+        {
+          "id": "tinta",
+          "prompt": "CLEAN version of a game UI panel background: much calmer and more neutral than a full illustration. Most of the area is empty deep black and dark charcoal, with only a very subtle ink-wash texture, so that item icons, text and lists drawn on top stay perfectly readable. No bright areas in the middle. No figures at all: only abstract sumi-e ink wash, soft charcoal gradients and two or three thin vivid red brush strokes along one edge, like a calligrapher's brush mark. Wide panoramic composition: keep the motif inside a horizontal band through the middle of the image."
+        },
+        {
+          "id": "sombra_torii",
+          "prompt": "CLEAN version of a game UI panel background: calm and discreet, most of the area is empty deep pure black with only a very subtle, barely visible ink-wash texture, so that item icons, text and lists drawn on top stay perfectly readable. The motif of the panel as a large dark silhouette that is faint but clearly recognizable, drawn in dark grey ink with thin dark red outlines over pure black: a torii gate in the center with a black dragon coiled around it and a few sakura branches at both far ends. Wide panoramic composition: keep the motif inside a horizontal band through the middle of the image. Drawn with crisp dark grey ink and thin dark red outlines, with good contrast against the pure black background (not washed-out grey, no grey fog, no haze). No bright highlights, no red fills, no text."
+        },
+        {
+          "id": "sombra_cla",
+          "prompt": "CLEAN version of a game UI panel background: calm and discreet, most of the area is empty deep pure black with only a very subtle, barely visible ink-wash texture, so that item icons, text and lists drawn on top stay perfectly readable. The motif of the panel as a large dark silhouette that is faint but clearly recognizable, drawn in dark grey ink with thin dark red outlines over pure black: a row of six hooded warriors seen from behind standing on a hill under tall clan banners waving in the wind, a distant Japanese castle on the horizon. Wide panoramic composition: keep the motif inside a horizontal band through the middle of the image. Drawn with crisp dark grey ink and thin dark red outlines, with good contrast against the pure black background (not washed-out grey, no grey fog, no haze). No bright highlights, no red fills, no text."
+        },
+        {
+          "id": "sombra_brinde",
+          "prompt": "CLEAN version of a game UI panel background: calm and discreet, most of the area is empty deep pure black with only a very subtle, barely visible ink-wash texture, so that item icons, text and lists drawn on top stay perfectly readable. The motif of the panel as a large dark scene that is faint but clearly recognizable, drawn in dark grey ink with thin dark red outlines over pure black: five or six yakuza warriors in dark kimonos standing in a close circle, seen from the side and slightly from below, each raising his katana high so that all the blade tips meet and touch together in the center above them, like a solemn oath sealed with swords. Serious and quiet mood, not festive, no celebration; the gesture of the touching blades is the focus. Wide panoramic composition: keep the motif inside a horizontal band through the middle of the image. Drawn with crisp dark grey ink and thin dark red outlines, with good contrast against the pure black background (not washed-out grey, no grey fog, no haze). No bright highlights, no red fills, no text."
+        },
+        {
+          "id": "sombra_brinde2",
+          "imagem_ref": "arte\\gerada\\carregamento_09_v2.png",
+          "prompt": "CLEAN version of a game UI panel background: calm and discreet, most of the area is empty deep pure black with only a very subtle, barely visible ink-wash texture, so that item icons, text and lists drawn on top stay perfectly readable. The motif of the panel as a large dark scene that is faint but clearly recognizable, drawn in dark grey ink with thin dark red outlines over pure black: a mixed group of six adult heroes from an oriental wuxia MMORPG world with a yakuza theme, three women and three men, in the same character style as the attached image, standing in a close half circle seen from the front and slightly from below, faces visible, each raising a katana high so that all the blade tips meet and touch together above the center of the group, like a solemn oath sealed with swords. The women: a black-haired swordswoman in a fully covering black kimono-style armored robe, a sorceress with long silver hair in a high-collared black and red robe, and a woman with a high ponytail in a dark fighting robe; the men: a yakuza in a dark kimono with an irezumi dragon tattoo on his forearm, a silver-haired warrior in black and silver armor and a big man in a fur-lined coat. All fully clothed. The point where the blades touch must be well inside the image, at about one quarter of the height from the top, with black space above it. Serious and quiet mood, not festive, no celebration; the gesture of the touching blades is the focus. Wide panoramic composition: keep the motif inside a horizontal band through the middle of the image. Drawn with crisp dark grey ink and thin dark red outlines, with good contrast against the pure black background (not washed-out grey, no grey fog, no haze). No bright highlights, no red fills, no text."
+        },
+        {
+          "id": "sombra_brinde3",
+          "imagem_ref": "arte\\aprovada\\cla.png",
+          "prompt": "CLEAN version of a game UI panel background: calm and discreet, most of the area is empty deep pure black with only a very subtle, barely visible ink-wash texture, so that item icons, text and lists drawn on top stay perfectly readable. The motif of the panel as a large dark scene that is faint but clearly recognizable, drawn in dark grey ink with thin dark red outlines over pure black. The SAME six fantasy heroes of the attached image, with the same ornate high-fantasy wuxia outfits, armor, hair and faces (three women and three men): the archer woman in a black and red robe, the Black man with the fur-lined coat, the black-haired swordswoman in the ornate black kimono-style armored robe, the silver-haired warrior with slightly pointed elf-like ears in black and silver armor, the sorceress with long silver hair and high-collared robe, and the young yakuza with the irezumi dragon tattoo. Now they stand in a close half circle seen from the front and slightly from below, faces visible, and each one raises a sword or katana high so that all the blade tips meet and touch together above the center of the group, like a solemn oath sealed with swords; ornate fantasy blades, ink waves and a few sakura petals at their feet. The point where the blades touch must be well inside the image, at about one quarter of the height from the top, with black space above it. Serious and quiet mood, not festive, no celebration; the gesture of the touching blades is the focus. Wide panoramic composition: keep the motif inside a horizontal band through the middle of the image. Drawn with crisp dark grey ink and thin dark red outlines, with good contrast against the pure black background (not washed-out grey, no grey fog, no haze). No bright highlights, no red fills, no text. IMPORTANT STYLE: use the attached image only for the characters and their outfits, NOT for its colors or brightness. The result is a SHADOW version: almost monochrome, the figures rendered as dark grey ink shapes on pure black with only thin dark red outlines, low brightness, like a dark silhouette behind a game window, no white highlights, no bright red areas, no skin tones."
+        },
+        {
+          "id": "sombra_alada",
+          "imagem_ref": "arte\\aprovada\\cla.png",
+          "prompt": "CLEAN version of a game UI panel background: calm and discreet, most of the area is empty deep pure black with only a very subtle, barely visible ink-wash texture, so that item icons, text and lists drawn on top stay perfectly readable. The motif of the panel as a large dark scene that is faint but clearly recognizable, drawn in dark grey ink with thin dark red outlines over pure black: a single adult winged warrior woman in the center, the black-haired swordswoman style of the attached image, in an ornate fully covering black kimono-style armored robe, with huge feathered wings spread wide to both sides across the whole width of the panel, holding a katana upright in front of her, calm and powerful, seen from the front from the waist up, a few sakura petals and ink waves at the bottom. High fantasy wuxia mood. Wide panoramic composition: keep the motif inside a horizontal band through the middle of the image. IMPORTANT STYLE: use the attached image only for the characters and their outfits, NOT for its colors or brightness. The result is a SHADOW version: almost monochrome, the figures rendered as dark grey ink shapes on pure black with only thin dark red outlines, low brightness, like a dark silhouette behind a game window, no white highlights, no bright red areas, no skin tones."
+        },
+        {
+          "id": "sombra_sacerdotisa",
+          "imagem_ref": "arte\\aprovada\\cla.png",
+          "prompt": "CLEAN version of a game UI panel background: calm and discreet, most of the area is empty deep pure black with only a very subtle, barely visible ink-wash texture, so that item icons, text and lists drawn on top stay perfectly readable. The motif of the panel as a large dark scene, faint but clearly recognizable, over pure black: a single adult winged priestess in the center, with long flowing white hair and huge white feathered wings spread wide to both sides across the whole width of the panel, wearing an ornate fully covering black and dark red priestess robe with long sleeves, holding a tall ornate staff upright with both hands, serene and solemn, seen from the front from the waist up, a few sakura petals and ink waves at the bottom. High fantasy wuxia mood. Wide panoramic composition: keep the motif inside a horizontal band through the middle of the image. IMPORTANT STYLE: use the attached image only for the drawing style, NOT for its colors. The result is a SHADOW version, almost monochrome: dark grey ink on pure black with thin dark red outlines; the white hair and the white wings are drawn in soft pale grey ink, the lightest part of the image but still muted (about 50 to 60 percent brightness, never pure white), so the scene stays discreet behind a game window. No bright red areas, no skin tones, no glow."
+        },
+        {
+          "id": "sacerdotisa_asas_fiel",
+          "fiel": true,
+          "imagem_ref": "arte\\gerada\\cla_clean_v10.png",
+          "prompt": "Edit the attached image and keep it exactly the same: same priestess, face, white hair, robe, ornate staff, sakura branch, ink waves, composition, colors, brightness, line work and ink texture. Change only the wings: The two wings must clearly grow out of her own back, attached behind her shoulder blades: the wing roots are visible just behind and above her shoulders, partly overlapping her hair and shoulders, and both wings spread outward from there symmetrically, connected to her body, not floating behind her and not a separate background shape. Keep the same white feathers, size and muted pale grey tone."
+        },
+        {
+          "id": "sacerdotisa_asas",
+          "imagem_ref": "arte\\aprovada\\cla.png",
+          "prompt": "CLEAN version of a game UI panel background: calm and discreet, most of the area is empty deep pure black with only a very subtle, barely visible ink-wash texture, so that item icons, text and lists drawn on top stay perfectly readable. The motif of the panel as a large dark scene, faint but clearly recognizable, over pure black: a single adult winged priestess in the center, with long flowing white hair and huge white feathered wings spread wide to both sides across the whole width of the panel, wearing an ornate fully covering black and dark red priestess robe with long sleeves, holding a tall ornate staff upright with both hands, serene and solemn, seen from the front from the waist up, a few sakura petals and ink waves at the bottom. The two wings must clearly grow out of her own back, attached behind her shoulder blades: the wing roots are visible just behind and above her shoulders, partly overlapping her hair and shoulders, and both wings spread outward from there symmetrically, connected to her body, not floating behind her and not a separate background shape. High fantasy wuxia mood. Wide panoramic composition: keep the motif inside a horizontal band through the middle of the image. IMPORTANT STYLE: use the attached image only for the drawing style, NOT for its colors. The result is a SHADOW version, almost monochrome: dark grey ink on pure black with thin dark red outlines; the white hair and the white wings are drawn in soft pale grey ink, the lightest part of the image but still muted (about 50 to 60 percent brightness, never pure white), so the scene stays discreet behind a game window. No bright red areas, no skin tones, no glow."
+        }
+      ],
+      "nota": "Opções da janela do clã (g_background.tga), pedidas pelo usuário em 26/11/2026: Tinta e Sombra como nas outras janelas."
+    },
+    {
+      "id": "grupo_nova",
+      "opcao": "visual",
+      "estilo_de": "grupo_mascote",
+      "estilo": "nova",
+      "grupo": "icone",
+      "tamanho_geracao": "1536x1024",
+      "fundo": "chroma",
+      "cupom": false,
+      "prompt": "Two crossed katanas. They rest on a long red lacquered wooden beam that spans the full width at the bottom of the image. Wide and low composition: about twice as wide as it is tall, so it reads well in a short wide strip about 70 pixels tall. Clean bold outlines and only a few details. No masks, no faces, no people.",
+      "alvos": [
+        {
+          "caminho": "surfaces\\0zig\\grupo\\layout_grupo.tga",
+          "largura": 207,
+          "altura": 113,
+          "alpha": true,
+          "formato": "tga",
+          "ajuste": "conter",
+          "regiao": "auto",
+          "alinhar": "base"
+        }
+      ],
+      "variantes": [
+        {
+          "id": "katanas",
+          "prompt": "Two crossed katanas with black-wrapped handles and short red tassels, two or three small red sakura petals around them. They rest on a long red lacquered wooden beam that spans the full width at the bottom of the image. Wide and low composition: about twice as wide as it is tall, so it reads well in a short wide strip about 70 pixels tall. Clean bold outlines and only a few details. No masks, no faces, no people."
+        },
+        {
+          "id": "dragao",
+          "prompt": "A small sleek black Japanese dragon with a flowing mane and long whiskers (no horns, no antlers), lying stretched along the beam with its tail hanging over one end. They rest on a long red lacquered wooden beam that spans the full width at the bottom of the image. Wide and low composition: about twice as wide as it is tall, so it reads well in a short wide strip about 70 pixels tall. Clean bold outlines and only a few details. No masks, no faces, no people."
+        },
+        {
+          "id": "lanterna",
+          "prompt": "A single round red paper lantern hanging from a short dark wooden pole fixed to the beam, with a soft glow and two or three falling sakura petals; plain lantern, no writing or symbols on it. They rest on a long red lacquered wooden beam that spans the full width at the bottom of the image. Wide and low composition: about twice as wide as it is tall, so it reads well in a short wide strip about 70 pixels tall. Clean bold outlines and only a few details. No masks, no faces, no people."
+        },
+        {
+          "id": "dragao_b",
+          "prompt": "A small sleek black Japanese dragon with a flowing mane and long whiskers (no horns, no antlers), lying stretched along the top of the beam, its tail curled in a spiral on top of the beam. They rest on a long red lacquered wooden beam that spans the full width at the bottom of the image. NOTHING hangs below the beam: the bottom edge of the beam is the lowest point of the whole drawing. Wide and low composition: about twice as wide as it is tall, so it reads well in a short wide strip about 70 pixels tall. Clean bold outlines and only a few details. No masks, no faces, no people."
+        },
+        {
+          "id": "dragao_c",
+          "prompt": "A small sleek black Japanese dragon with a flowing mane and long whiskers (no horns, no antlers), coiled in a loop on top of the beam with its head raised, the whole body and tail kept above the beam. They rest on a long red lacquered wooden beam that spans the full width at the bottom of the image. NOTHING hangs below the beam: the bottom edge of the beam is the lowest point of the whole drawing. Wide and low composition: about twice as wide as it is tall, so it reads well in a short wide strip about 70 pixels tall. Clean bold outlines and only a few details. No masks, no faces, no people."
+        },
+        {
+          "id": "dragao_d",
+          "prompt": "A small sleek black Japanese dragon with a flowing mane and long whiskers (no horns, no antlers), wrapped around the top of the beam like a resting cat, the tail tip lying flat on the beam. They rest on a long red lacquered wooden beam that spans the full width at the bottom of the image. NOTHING hangs below the beam: the bottom edge of the beam is the lowest point of the whole drawing. Wide and low composition: about twice as wide as it is tall, so it reads well in a short wide strip about 70 pixels tall. Clean bold outlines and only a few details. No masks, no faces, no people."
+        }
+      ]
+    },
+    {
+      "id": "status_nova",
+      "opcao": "visual",
+      "estilo_de": "quadro_alvo",
+      "estilo": "nova",
+      "grupo": "painel",
+      "tamanho_geracao": "1536x1024",
+      "fundo": "opaco",
+      "cupom": false,
+      "nota": "Opções da faixa embaixo do HP e MP do personagem (tg_2.tga, região dos olhos), pedidas no teste no jogo de 26/11/2026. O tg.tga do slot quadro_alvo não é usado por nenhum XML e fica de fora.",
+      "prompt": "Extreme horizontal close-up of a pair of fierce glowing red eyes, only the eye band visible. Wide horizontal composition: everything important sits in one thin horizontal band across the vertical middle of the image (about a fifth of its height), from 10% to 90% of the width; everything above and below the band is pure black.",
+      "alvos": [
+        {
+          "caminho": "surfaces\\0zig\\tg\\tg_2.tga",
+          "largura": 280,
+          "altura": 89,
+          "alpha": true,
+          "formato": "tga",
+          "ajuste": "janela",
+          "regiao": [
+            84,
+            34,
+            222,
+            62
+          ],
+          "recorte": [
+            0.1,
+            0.35,
+            0.9,
+            0.59
+          ],
+          "fundo_preto": true
+        }
+      ],
+      "variantes": [
+        {
+          "id": "oni",
+          "prompt": "Extreme horizontal close-up of the eye band of a red and black Japanese oni hannya mask: furrowed brows, fierce glowing red eyes, hints of the horns' base at the edges. Wide horizontal composition: everything important sits in one thin horizontal band across the vertical middle of the image (about a fifth of its height), from 10% to 90% of the width; everything above and below the band is pure black."
+        },
+        {
+          "id": "dragao",
+          "prompt": "Extreme horizontal close-up of a single huge glowing red dragon eye with a slit pupil, surrounded by black scales, the eye centered and stretched wide. Wide horizontal composition: everything important sits in one thin horizontal band across the vertical middle of the image (about a fifth of its height), from 10% to 90% of the width; everything above and below the band is pure black."
+        },
+        {
+          "id": "kitsune",
+          "prompt": "Extreme horizontal close-up of the eye band of a white and red Japanese kitsune fox mask: narrow slanted eye holes with glowing red eyes behind them, red markings on the white mask. Wide horizontal composition: everything important sits in one thin horizontal band across the vertical middle of the image (about a fifth of its height), from 10% to 90% of the width; everything above and below the band is pure black."
+        },
+        {
+          "id": "yakuza",
+          "prompt": "The single word YAKUZA written in bold red Japanese-style brush calligraphy Latin capital letters, spelled exactly Y-A-K-U-Z-A, centered, on a pure black background, with a few small red ink splatters. Exactly this word, no other text, no kanji. Wide horizontal composition: everything important sits in one thin horizontal band across the vertical middle of the image (about a fifth of its height), from 10% to 90% of the width; everything above and below the band is pure black."
+        },
+        {
+          "id": "katana",
+          "prompt": "A single katana lying perfectly horizontal across the image: long polished steel blade with a red reflection along its edge, an ornate black and gold round guard (tsuba) and a black-wrapped handle with red diamond pattern. No hands, no people, no eyes, no faces. Wide horizontal composition: everything important sits in one thin horizontal band across the vertical middle of the image (about a fifth of its height), from 10% to 90% of the width; everything above and below the band is pure black."
+        },
+        {
+          "id": "serpente",
+          "prompt": "The long scaled body of a black and red Japanese dragon winding horizontally across the image like a wave, only the body and a few claws visible, the head out of frame. No eyes, no face. Wide horizontal composition: everything important sits in one thin horizontal band across the vertical middle of the image (about a fifth of its height), from 10% to 90% of the width; everything above and below the band is pure black."
+        }
+      ]
+    }
+  ],
+  "nomes": {
+    "original": "Original",
+    "tinta": "Tinta",
+    "sombra": "Sombra",
+    "torii": "Torii",
+    "katanas": "Katanas",
+    "dragao": "Dragão",
+    "nenhuma": "Nenhuma",
+    "yakuza": "YAKUZA",
+    "serpente": "Dragão serpenteando",
+    "chama": "Chama",
+    "sakura": "Sakura"
+  },
+  "aprovadas": {
+    "equipe_fundo": {
+      "tinta": {
+        "slot": "equipe_fundo_clean",
+        "versao": 2,
+        "sha256": "d43dfad17f283f054b0da4d06d87ee2d500b83e042ac8dae09e43e347c06bede"
+      },
+      "sombra": {
+        "slot": "equipe_fundo_clean",
+        "versao": 4,
+        "sha256": "3fd04f70e3e0d6905f1572a20fae21414fc9684495534f52c57d2020f4ae22ce",
+        "niveis": [
+          4,
+          75,
+          0.9
+        ]
+      }
+    },
+    "inventario": {
+      "tinta": {
+        "slot": "inventario_clean",
+        "versao": 2,
+        "sha256": "039a26c252abd90d899f1b5217e11504135958290d07184155a6f8534dad0d61"
+      },
+      "sombra": {
+        "slot": "inventario_clean",
+        "versao": 7,
+        "sha256": "82becef793f71f3fdbe02eb4eab996d8cd8a8bb153436faa0227efbf8eba625b",
+        "niveis": [
+          0,
+          300,
+          1.1
+        ],
+        "afastar": [
+          1.6,
+          0.53,
+          0.375
+        ]
+      }
+    },
+    "personagem": {
+      "tinta": {
+        "slot": "personagem_clean",
+        "versao": 2,
+        "sha256": "f30e00519dbd8a791dac2375eac308057c0ef0d76d9061ebd603b157cc388651"
+      },
+      "sombra": {
+        "slot": "personagem_clean",
+        "versao": 3,
+        "sha256": "b81a410231f870853799cc450409a58f1b9dc77639d6ade11eefae248684b8dc",
+        "niveis": [
+          4,
+          75,
+          0.9
+        ]
+      }
+    },
+    "habilidades": {
+      "tinta": {
+        "slot": "habilidades_clean",
+        "versao": 2,
+        "sha256": "acd52ec843773352ffd9382ddf92902e5fd448b7d85f524434a370120b144b50"
+      },
+      "sombra": {
+        "slot": "habilidades_clean",
+        "versao": 4,
+        "sha256": "098bdf2ae28a997ab9684d41ff4e5d9d9b729a4099aeedd5c10775ceb1ef5233",
+        "niveis": [
+          4,
+          140,
+          0.95
+        ]
+      }
+    },
+    "grupo_mascote": {
+      "katanas": {
+        "slot": "grupo_nova",
+        "versao": 1,
+        "sha256": "4fc2f3becd478f23f63330fb3e7a1469d59458771f435f8e09115c356704ba35"
+      },
+      "dragao": {
+        "slot": "grupo_nova",
+        "versao": 4,
+        "sha256": "d5a0afe72ae6db1cea3034dadae2d1a456a3f15b00ee931e1e49d9d729c8d230"
+      }
+    },
+    "quadro_alvo": {
+      "yakuza": {
+        "slot": "status_nova",
+        "versao": 4,
+        "sha256": "9166b9aec1b53d07020238b5cd58b09f5cb19f1318bc4221d50589ba9373b2e5",
+        "afastar": [
+          1.5,
+          0.5
+        ]
+      },
+      "serpente": {
+        "slot": "status_nova",
+        "versao": 6,
+        "sha256": "b219f5867d4450fc6e256f51badb7de289925ed2cda17bcc77ebf9b690473d7c"
+      }
+    },
+    "icone_chi": {
+      "chama": {
+        "slot": "icone_chi",
+        "versao": 3,
+        "sha256": "c612503069e8bbee539105e1fd12f3bb6e24dc47677ff0adcbd9e29b86e513bd"
+      },
+      "sakura": {
+        "slot": "icone_chi",
+        "versao": 5,
+        "sha256": "7a981aff65ea4cbfbef8c5ddca98080fe21dfb5a3bf3ff3585c6173e446d8f0d"
+      }
+    },
+    "cla": {
+      "tinta": {
+        "slot": "cla_clean",
+        "versao": 1,
+        "sha256": "de9a6741b6c2d175d9a79176eaac243d4d7a546b1fd004dcafeec9c80d322a83"
+      },
+      "sombra": {
+        "slot": "cla_clean",
+        "versao": 12,
+        "sha256": "6b6417db721f8e28571f870fb1f420b090cbc56ace14ec17b20dbf370bb730bf",
+        "niveis": [
+          4,
+          140,
+          0.95
+        ],
+        "previa_brilho": 0.6
+      }
+    }
+  }
+}

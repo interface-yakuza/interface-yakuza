@@ -1,0 +1,3272 @@
+MOXTVersion: 103
+IsAngelica3: 0
+DedaultScale: 1.000000
+PlaySpeed: 0.400000
+DefaultAlpha: 1.000000
+Raytrace: 0
+FaceToViewer: 0
+FadeByDist: 0
+FadeStart: 0.000000
+FadeEnd: 0.000000
+Vec: -4.875000, 0.100000, -4.875000
+Vec: 4.875000, 0.100000, 4.875000
+UseAABB: 1
+AccurateAABB: 0
+ShakeCam: 0
+ShakeDamp: 0
+NoChangeDir: 0
+2DRender: 0
+2DBackLayer: 0
+PhysExist: 0
+GFXELEMENTCOUNT: 1
+GFXELEMENTID: 210
+Name: Unnamed1
+SrcBlend: 5
+DestBlend: 2
+RepeatCount: 1
+RepeatDelay: 0
+TexFile: yakuza_alcance\anel_fino.tga
+BindEle: 
+ZEnable: 1
+MatchGrnd: 1
+GroundHeight: 1
+TexRow: 1
+TexCol: 1
+TexInterval: 50
+Priority: 1
+IsDummy: 0
+DummyEle: 
+Warp: 0
+TileMode: 0
+TexSpeed: 0.000000
+TexSpeed: 0.000000
+UReverse: 0
+VReverse: 0
+UVExchg: 0
+RenderLayer: 0
+NoDownSample: 1
+ResetLoopEnd: 1
+TexAnimMaxTime: 0
+PSFileVersion: 1
+ShaderFile: 
+ShaderTex: 
+PSConstCount: 0
+CanDoFadeOut: 1
+wNumber: 40
+hNumber: 40
+-4.875000 4.875000 0.000000
+dwColor: ffffffff
+-4.625000 4.875000 0.000000
+dwColor: ffffffff
+-4.375000 4.875000 0.000000
+dwColor: ffffffff
+-4.125000 4.875000 0.000000
+dwColor: ffffffff
+-3.875000 4.875000 0.000000
+dwColor: ffffffff
+-3.625000 4.875000 0.000000
+dwColor: ffffffff
+-3.375000 4.875000 0.000000
+dwColor: ffffffff
+-3.125000 4.875000 0.000000
+dwColor: ffffffff
+-2.875000 4.875000 0.000000
+dwColor: ffffffff
+-2.625000 4.875000 0.000000
+dwColor: ffffffff
+-2.375000 4.875000 0.000000
+dwColor: ffffffff
+-2.125000 4.875000 0.000000
+dwColor: ffffffff
+-1.875000 4.875000 0.000000
+dwColor: ffffffff
+-1.625000 4.875000 0.000000
+dwColor: ffffffff
+-1.375000 4.875000 0.000000
+dwColor: ffffffff
+-1.125000 4.875000 0.000000
+dwColor: ffffffff
+-0.875000 4.875000 0.000000
+dwColor: ffffffff
+-0.625000 4.875000 0.000000
+dwColor: ffffffff
+-0.375000 4.875000 0.000000
+dwColor: ffffffff
+-0.125000 4.875000 0.000000
+dwColor: ffffffff
+0.125000 4.875000 0.000000
+dwColor: ffffffff
+0.375000 4.875000 0.000000
+dwColor: ffffffff
+0.625000 4.875000 0.000000
+dwColor: ffffffff
+0.875000 4.875000 0.000000
+dwColor: ffffffff
+1.125000 4.875000 0.000000
+dwColor: ffffffff
+1.375000 4.875000 0.000000
+dwColor: ffffffff
+1.625000 4.875000 0.000000
+dwColor: ffffffff
+1.875000 4.875000 0.000000
+dwColor: ffffffff
+2.125000 4.875000 0.000000
+dwColor: ffffffff
+2.375000 4.875000 0.000000
+dwColor: ffffffff
+2.625000 4.875000 0.000000
+dwColor: ffffffff
+2.875000 4.875000 0.000000
+dwColor: ffffffff
+3.125000 4.875000 0.000000
+dwColor: ffffffff
+3.375000 4.875000 0.000000
+dwColor: ffffffff
+3.625000 4.875000 0.000000
+dwColor: ffffffff
+3.875000 4.875000 0.000000
+dwColor: ffffffff
+4.125000 4.875000 0.000000
+dwColor: ffffffff
+4.375000 4.875000 0.000000
+dwColor: ffffffff
+4.625000 4.875000 0.000000
+dwColor: ffffffff
+4.875000 4.875000 0.000000
+dwColor: ffffffff
+-4.875000 4.625000 0.000000
+dwColor: ffffffff
+-4.625000 4.625000 0.000000
+dwColor: ffffffff
+-4.375000 4.625000 0.000000
+dwColor: ffffffff
+-4.125000 4.625000 0.000000
+dwColor: ffffffff
+-3.875000 4.625000 0.000000
+dwColor: ffffffff
+-3.625000 4.625000 0.000000
+dwColor: ffffffff
+-3.375000 4.625000 0.000000
+dwColor: ffffffff
+-3.125000 4.625000 0.000000
+dwColor: ffffffff
+-2.875000 4.625000 0.000000
+dwColor: ffffffff
+-2.625000 4.625000 0.000000
+dwColor: ffffffff
+-2.375000 4.625000 0.000000
+dwColor: ffffffff
+-2.125000 4.625000 0.000000
+dwColor: ffffffff
+-1.875000 4.625000 0.000000
+dwColor: ffffffff
+-1.625000 4.625000 0.000000
+dwColor: ffffffff
+-1.375000 4.625000 0.000000
+dwColor: ffffffff
+-1.125000 4.625000 0.000000
+dwColor: ffffffff
+-0.875000 4.625000 0.000000
+dwColor: ffffffff
+-0.625000 4.625000 0.000000
+dwColor: ffffffff
+-0.375000 4.625000 0.000000
+dwColor: ffffffff
+-0.125000 4.625000 0.000000
+dwColor: ffffffff
+0.125000 4.625000 0.000000
+dwColor: ffffffff
+0.375000 4.625000 0.000000
+dwColor: ffffffff
+0.625000 4.625000 0.000000
+dwColor: ffffffff
+0.875000 4.625000 0.000000
+dwColor: ffffffff
+1.125000 4.625000 0.000000
+dwColor: ffffffff
+1.375000 4.625000 0.000000
+dwColor: ffffffff
+1.625000 4.625000 0.000000
+dwColor: ffffffff
+1.875000 4.625000 0.000000
+dwColor: ffffffff
+2.125000 4.625000 0.000000
+dwColor: ffffffff
+2.375000 4.625000 0.000000
+dwColor: ffffffff
+2.625000 4.625000 0.000000
+dwColor: ffffffff
+2.875000 4.625000 0.000000
+dwColor: ffffffff
+3.125000 4.625000 0.000000
+dwColor: ffffffff
+3.375000 4.625000 0.000000
+dwColor: ffffffff
+3.625000 4.625000 0.000000
+dwColor: ffffffff
+3.875000 4.625000 0.000000
+dwColor: ffffffff
+4.125000 4.625000 0.000000
+dwColor: ffffffff
+4.375000 4.625000 0.000000
+dwColor: ffffffff
+4.625000 4.625000 0.000000
+dwColor: ffffffff
+4.875000 4.625000 0.000000
+dwColor: ffffffff
+-4.875000 4.375000 0.000000
+dwColor: ffffffff
+-4.625000 4.375000 0.000000
+dwColor: ffffffff
+-4.375000 4.375000 0.000000
+dwColor: ffffffff
+-4.125000 4.375000 0.000000
+dwColor: ffffffff
+-3.875000 4.375000 0.000000
+dwColor: ffffffff
+-3.625000 4.375000 0.000000
+dwColor: ffffffff
+-3.375000 4.375000 0.000000
+dwColor: ffffffff
+-3.125000 4.375000 0.000000
+dwColor: ffffffff
+-2.875000 4.375000 0.000000
+dwColor: ffffffff
+-2.625000 4.375000 0.000000
+dwColor: ffffffff
+-2.375000 4.375000 0.000000
+dwColor: ffffffff
+-2.125000 4.375000 0.000000
+dwColor: ffffffff
+-1.875000 4.375000 0.000000
+dwColor: ffffffff
+-1.625000 4.375000 0.000000
+dwColor: ffffffff
+-1.375000 4.375000 0.000000
+dwColor: ffffffff
+-1.125000 4.375000 0.000000
+dwColor: ffffffff
+-0.875000 4.375000 0.000000
+dwColor: ffffffff
+-0.625000 4.375000 0.000000
+dwColor: ffffffff
+-0.375000 4.375000 0.000000
+dwColor: ffffffff
+-0.125000 4.375000 0.000000
+dwColor: ffffffff
+0.125000 4.375000 0.000000
+dwColor: ffffffff
+0.375000 4.375000 0.000000
+dwColor: ffffffff
+0.625000 4.375000 0.000000
+dwColor: ffffffff
+0.875000 4.375000 0.000000
+dwColor: ffffffff
+1.125000 4.375000 0.000000
+dwColor: ffffffff
+1.375000 4.375000 0.000000
+dwColor: ffffffff
+1.625000 4.375000 0.000000
+dwColor: ffffffff
+1.875000 4.375000 0.000000
+dwColor: ffffffff
+2.125000 4.375000 0.000000
+dwColor: ffffffff
+2.375000 4.375000 0.000000
+dwColor: ffffffff
+2.625000 4.375000 0.000000
+dwColor: ffffffff
+2.875000 4.375000 0.000000
+dwColor: ffffffff
+3.125000 4.375000 0.000000
+dwColor: ffffffff
+3.375000 4.375000 0.000000
+dwColor: ffffffff
+3.625000 4.375000 0.000000
+dwColor: ffffffff
+3.875000 4.375000 0.000000
+dwColor: ffffffff
+4.125000 4.375000 0.000000
+dwColor: ffffffff
+4.375000 4.375000 0.000000
+dwColor: ffffffff
+4.625000 4.375000 0.000000
+dwColor: ffffffff
+4.875000 4.375000 0.000000
+dwColor: ffffffff
+-4.875000 4.125000 0.000000
+dwColor: ffffffff
+-4.625000 4.125000 0.000000
+dwColor: ffffffff
+-4.375000 4.125000 0.000000
+dwColor: ffffffff
+-4.125000 4.125000 0.000000
+dwColor: ffffffff
+-3.875000 4.125000 0.000000
+dwColor: ffffffff
+-3.625000 4.125000 0.000000
+dwColor: ffffffff
+-3.375000 4.125000 0.000000
+dwColor: ffffffff
+-3.125000 4.125000 0.000000
+dwColor: ffffffff
+-2.875000 4.125000 0.000000
+dwColor: ffffffff
+-2.625000 4.125000 0.000000
+dwColor: ffffffff
+-2.375000 4.125000 0.000000
+dwColor: ffffffff
+-2.125000 4.125000 0.000000
+dwColor: ffffffff
+-1.875000 4.125000 0.000000
+dwColor: ffffffff
+-1.625000 4.125000 0.000000
+dwColor: ffffffff
+-1.375000 4.125000 0.000000
+dwColor: ffffffff
+-1.125000 4.125000 0.000000
+dwColor: ffffffff
+-0.875000 4.125000 0.000000
+dwColor: ffffffff
+-0.625000 4.125000 0.000000
+dwColor: ffffffff
+-0.375000 4.125000 0.000000
+dwColor: ffffffff
+-0.125000 4.125000 0.000000
+dwColor: ffffffff
+0.125000 4.125000 0.000000
+dwColor: ffffffff
+0.375000 4.125000 0.000000
+dwColor: ffffffff
+0.625000 4.125000 0.000000
+dwColor: ffffffff
+0.875000 4.125000 0.000000
+dwColor: ffffffff
+1.125000 4.125000 0.000000
+dwColor: ffffffff
+1.375000 4.125000 0.000000
+dwColor: ffffffff
+1.625000 4.125000 0.000000
+dwColor: ffffffff
+1.875000 4.125000 0.000000
+dwColor: ffffffff
+2.125000 4.125000 0.000000
+dwColor: ffffffff
+2.375000 4.125000 0.000000
+dwColor: ffffffff
+2.625000 4.125000 0.000000
+dwColor: ffffffff
+2.875000 4.125000 0.000000
+dwColor: ffffffff
+3.125000 4.125000 0.000000
+dwColor: ffffffff
+3.375000 4.125000 0.000000
+dwColor: ffffffff
+3.625000 4.125000 0.000000
+dwColor: ffffffff
+3.875000 4.125000 0.000000
+dwColor: ffffffff
+4.125000 4.125000 0.000000
+dwColor: ffffffff
+4.375000 4.125000 0.000000
+dwColor: ffffffff
+4.625000 4.125000 0.000000
+dwColor: ffffffff
+4.875000 4.125000 0.000000
+dwColor: ffffffff
+-4.875000 3.875000 0.000000
+dwColor: ffffffff
+-4.625000 3.875000 0.000000
+dwColor: ffffffff
+-4.375000 3.875000 0.000000
+dwColor: ffffffff
+-4.125000 3.875000 0.000000
+dwColor: ffffffff
+-3.875000 3.875000 0.000000
+dwColor: ffffffff
+-3.625000 3.875000 0.000000
+dwColor: ffffffff
+-3.375000 3.875000 0.000000
+dwColor: ffffffff
+-3.125000 3.875000 0.000000
+dwColor: ffffffff
+-2.875000 3.875000 0.000000
+dwColor: ffffffff
+-2.625000 3.875000 0.000000
+dwColor: ffffffff
+-2.375000 3.875000 0.000000
+dwColor: ffffffff
+-2.125000 3.875000 0.000000
+dwColor: ffffffff
+-1.875000 3.875000 0.000000
+dwColor: ffffffff
+-1.625000 3.875000 0.000000
+dwColor: ffffffff
+-1.375000 3.875000 0.000000
+dwColor: ffffffff
+-1.125000 3.875000 0.000000
+dwColor: ffffffff
+-0.875000 3.875000 0.000000
+dwColor: ffffffff
+-0.625000 3.875000 0.000000
+dwColor: ffffffff
+-0.375000 3.875000 0.000000
+dwColor: ffffffff
+-0.125000 3.875000 0.000000
+dwColor: ffffffff
+0.125000 3.875000 0.000000
+dwColor: ffffffff
+0.375000 3.875000 0.000000
+dwColor: ffffffff
+0.625000 3.875000 0.000000
+dwColor: ffffffff
+0.875000 3.875000 0.000000
+dwColor: ffffffff
+1.125000 3.875000 0.000000
+dwColor: ffffffff
+1.375000 3.875000 0.000000
+dwColor: ffffffff
+1.625000 3.875000 0.000000
+dwColor: ffffffff
+1.875000 3.875000 0.000000
+dwColor: ffffffff
+2.125000 3.875000 0.000000
+dwColor: ffffffff
+2.375000 3.875000 0.000000
+dwColor: ffffffff
+2.625000 3.875000 0.000000
+dwColor: ffffffff
+2.875000 3.875000 0.000000
+dwColor: ffffffff
+3.125000 3.875000 0.000000
+dwColor: ffffffff
+3.375000 3.875000 0.000000
+dwColor: ffffffff
+3.625000 3.875000 0.000000
+dwColor: ffffffff
+3.875000 3.875000 0.000000
+dwColor: ffffffff
+4.125000 3.875000 0.000000
+dwColor: ffffffff
+4.375000 3.875000 0.000000
+dwColor: ffffffff
+4.625000 3.875000 0.000000
+dwColor: ffffffff
+4.875000 3.875000 0.000000
+dwColor: ffffffff
+-4.875000 3.625000 0.000000
+dwColor: ffffffff
+-4.625000 3.625000 0.000000
+dwColor: ffffffff
+-4.375000 3.625000 0.000000
+dwColor: ffffffff
+-4.125000 3.625000 0.000000
+dwColor: ffffffff
+-3.875000 3.625000 0.000000
+dwColor: ffffffff
+-3.625000 3.625000 0.000000
+dwColor: ffffffff
+-3.375000 3.625000 0.000000
+dwColor: ffffffff
+-3.125000 3.625000 0.000000
+dwColor: ffffffff
+-2.875000 3.625000 0.000000
+dwColor: ffffffff
+-2.625000 3.625000 0.000000
+dwColor: ffffffff
+-2.375000 3.625000 0.000000
+dwColor: ffffffff
+-2.125000 3.625000 0.000000
+dwColor: ffffffff
+-1.875000 3.625000 0.000000
+dwColor: ffffffff
+-1.625000 3.625000 0.000000
+dwColor: ffffffff
+-1.375000 3.625000 0.000000
+dwColor: ffffffff
+-1.125000 3.625000 0.000000
+dwColor: ffffffff
+-0.875000 3.625000 0.000000
+dwColor: ffffffff
+-0.625000 3.625000 0.000000
+dwColor: ffffffff
+-0.375000 3.625000 0.000000
+dwColor: ffffffff
+-0.125000 3.625000 0.000000
+dwColor: ffffffff
+0.125000 3.625000 0.000000
+dwColor: ffffffff
+0.375000 3.625000 0.000000
+dwColor: ffffffff
+0.625000 3.625000 0.000000
+dwColor: ffffffff
+0.875000 3.625000 0.000000
+dwColor: ffffffff
+1.125000 3.625000 0.000000
+dwColor: ffffffff
+1.375000 3.625000 0.000000
+dwColor: ffffffff
+1.625000 3.625000 0.000000
+dwColor: ffffffff
+1.875000 3.625000 0.000000
+dwColor: ffffffff
+2.125000 3.625000 0.000000
+dwColor: ffffffff
+2.375000 3.625000 0.000000
+dwColor: ffffffff
+2.625000 3.625000 0.000000
+dwColor: ffffffff
+2.875000 3.625000 0.000000
+dwColor: ffffffff
+3.125000 3.625000 0.000000
+dwColor: ffffffff
+3.375000 3.625000 0.000000
+dwColor: ffffffff
+3.625000 3.625000 0.000000
+dwColor: ffffffff
+3.875000 3.625000 0.000000
+dwColor: ffffffff
+4.125000 3.625000 0.000000
+dwColor: ffffffff
+4.375000 3.625000 0.000000
+dwColor: ffffffff
+4.625000 3.625000 0.000000
+dwColor: ffffffff
+4.875000 3.625000 0.000000
+dwColor: ffffffff
+-4.875000 3.375000 0.000000
+dwColor: ffffffff
+-4.625000 3.375000 0.000000
+dwColor: ffffffff
+-4.375000 3.375000 0.000000
+dwColor: ffffffff
+-4.125000 3.375000 0.000000
+dwColor: ffffffff
+-3.875000 3.375000 0.000000
+dwColor: ffffffff
+-3.625000 3.375000 0.000000
+dwColor: ffffffff
+-3.375000 3.375000 0.000000
+dwColor: ffffffff
+-3.125000 3.375000 0.000000
+dwColor: ffffffff
+-2.875000 3.375000 0.000000
+dwColor: ffffffff
+-2.625000 3.375000 0.000000
+dwColor: ffffffff
+-2.375000 3.375000 0.000000
+dwColor: ffffffff
+-2.125000 3.375000 0.000000
+dwColor: ffffffff
+-1.875000 3.375000 0.000000
+dwColor: ffffffff
+-1.625000 3.375000 0.000000
+dwColor: ffffffff
+-1.375000 3.375000 0.000000
+dwColor: ffffffff
+-1.125000 3.375000 0.000000
+dwColor: ffffffff
+-0.875000 3.375000 0.000000
+dwColor: ffffffff
+-0.625000 3.375000 0.000000
+dwColor: ffffffff
+-0.375000 3.375000 0.000000
+dwColor: ffffffff
+-0.125000 3.375000 0.000000
+dwColor: ffffffff
+0.125000 3.375000 0.000000
+dwColor: ffffffff
+0.375000 3.375000 0.000000
+dwColor: ffffffff
+0.625000 3.375000 0.000000
+dwColor: ffffffff
+0.875000 3.375000 0.000000
+dwColor: ffffffff
+1.125000 3.375000 0.000000
+dwColor: ffffffff
+1.375000 3.375000 0.000000
+dwColor: ffffffff
+1.625000 3.375000 0.000000
+dwColor: ffffffff
+1.875000 3.375000 0.000000
+dwColor: ffffffff
+2.125000 3.375000 0.000000
+dwColor: ffffffff
+2.375000 3.375000 0.000000
+dwColor: ffffffff
+2.625000 3.375000 0.000000
+dwColor: ffffffff
+2.875000 3.375000 0.000000
+dwColor: ffffffff
+3.125000 3.375000 0.000000
+dwColor: ffffffff
+3.375000 3.375000 0.000000
+dwColor: ffffffff
+3.625000 3.375000 0.000000
+dwColor: ffffffff
+3.875000 3.375000 0.000000
+dwColor: ffffffff
+4.125000 3.375000 0.000000
+dwColor: ffffffff
+4.375000 3.375000 0.000000
+dwColor: ffffffff
+4.625000 3.375000 0.000000
+dwColor: ffffffff
+4.875000 3.375000 0.000000
+dwColor: ffffffff
+-4.875000 3.125000 0.000000
+dwColor: ffffffff
+-4.625000 3.125000 0.000000
+dwColor: ffffffff
+-4.375000 3.125000 0.000000
+dwColor: ffffffff
+-4.125000 3.125000 0.000000
+dwColor: ffffffff
+-3.875000 3.125000 0.000000
+dwColor: ffffffff
+-3.625000 3.125000 0.000000
+dwColor: ffffffff
+-3.375000 3.125000 0.000000
+dwColor: ffffffff
+-3.125000 3.125000 0.000000
+dwColor: ffffffff
+-2.875000 3.125000 0.000000
+dwColor: ffffffff
+-2.625000 3.125000 0.000000
+dwColor: ffffffff
+-2.375000 3.125000 0.000000
+dwColor: ffffffff
+-2.125000 3.125000 0.000000
+dwColor: ffffffff
+-1.875000 3.125000 0.000000
+dwColor: ffffffff
+-1.625000 3.125000 0.000000
+dwColor: ffffffff
+-1.375000 3.125000 0.000000
+dwColor: ffffffff
+-1.125000 3.125000 0.000000
+dwColor: ffffffff
+-0.875000 3.125000 0.000000
+dwColor: ffffffff
+-0.625000 3.125000 0.000000
+dwColor: ffffffff
+-0.375000 3.125000 0.000000
+dwColor: ffffffff
+-0.125000 3.125000 0.000000
+dwColor: ffffffff
+0.125000 3.125000 0.000000
+dwColor: ffffffff
+0.375000 3.125000 0.000000
+dwColor: ffffffff
+0.625000 3.125000 0.000000
+dwColor: ffffffff
+0.875000 3.125000 0.000000
+dwColor: ffffffff
+1.125000 3.125000 0.000000
+dwColor: ffffffff
+1.375000 3.125000 0.000000
+dwColor: ffffffff
+1.625000 3.125000 0.000000
+dwColor: ffffffff
+1.875000 3.125000 0.000000
+dwColor: ffffffff
+2.125000 3.125000 0.000000
+dwColor: ffffffff
+2.375000 3.125000 0.000000
+dwColor: ffffffff
+2.625000 3.125000 0.000000
+dwColor: ffffffff
+2.875000 3.125000 0.000000
+dwColor: ffffffff
+3.125000 3.125000 0.000000
+dwColor: ffffffff
+3.375000 3.125000 0.000000
+dwColor: ffffffff
+3.625000 3.125000 0.000000
+dwColor: ffffffff
+3.875000 3.125000 0.000000
+dwColor: ffffffff
+4.125000 3.125000 0.000000
+dwColor: ffffffff
+4.375000 3.125000 0.000000
+dwColor: ffffffff
+4.625000 3.125000 0.000000
+dwColor: ffffffff
+4.875000 3.125000 0.000000
+dwColor: ffffffff
+-4.875000 2.875000 0.000000
+dwColor: ffffffff
+-4.625000 2.875000 0.000000
+dwColor: ffffffff
+-4.375000 2.875000 0.000000
+dwColor: ffffffff
+-4.125000 2.875000 0.000000
+dwColor: ffffffff
+-3.875000 2.875000 0.000000
+dwColor: ffffffff
+-3.625000 2.875000 0.000000
+dwColor: ffffffff
+-3.375000 2.875000 0.000000
+dwColor: ffffffff
+-3.125000 2.875000 0.000000
+dwColor: ffffffff
+-2.875000 2.875000 0.000000
+dwColor: ffffffff
+-2.625000 2.875000 0.000000
+dwColor: ffffffff
+-2.375000 2.875000 0.000000
+dwColor: ffffffff
+-2.125000 2.875000 0.000000
+dwColor: ffffffff
+-1.875000 2.875000 0.000000
+dwColor: ffffffff
+-1.625000 2.875000 0.000000
+dwColor: ffffffff
+-1.375000 2.875000 0.000000
+dwColor: ffffffff
+-1.125000 2.875000 0.000000
+dwColor: ffffffff
+-0.875000 2.875000 0.000000
+dwColor: ffffffff
+-0.625000 2.875000 0.000000
+dwColor: ffffffff
+-0.375000 2.875000 0.000000
+dwColor: ffffffff
+-0.125000 2.875000 0.000000
+dwColor: ffffffff
+0.125000 2.875000 0.000000
+dwColor: ffffffff
+0.375000 2.875000 0.000000
+dwColor: ffffffff
+0.625000 2.875000 0.000000
+dwColor: ffffffff
+0.875000 2.875000 0.000000
+dwColor: ffffffff
+1.125000 2.875000 0.000000
+dwColor: ffffffff
+1.375000 2.875000 0.000000
+dwColor: ffffffff
+1.625000 2.875000 0.000000
+dwColor: ffffffff
+1.875000 2.875000 0.000000
+dwColor: ffffffff
+2.125000 2.875000 0.000000
+dwColor: ffffffff
+2.375000 2.875000 0.000000
+dwColor: ffffffff
+2.625000 2.875000 0.000000
+dwColor: ffffffff
+2.875000 2.875000 0.000000
+dwColor: ffffffff
+3.125000 2.875000 0.000000
+dwColor: ffffffff
+3.375000 2.875000 0.000000
+dwColor: ffffffff
+3.625000 2.875000 0.000000
+dwColor: ffffffff
+3.875000 2.875000 0.000000
+dwColor: ffffffff
+4.125000 2.875000 0.000000
+dwColor: ffffffff
+4.375000 2.875000 0.000000
+dwColor: ffffffff
+4.625000 2.875000 0.000000
+dwColor: ffffffff
+4.875000 2.875000 0.000000
+dwColor: ffffffff
+-4.875000 2.625000 0.000000
+dwColor: ffffffff
+-4.625000 2.625000 0.000000
+dwColor: ffffffff
+-4.375000 2.625000 0.000000
+dwColor: ffffffff
+-4.125000 2.625000 0.000000
+dwColor: ffffffff
+-3.875000 2.625000 0.000000
+dwColor: ffffffff
+-3.625000 2.625000 0.000000
+dwColor: ffffffff
+-3.375000 2.625000 0.000000
+dwColor: ffffffff
+-3.125000 2.625000 0.000000
+dwColor: ffffffff
+-2.875000 2.625000 0.000000
+dwColor: ffffffff
+-2.625000 2.625000 0.000000
+dwColor: ffffffff
+-2.375000 2.625000 0.000000
+dwColor: ffffffff
+-2.125000 2.625000 0.000000
+dwColor: ffffffff
+-1.875000 2.625000 0.000000
+dwColor: ffffffff
+-1.625000 2.625000 0.000000
+dwColor: ffffffff
+-1.375000 2.625000 0.000000
+dwColor: ffffffff
+-1.125000 2.625000 0.000000
+dwColor: ffffffff
+-0.875000 2.625000 0.000000
+dwColor: ffffffff
+-0.625000 2.625000 0.000000
+dwColor: ffffffff
+-0.375000 2.625000 0.000000
+dwColor: ffffffff
+-0.125000 2.625000 0.000000
+dwColor: ffffffff
+0.125000 2.625000 0.000000
+dwColor: ffffffff
+0.375000 2.625000 0.000000
+dwColor: ffffffff
+0.625000 2.625000 0.000000
+dwColor: ffffffff
+0.875000 2.625000 0.000000
+dwColor: ffffffff
+1.125000 2.625000 0.000000
+dwColor: ffffffff
+1.375000 2.625000 0.000000
+dwColor: ffffffff
+1.625000 2.625000 0.000000
+dwColor: ffffffff
+1.875000 2.625000 0.000000
+dwColor: ffffffff
+2.125000 2.625000 0.000000
+dwColor: ffffffff
+2.375000 2.625000 0.000000
+dwColor: ffffffff
+2.625000 2.625000 0.000000
+dwColor: ffffffff
+2.875000 2.625000 0.000000
+dwColor: ffffffff
+3.125000 2.625000 0.000000
+dwColor: ffffffff
+3.375000 2.625000 0.000000
+dwColor: ffffffff
+3.625000 2.625000 0.000000
+dwColor: ffffffff
+3.875000 2.625000 0.000000
+dwColor: ffffffff
+4.125000 2.625000 0.000000
+dwColor: ffffffff
+4.375000 2.625000 0.000000
+dwColor: ffffffff
+4.625000 2.625000 0.000000
+dwColor: ffffffff
+4.875000 2.625000 0.000000
+dwColor: ffffffff
+-4.875000 2.375000 0.000000
+dwColor: ffffffff
+-4.625000 2.375000 0.000000
+dwColor: ffffffff
+-4.375000 2.375000 0.000000
+dwColor: ffffffff
+-4.125000 2.375000 0.000000
+dwColor: ffffffff
+-3.875000 2.375000 0.000000
+dwColor: ffffffff
+-3.625000 2.375000 0.000000
+dwColor: ffffffff
+-3.375000 2.375000 0.000000
+dwColor: ffffffff
+-3.125000 2.375000 0.000000
+dwColor: ffffffff
+-2.875000 2.375000 0.000000
+dwColor: ffffffff
+-2.625000 2.375000 0.000000
+dwColor: ffffffff
+-2.375000 2.375000 0.000000
+dwColor: ffffffff
+-2.125000 2.375000 0.000000
+dwColor: ffffffff
+-1.875000 2.375000 0.000000
+dwColor: ffffffff
+-1.625000 2.375000 0.000000
+dwColor: ffffffff
+-1.375000 2.375000 0.000000
+dwColor: ffffffff
+-1.125000 2.375000 0.000000
+dwColor: ffffffff
+-0.875000 2.375000 0.000000
+dwColor: ffffffff
+-0.625000 2.375000 0.000000
+dwColor: ffffffff
+-0.375000 2.375000 0.000000
+dwColor: ffffffff
+-0.125000 2.375000 0.000000
+dwColor: ffffffff
+0.125000 2.375000 0.000000
+dwColor: ffffffff
+0.375000 2.375000 0.000000
+dwColor: ffffffff
+0.625000 2.375000 0.000000
+dwColor: ffffffff
+0.875000 2.375000 0.000000
+dwColor: ffffffff
+1.125000 2.375000 0.000000
+dwColor: ffffffff
+1.375000 2.375000 0.000000
+dwColor: ffffffff
+1.625000 2.375000 0.000000
+dwColor: ffffffff
+1.875000 2.375000 0.000000
+dwColor: ffffffff
+2.125000 2.375000 0.000000
+dwColor: ffffffff
+2.375000 2.375000 0.000000
+dwColor: ffffffff
+2.625000 2.375000 0.000000
+dwColor: ffffffff
+2.875000 2.375000 0.000000
+dwColor: ffffffff
+3.125000 2.375000 0.000000
+dwColor: ffffffff
+3.375000 2.375000 0.000000
+dwColor: ffffffff
+3.625000 2.375000 0.000000
+dwColor: ffffffff
+3.875000 2.375000 0.000000
+dwColor: ffffffff
+4.125000 2.375000 0.000000
+dwColor: ffffffff
+4.375000 2.375000 0.000000
+dwColor: ffffffff
+4.625000 2.375000 0.000000
+dwColor: ffffffff
+4.875000 2.375000 0.000000
+dwColor: ffffffff
+-4.875000 2.125000 0.000000
+dwColor: ffffffff
+-4.625000 2.125000 0.000000
+dwColor: ffffffff
+-4.375000 2.125000 0.000000
+dwColor: ffffffff
+-4.125000 2.125000 0.000000
+dwColor: ffffffff
+-3.875000 2.125000 0.000000
+dwColor: ffffffff
+-3.625000 2.125000 0.000000
+dwColor: ffffffff
+-3.375000 2.125000 0.000000
+dwColor: ffffffff
+-3.125000 2.125000 0.000000
+dwColor: ffffffff
+-2.875000 2.125000 0.000000
+dwColor: ffffffff
+-2.625000 2.125000 0.000000
+dwColor: ffffffff
+-2.375000 2.125000 0.000000
+dwColor: ffffffff
+-2.125000 2.125000 0.000000
+dwColor: ffffffff
+-1.875000 2.125000 0.000000
+dwColor: ffffffff
+-1.625000 2.125000 0.000000
+dwColor: ffffffff
+-1.375000 2.125000 0.000000
+dwColor: ffffffff
+-1.125000 2.125000 0.000000
+dwColor: ffffffff
+-0.875000 2.125000 0.000000
+dwColor: ffffffff
+-0.625000 2.125000 0.000000
+dwColor: ffffffff
+-0.375000 2.125000 0.000000
+dwColor: ffffffff
+-0.125000 2.125000 0.000000
+dwColor: ffffffff
+0.125000 2.125000 0.000000
+dwColor: ffffffff
+0.375000 2.125000 0.000000
+dwColor: ffffffff
+0.625000 2.125000 0.000000
+dwColor: ffffffff
+0.875000 2.125000 0.000000
+dwColor: ffffffff
+1.125000 2.125000 0.000000
+dwColor: ffffffff
+1.375000 2.125000 0.000000
+dwColor: ffffffff
+1.625000 2.125000 0.000000
+dwColor: ffffffff
+1.875000 2.125000 0.000000
+dwColor: ffffffff
+2.125000 2.125000 0.000000
+dwColor: ffffffff
+2.375000 2.125000 0.000000
+dwColor: ffffffff
+2.625000 2.125000 0.000000
+dwColor: ffffffff
+2.875000 2.125000 0.000000
+dwColor: ffffffff
+3.125000 2.125000 0.000000
+dwColor: ffffffff
+3.375000 2.125000 0.000000
+dwColor: ffffffff
+3.625000 2.125000 0.000000
+dwColor: ffffffff
+3.875000 2.125000 0.000000
+dwColor: ffffffff
+4.125000 2.125000 0.000000
+dwColor: ffffffff
+4.375000 2.125000 0.000000
+dwColor: ffffffff
+4.625000 2.125000 0.000000
+dwColor: ffffffff
+4.875000 2.125000 0.000000
+dwColor: ffffffff
+-4.875000 1.875000 0.000000
+dwColor: ffffffff
+-4.625000 1.875000 0.000000
+dwColor: ffffffff
+-4.375000 1.875000 0.000000
+dwColor: ffffffff
+-4.125000 1.875000 0.000000
+dwColor: ffffffff
+-3.875000 1.875000 0.000000
+dwColor: ffffffff
+-3.625000 1.875000 0.000000
+dwColor: ffffffff
+-3.375000 1.875000 0.000000
+dwColor: ffffffff
+-3.125000 1.875000 0.000000
+dwColor: ffffffff
+-2.875000 1.875000 0.000000
+dwColor: ffffffff
+-2.625000 1.875000 0.000000
+dwColor: ffffffff
+-2.375000 1.875000 0.000000
+dwColor: ffffffff
+-2.125000 1.875000 0.000000
+dwColor: ffffffff
+-1.875000 1.875000 0.000000
+dwColor: ffffffff
+-1.625000 1.875000 0.000000
+dwColor: ffffffff
+-1.375000 1.875000 0.000000
+dwColor: ffffffff
+-1.125000 1.875000 0.000000
+dwColor: ffffffff
+-0.875000 1.875000 0.000000
+dwColor: ffffffff
+-0.625000 1.875000 0.000000
+dwColor: ffffffff
+-0.375000 1.875000 0.000000
+dwColor: ffffffff
+-0.125000 1.875000 0.000000
+dwColor: ffffffff
+0.125000 1.875000 0.000000
+dwColor: ffffffff
+0.375000 1.875000 0.000000
+dwColor: ffffffff
+0.625000 1.875000 0.000000
+dwColor: ffffffff
+0.875000 1.875000 0.000000
+dwColor: ffffffff
+1.125000 1.875000 0.000000
+dwColor: ffffffff
+1.375000 1.875000 0.000000
+dwColor: ffffffff
+1.625000 1.875000 0.000000
+dwColor: ffffffff
+1.875000 1.875000 0.000000
+dwColor: ffffffff
+2.125000 1.875000 0.000000
+dwColor: ffffffff
+2.375000 1.875000 0.000000
+dwColor: ffffffff
+2.625000 1.875000 0.000000
+dwColor: ffffffff
+2.875000 1.875000 0.000000
+dwColor: ffffffff
+3.125000 1.875000 0.000000
+dwColor: ffffffff
+3.375000 1.875000 0.000000
+dwColor: ffffffff
+3.625000 1.875000 0.000000
+dwColor: ffffffff
+3.875000 1.875000 0.000000
+dwColor: ffffffff
+4.125000 1.875000 0.000000
+dwColor: ffffffff
+4.375000 1.875000 0.000000
+dwColor: ffffffff
+4.625000 1.875000 0.000000
+dwColor: ffffffff
+4.875000 1.875000 0.000000
+dwColor: ffffffff
+-4.875000 1.625000 0.000000
+dwColor: ffffffff
+-4.625000 1.625000 0.000000
+dwColor: ffffffff
+-4.375000 1.625000 0.000000
+dwColor: ffffffff
+-4.125000 1.625000 0.000000
+dwColor: ffffffff
+-3.875000 1.625000 0.000000
+dwColor: ffffffff
+-3.625000 1.625000 0.000000
+dwColor: ffffffff
+-3.375000 1.625000 0.000000
+dwColor: ffffffff
+-3.125000 1.625000 0.000000
+dwColor: ffffffff
+-2.875000 1.625000 0.000000
+dwColor: ffffffff
+-2.625000 1.625000 0.000000
+dwColor: ffffffff
+-2.375000 1.625000 0.000000
+dwColor: ffffffff
+-2.125000 1.625000 0.000000
+dwColor: ffffffff
+-1.875000 1.625000 0.000000
+dwColor: ffffffff
+-1.625000 1.625000 0.000000
+dwColor: ffffffff
+-1.375000 1.625000 0.000000
+dwColor: ffffffff
+-1.125000 1.625000 0.000000
+dwColor: ffffffff
+-0.875000 1.625000 0.000000
+dwColor: ffffffff
+-0.625000 1.625000 0.000000
+dwColor: ffffffff
+-0.375000 1.625000 0.000000
+dwColor: ffffffff
+-0.125000 1.625000 0.000000
+dwColor: ffffffff
+0.125000 1.625000 0.000000
+dwColor: ffffffff
+0.375000 1.625000 0.000000
+dwColor: ffffffff
+0.625000 1.625000 0.000000
+dwColor: ffffffff
+0.875000 1.625000 0.000000
+dwColor: ffffffff
+1.125000 1.625000 0.000000
+dwColor: ffffffff
+1.375000 1.625000 0.000000
+dwColor: ffffffff
+1.625000 1.625000 0.000000
+dwColor: ffffffff
+1.875000 1.625000 0.000000
+dwColor: ffffffff
+2.125000 1.625000 0.000000
+dwColor: ffffffff
+2.375000 1.625000 0.000000
+dwColor: ffffffff
+2.625000 1.625000 0.000000
+dwColor: ffffffff
+2.875000 1.625000 0.000000
+dwColor: ffffffff
+3.125000 1.625000 0.000000
+dwColor: ffffffff
+3.375000 1.625000 0.000000
+dwColor: ffffffff
+3.625000 1.625000 0.000000
+dwColor: ffffffff
+3.875000 1.625000 0.000000
+dwColor: ffffffff
+4.125000 1.625000 0.000000
+dwColor: ffffffff
+4.375000 1.625000 0.000000
+dwColor: ffffffff
+4.625000 1.625000 0.000000
+dwColor: ffffffff
+4.875000 1.625000 0.000000
+dwColor: ffffffff
+-4.875000 1.375000 0.000000
+dwColor: ffffffff
+-4.625000 1.375000 0.000000
+dwColor: ffffffff
+-4.375000 1.375000 0.000000
+dwColor: ffffffff
+-4.125000 1.375000 0.000000
+dwColor: ffffffff
+-3.875000 1.375000 0.000000
+dwColor: ffffffff
+-3.625000 1.375000 0.000000
+dwColor: ffffffff
+-3.375000 1.375000 0.000000
+dwColor: ffffffff
+-3.125000 1.375000 0.000000
+dwColor: ffffffff
+-2.875000 1.375000 0.000000
+dwColor: ffffffff
+-2.625000 1.375000 0.000000
+dwColor: ffffffff
+-2.375000 1.375000 0.000000
+dwColor: ffffffff
+-2.125000 1.375000 0.000000
+dwColor: ffffffff
+-1.875000 1.375000 0.000000
+dwColor: ffffffff
+-1.625000 1.375000 0.000000
+dwColor: ffffffff
+-1.375000 1.375000 0.000000
+dwColor: ffffffff
+-1.125000 1.375000 0.000000
+dwColor: ffffffff
+-0.875000 1.375000 0.000000
+dwColor: ffffffff
+-0.625000 1.375000 0.000000
+dwColor: ffffffff
+-0.375000 1.375000 0.000000
+dwColor: ffffffff
+-0.125000 1.375000 0.000000
+dwColor: ffffffff
+0.125000 1.375000 0.000000
+dwColor: ffffffff
+0.375000 1.375000 0.000000
+dwColor: ffffffff
+0.625000 1.375000 0.000000
+dwColor: ffffffff
+0.875000 1.375000 0.000000
+dwColor: ffffffff
+1.125000 1.375000 0.000000
+dwColor: ffffffff
+1.375000 1.375000 0.000000
+dwColor: ffffffff
+1.625000 1.375000 0.000000
+dwColor: ffffffff
+1.875000 1.375000 0.000000
+dwColor: ffffffff
+2.125000 1.375000 0.000000
+dwColor: ffffffff
+2.375000 1.375000 0.000000
+dwColor: ffffffff
+2.625000 1.375000 0.000000
+dwColor: ffffffff
+2.875000 1.375000 0.000000
+dwColor: ffffffff
+3.125000 1.375000 0.000000
+dwColor: ffffffff
+3.375000 1.375000 0.000000
+dwColor: ffffffff
+3.625000 1.375000 0.000000
+dwColor: ffffffff
+3.875000 1.375000 0.000000
+dwColor: ffffffff
+4.125000 1.375000 0.000000
+dwColor: ffffffff
+4.375000 1.375000 0.000000
+dwColor: ffffffff
+4.625000 1.375000 0.000000
+dwColor: ffffffff
+4.875000 1.375000 0.000000
+dwColor: ffffffff
+-4.875000 1.125000 0.000000
+dwColor: ffffffff
+-4.625000 1.125000 0.000000
+dwColor: ffffffff
+-4.375000 1.125000 0.000000
+dwColor: ffffffff
+-4.125000 1.125000 0.000000
+dwColor: ffffffff
+-3.875000 1.125000 0.000000
+dwColor: ffffffff
+-3.625000 1.125000 0.000000
+dwColor: ffffffff
+-3.375000 1.125000 0.000000
+dwColor: ffffffff
+-3.125000 1.125000 0.000000
+dwColor: ffffffff
+-2.875000 1.125000 0.000000
+dwColor: ffffffff
+-2.625000 1.125000 0.000000
+dwColor: ffffffff
+-2.375000 1.125000 0.000000
+dwColor: ffffffff
+-2.125000 1.125000 0.000000
+dwColor: ffffffff
+-1.875000 1.125000 0.000000
+dwColor: ffffffff
+-1.625000 1.125000 0.000000
+dwColor: ffffffff
+-1.375000 1.125000 0.000000
+dwColor: ffffffff
+-1.125000 1.125000 0.000000
+dwColor: ffffffff
+-0.875000 1.125000 0.000000
+dwColor: ffffffff
+-0.625000 1.125000 0.000000
+dwColor: ffffffff
+-0.375000 1.125000 0.000000
+dwColor: ffffffff
+-0.125000 1.125000 0.000000
+dwColor: ffffffff
+0.125000 1.125000 0.000000
+dwColor: ffffffff
+0.375000 1.125000 0.000000
+dwColor: ffffffff
+0.625000 1.125000 0.000000
+dwColor: ffffffff
+0.875000 1.125000 0.000000
+dwColor: ffffffff
+1.125000 1.125000 0.000000
+dwColor: ffffffff
+1.375000 1.125000 0.000000
+dwColor: ffffffff
+1.625000 1.125000 0.000000
+dwColor: ffffffff
+1.875000 1.125000 0.000000
+dwColor: ffffffff
+2.125000 1.125000 0.000000
+dwColor: ffffffff
+2.375000 1.125000 0.000000
+dwColor: ffffffff
+2.625000 1.125000 0.000000
+dwColor: ffffffff
+2.875000 1.125000 0.000000
+dwColor: ffffffff
+3.125000 1.125000 0.000000
+dwColor: ffffffff
+3.375000 1.125000 0.000000
+dwColor: ffffffff
+3.625000 1.125000 0.000000
+dwColor: ffffffff
+3.875000 1.125000 0.000000
+dwColor: ffffffff
+4.125000 1.125000 0.000000
+dwColor: ffffffff
+4.375000 1.125000 0.000000
+dwColor: ffffffff
+4.625000 1.125000 0.000000
+dwColor: ffffffff
+4.875000 1.125000 0.000000
+dwColor: ffffffff
+-4.875000 0.875000 0.000000
+dwColor: ffffffff
+-4.625000 0.875000 0.000000
+dwColor: ffffffff
+-4.375000 0.875000 0.000000
+dwColor: ffffffff
+-4.125000 0.875000 0.000000
+dwColor: ffffffff
+-3.875000 0.875000 0.000000
+dwColor: ffffffff
+-3.625000 0.875000 0.000000
+dwColor: ffffffff
+-3.375000 0.875000 0.000000
+dwColor: ffffffff
+-3.125000 0.875000 0.000000
+dwColor: ffffffff
+-2.875000 0.875000 0.000000
+dwColor: ffffffff
+-2.625000 0.875000 0.000000
+dwColor: ffffffff
+-2.375000 0.875000 0.000000
+dwColor: ffffffff
+-2.125000 0.875000 0.000000
+dwColor: ffffffff
+-1.875000 0.875000 0.000000
+dwColor: ffffffff
+-1.625000 0.875000 0.000000
+dwColor: ffffffff
+-1.375000 0.875000 0.000000
+dwColor: ffffffff
+-1.125000 0.875000 0.000000
+dwColor: ffffffff
+-0.875000 0.875000 0.000000
+dwColor: ffffffff
+-0.625000 0.875000 0.000000
+dwColor: ffffffff
+-0.375000 0.875000 0.000000
+dwColor: ffffffff
+-0.125000 0.875000 0.000000
+dwColor: ffffffff
+0.125000 0.875000 0.000000
+dwColor: ffffffff
+0.375000 0.875000 0.000000
+dwColor: ffffffff
+0.625000 0.875000 0.000000
+dwColor: ffffffff
+0.875000 0.875000 0.000000
+dwColor: ffffffff
+1.125000 0.875000 0.000000
+dwColor: ffffffff
+1.375000 0.875000 0.000000
+dwColor: ffffffff
+1.625000 0.875000 0.000000
+dwColor: ffffffff
+1.875000 0.875000 0.000000
+dwColor: ffffffff
+2.125000 0.875000 0.000000
+dwColor: ffffffff
+2.375000 0.875000 0.000000
+dwColor: ffffffff
+2.625000 0.875000 0.000000
+dwColor: ffffffff
+2.875000 0.875000 0.000000
+dwColor: ffffffff
+3.125000 0.875000 0.000000
+dwColor: ffffffff
+3.375000 0.875000 0.000000
+dwColor: ffffffff
+3.625000 0.875000 0.000000
+dwColor: ffffffff
+3.875000 0.875000 0.000000
+dwColor: ffffffff
+4.125000 0.875000 0.000000
+dwColor: ffffffff
+4.375000 0.875000 0.000000
+dwColor: ffffffff
+4.625000 0.875000 0.000000
+dwColor: ffffffff
+4.875000 0.875000 0.000000
+dwColor: ffffffff
+-4.875000 0.625000 0.000000
+dwColor: ffffffff
+-4.625000 0.625000 0.000000
+dwColor: ffffffff
+-4.375000 0.625000 0.000000
+dwColor: ffffffff
+-4.125000 0.625000 0.000000
+dwColor: ffffffff
+-3.875000 0.625000 0.000000
+dwColor: ffffffff
+-3.625000 0.625000 0.000000
+dwColor: ffffffff
+-3.375000 0.625000 0.000000
+dwColor: ffffffff
+-3.125000 0.625000 0.000000
+dwColor: ffffffff
+-2.875000 0.625000 0.000000
+dwColor: ffffffff
+-2.625000 0.625000 0.000000
+dwColor: ffffffff
+-2.375000 0.625000 0.000000
+dwColor: ffffffff
+-2.125000 0.625000 0.000000
+dwColor: ffffffff
+-1.875000 0.625000 0.000000
+dwColor: ffffffff
+-1.625000 0.625000 0.000000
+dwColor: ffffffff
+-1.375000 0.625000 0.000000
+dwColor: ffffffff
+-1.125000 0.625000 0.000000
+dwColor: ffffffff
+-0.875000 0.625000 0.000000
+dwColor: ffffffff
+-0.625000 0.625000 0.000000
+dwColor: ffffffff
+-0.375000 0.625000 0.000000
+dwColor: ffffffff
+-0.125000 0.625000 0.000000
+dwColor: ffffffff
+0.125000 0.625000 0.000000
+dwColor: ffffffff
+0.375000 0.625000 0.000000
+dwColor: ffffffff
+0.625000 0.625000 0.000000
+dwColor: ffffffff
+0.875000 0.625000 0.000000
+dwColor: ffffffff
+1.125000 0.625000 0.000000
+dwColor: ffffffff
+1.375000 0.625000 0.000000
+dwColor: ffffffff
+1.625000 0.625000 0.000000
+dwColor: ffffffff
+1.875000 0.625000 0.000000
+dwColor: ffffffff
+2.125000 0.625000 0.000000
+dwColor: ffffffff
+2.375000 0.625000 0.000000
+dwColor: ffffffff
+2.625000 0.625000 0.000000
+dwColor: ffffffff
+2.875000 0.625000 0.000000
+dwColor: ffffffff
+3.125000 0.625000 0.000000
+dwColor: ffffffff
+3.375000 0.625000 0.000000
+dwColor: ffffffff
+3.625000 0.625000 0.000000
+dwColor: ffffffff
+3.875000 0.625000 0.000000
+dwColor: ffffffff
+4.125000 0.625000 0.000000
+dwColor: ffffffff
+4.375000 0.625000 0.000000
+dwColor: ffffffff
+4.625000 0.625000 0.000000
+dwColor: ffffffff
+4.875000 0.625000 0.000000
+dwColor: ffffffff
+-4.875000 0.375000 0.000000
+dwColor: ffffffff
+-4.625000 0.375000 0.000000
+dwColor: ffffffff
+-4.375000 0.375000 0.000000
+dwColor: ffffffff
+-4.125000 0.375000 0.000000
+dwColor: ffffffff
+-3.875000 0.375000 0.000000
+dwColor: ffffffff
+-3.625000 0.375000 0.000000
+dwColor: ffffffff
+-3.375000 0.375000 0.000000
+dwColor: ffffffff
+-3.125000 0.375000 0.000000
+dwColor: ffffffff
+-2.875000 0.375000 0.000000
+dwColor: ffffffff
+-2.625000 0.375000 0.000000
+dwColor: ffffffff
+-2.375000 0.375000 0.000000
+dwColor: ffffffff
+-2.125000 0.375000 0.000000
+dwColor: ffffffff
+-1.875000 0.375000 0.000000
+dwColor: ffffffff
+-1.625000 0.375000 0.000000
+dwColor: ffffffff
+-1.375000 0.375000 0.000000
+dwColor: ffffffff
+-1.125000 0.375000 0.000000
+dwColor: ffffffff
+-0.875000 0.375000 0.000000
+dwColor: ffffffff
+-0.625000 0.375000 0.000000
+dwColor: ffffffff
+-0.375000 0.375000 0.000000
+dwColor: ffffffff
+-0.125000 0.375000 0.000000
+dwColor: ffffffff
+0.125000 0.375000 0.000000
+dwColor: ffffffff
+0.375000 0.375000 0.000000
+dwColor: ffffffff
+0.625000 0.375000 0.000000
+dwColor: ffffffff
+0.875000 0.375000 0.000000
+dwColor: ffffffff
+1.125000 0.375000 0.000000
+dwColor: ffffffff
+1.375000 0.375000 0.000000
+dwColor: ffffffff
+1.625000 0.375000 0.000000
+dwColor: ffffffff
+1.875000 0.375000 0.000000
+dwColor: ffffffff
+2.125000 0.375000 0.000000
+dwColor: ffffffff
+2.375000 0.375000 0.000000
+dwColor: ffffffff
+2.625000 0.375000 0.000000
+dwColor: ffffffff
+2.875000 0.375000 0.000000
+dwColor: ffffffff
+3.125000 0.375000 0.000000
+dwColor: ffffffff
+3.375000 0.375000 0.000000
+dwColor: ffffffff
+3.625000 0.375000 0.000000
+dwColor: ffffffff
+3.875000 0.375000 0.000000
+dwColor: ffffffff
+4.125000 0.375000 0.000000
+dwColor: ffffffff
+4.375000 0.375000 0.000000
+dwColor: ffffffff
+4.625000 0.375000 0.000000
+dwColor: ffffffff
+4.875000 0.375000 0.000000
+dwColor: ffffffff
+-4.875000 0.125000 0.000000
+dwColor: ffffffff
+-4.625000 0.125000 0.000000
+dwColor: ffffffff
+-4.375000 0.125000 0.000000
+dwColor: ffffffff
+-4.125000 0.125000 0.000000
+dwColor: ffffffff
+-3.875000 0.125000 0.000000
+dwColor: ffffffff
+-3.625000 0.125000 0.000000
+dwColor: ffffffff
+-3.375000 0.125000 0.000000
+dwColor: ffffffff
+-3.125000 0.125000 0.000000
+dwColor: ffffffff
+-2.875000 0.125000 0.000000
+dwColor: ffffffff
+-2.625000 0.125000 0.000000
+dwColor: ffffffff
+-2.375000 0.125000 0.000000
+dwColor: ffffffff
+-2.125000 0.125000 0.000000
+dwColor: ffffffff
+-1.875000 0.125000 0.000000
+dwColor: ffffffff
+-1.625000 0.125000 0.000000
+dwColor: ffffffff
+-1.375000 0.125000 0.000000
+dwColor: ffffffff
+-1.125000 0.125000 0.000000
+dwColor: ffffffff
+-0.875000 0.125000 0.000000
+dwColor: ffffffff
+-0.625000 0.125000 0.000000
+dwColor: ffffffff
+-0.375000 0.125000 0.000000
+dwColor: ffffffff
+-0.125000 0.125000 0.000000
+dwColor: ffffffff
+0.125000 0.125000 0.000000
+dwColor: ffffffff
+0.375000 0.125000 0.000000
+dwColor: ffffffff
+0.625000 0.125000 0.000000
+dwColor: ffffffff
+0.875000 0.125000 0.000000
+dwColor: ffffffff
+1.125000 0.125000 0.000000
+dwColor: ffffffff
+1.375000 0.125000 0.000000
+dwColor: ffffffff
+1.625000 0.125000 0.000000
+dwColor: ffffffff
+1.875000 0.125000 0.000000
+dwColor: ffffffff
+2.125000 0.125000 0.000000
+dwColor: ffffffff
+2.375000 0.125000 0.000000
+dwColor: ffffffff
+2.625000 0.125000 0.000000
+dwColor: ffffffff
+2.875000 0.125000 0.000000
+dwColor: ffffffff
+3.125000 0.125000 0.000000
+dwColor: ffffffff
+3.375000 0.125000 0.000000
+dwColor: ffffffff
+3.625000 0.125000 0.000000
+dwColor: ffffffff
+3.875000 0.125000 0.000000
+dwColor: ffffffff
+4.125000 0.125000 0.000000
+dwColor: ffffffff
+4.375000 0.125000 0.000000
+dwColor: ffffffff
+4.625000 0.125000 0.000000
+dwColor: ffffffff
+4.875000 0.125000 0.000000
+dwColor: ffffffff
+-4.875000 -0.125000 0.000000
+dwColor: ffffffff
+-4.625000 -0.125000 0.000000
+dwColor: ffffffff
+-4.375000 -0.125000 0.000000
+dwColor: ffffffff
+-4.125000 -0.125000 0.000000
+dwColor: ffffffff
+-3.875000 -0.125000 0.000000
+dwColor: ffffffff
+-3.625000 -0.125000 0.000000
+dwColor: ffffffff
+-3.375000 -0.125000 0.000000
+dwColor: ffffffff
+-3.125000 -0.125000 0.000000
+dwColor: ffffffff
+-2.875000 -0.125000 0.000000
+dwColor: ffffffff
+-2.625000 -0.125000 0.000000
+dwColor: ffffffff
+-2.375000 -0.125000 0.000000
+dwColor: ffffffff
+-2.125000 -0.125000 0.000000
+dwColor: ffffffff
+-1.875000 -0.125000 0.000000
+dwColor: ffffffff
+-1.625000 -0.125000 0.000000
+dwColor: ffffffff
+-1.375000 -0.125000 0.000000
+dwColor: ffffffff
+-1.125000 -0.125000 0.000000
+dwColor: ffffffff
+-0.875000 -0.125000 0.000000
+dwColor: ffffffff
+-0.625000 -0.125000 0.000000
+dwColor: ffffffff
+-0.375000 -0.125000 0.000000
+dwColor: ffffffff
+-0.125000 -0.125000 0.000000
+dwColor: ffffffff
+0.125000 -0.125000 0.000000
+dwColor: ffffffff
+0.375000 -0.125000 0.000000
+dwColor: ffffffff
+0.625000 -0.125000 0.000000
+dwColor: ffffffff
+0.875000 -0.125000 0.000000
+dwColor: ffffffff
+1.125000 -0.125000 0.000000
+dwColor: ffffffff
+1.375000 -0.125000 0.000000
+dwColor: ffffffff
+1.625000 -0.125000 0.000000
+dwColor: ffffffff
+1.875000 -0.125000 0.000000
+dwColor: ffffffff
+2.125000 -0.125000 0.000000
+dwColor: ffffffff
+2.375000 -0.125000 0.000000
+dwColor: ffffffff
+2.625000 -0.125000 0.000000
+dwColor: ffffffff
+2.875000 -0.125000 0.000000
+dwColor: ffffffff
+3.125000 -0.125000 0.000000
+dwColor: ffffffff
+3.375000 -0.125000 0.000000
+dwColor: ffffffff
+3.625000 -0.125000 0.000000
+dwColor: ffffffff
+3.875000 -0.125000 0.000000
+dwColor: ffffffff
+4.125000 -0.125000 0.000000
+dwColor: ffffffff
+4.375000 -0.125000 0.000000
+dwColor: ffffffff
+4.625000 -0.125000 0.000000
+dwColor: ffffffff
+4.875000 -0.125000 0.000000
+dwColor: ffffffff
+-4.875000 -0.375000 0.000000
+dwColor: ffffffff
+-4.625000 -0.375000 0.000000
+dwColor: ffffffff
+-4.375000 -0.375000 0.000000
+dwColor: ffffffff
+-4.125000 -0.375000 0.000000
+dwColor: ffffffff
+-3.875000 -0.375000 0.000000
+dwColor: ffffffff
+-3.625000 -0.375000 0.000000
+dwColor: ffffffff
+-3.375000 -0.375000 0.000000
+dwColor: ffffffff
+-3.125000 -0.375000 0.000000
+dwColor: ffffffff
+-2.875000 -0.375000 0.000000
+dwColor: ffffffff
+-2.625000 -0.375000 0.000000
+dwColor: ffffffff
+-2.375000 -0.375000 0.000000
+dwColor: ffffffff
+-2.125000 -0.375000 0.000000
+dwColor: ffffffff
+-1.875000 -0.375000 0.000000
+dwColor: ffffffff
+-1.625000 -0.375000 0.000000
+dwColor: ffffffff
+-1.375000 -0.375000 0.000000
+dwColor: ffffffff
+-1.125000 -0.375000 0.000000
+dwColor: ffffffff
+-0.875000 -0.375000 0.000000
+dwColor: ffffffff
+-0.625000 -0.375000 0.000000
+dwColor: ffffffff
+-0.375000 -0.375000 0.000000
+dwColor: ffffffff
+-0.125000 -0.375000 0.000000
+dwColor: ffffffff
+0.125000 -0.375000 0.000000
+dwColor: ffffffff
+0.375000 -0.375000 0.000000
+dwColor: ffffffff
+0.625000 -0.375000 0.000000
+dwColor: ffffffff
+0.875000 -0.375000 0.000000
+dwColor: ffffffff
+1.125000 -0.375000 0.000000
+dwColor: ffffffff
+1.375000 -0.375000 0.000000
+dwColor: ffffffff
+1.625000 -0.375000 0.000000
+dwColor: ffffffff
+1.875000 -0.375000 0.000000
+dwColor: ffffffff
+2.125000 -0.375000 0.000000
+dwColor: ffffffff
+2.375000 -0.375000 0.000000
+dwColor: ffffffff
+2.625000 -0.375000 0.000000
+dwColor: ffffffff
+2.875000 -0.375000 0.000000
+dwColor: ffffffff
+3.125000 -0.375000 0.000000
+dwColor: ffffffff
+3.375000 -0.375000 0.000000
+dwColor: ffffffff
+3.625000 -0.375000 0.000000
+dwColor: ffffffff
+3.875000 -0.375000 0.000000
+dwColor: ffffffff
+4.125000 -0.375000 0.000000
+dwColor: ffffffff
+4.375000 -0.375000 0.000000
+dwColor: ffffffff
+4.625000 -0.375000 0.000000
+dwColor: ffffffff
+4.875000 -0.375000 0.000000
+dwColor: ffffffff
+-4.875000 -0.625000 0.000000
+dwColor: ffffffff
+-4.625000 -0.625000 0.000000
+dwColor: ffffffff
+-4.375000 -0.625000 0.000000
+dwColor: ffffffff
+-4.125000 -0.625000 0.000000
+dwColor: ffffffff
+-3.875000 -0.625000 0.000000
+dwColor: ffffffff
+-3.625000 -0.625000 0.000000
+dwColor: ffffffff
+-3.375000 -0.625000 0.000000
+dwColor: ffffffff
+-3.125000 -0.625000 0.000000
+dwColor: ffffffff
+-2.875000 -0.625000 0.000000
+dwColor: ffffffff
+-2.625000 -0.625000 0.000000
+dwColor: ffffffff
+-2.375000 -0.625000 0.000000
+dwColor: ffffffff
+-2.125000 -0.625000 0.000000
+dwColor: ffffffff
+-1.875000 -0.625000 0.000000
+dwColor: ffffffff
+-1.625000 -0.625000 0.000000
+dwColor: ffffffff
+-1.375000 -0.625000 0.000000
+dwColor: ffffffff
+-1.125000 -0.625000 0.000000
+dwColor: ffffffff
+-0.875000 -0.625000 0.000000
+dwColor: ffffffff
+-0.625000 -0.625000 0.000000
+dwColor: ffffffff
+-0.375000 -0.625000 0.000000
+dwColor: ffffffff
+-0.125000 -0.625000 0.000000
+dwColor: ffffffff
+0.125000 -0.625000 0.000000
+dwColor: ffffffff
+0.375000 -0.625000 0.000000
+dwColor: ffffffff
+0.625000 -0.625000 0.000000
+dwColor: ffffffff
+0.875000 -0.625000 0.000000
+dwColor: ffffffff
+1.125000 -0.625000 0.000000
+dwColor: ffffffff
+1.375000 -0.625000 0.000000
+dwColor: ffffffff
+1.625000 -0.625000 0.000000
+dwColor: ffffffff
+1.875000 -0.625000 0.000000
+dwColor: ffffffff
+2.125000 -0.625000 0.000000
+dwColor: ffffffff
+2.375000 -0.625000 0.000000
+dwColor: ffffffff
+2.625000 -0.625000 0.000000
+dwColor: ffffffff
+2.875000 -0.625000 0.000000
+dwColor: ffffffff
+3.125000 -0.625000 0.000000
+dwColor: ffffffff
+3.375000 -0.625000 0.000000
+dwColor: ffffffff
+3.625000 -0.625000 0.000000
+dwColor: ffffffff
+3.875000 -0.625000 0.000000
+dwColor: ffffffff
+4.125000 -0.625000 0.000000
+dwColor: ffffffff
+4.375000 -0.625000 0.000000
+dwColor: ffffffff
+4.625000 -0.625000 0.000000
+dwColor: ffffffff
+4.875000 -0.625000 0.000000
+dwColor: ffffffff
+-4.875000 -0.875000 0.000000
+dwColor: ffffffff
+-4.625000 -0.875000 0.000000
+dwColor: ffffffff
+-4.375000 -0.875000 0.000000
+dwColor: ffffffff
+-4.125000 -0.875000 0.000000
+dwColor: ffffffff
+-3.875000 -0.875000 0.000000
+dwColor: ffffffff
+-3.625000 -0.875000 0.000000
+dwColor: ffffffff
+-3.375000 -0.875000 0.000000
+dwColor: ffffffff
+-3.125000 -0.875000 0.000000
+dwColor: ffffffff
+-2.875000 -0.875000 0.000000
+dwColor: ffffffff
+-2.625000 -0.875000 0.000000
+dwColor: ffffffff
+-2.375000 -0.875000 0.000000
+dwColor: ffffffff
+-2.125000 -0.875000 0.000000
+dwColor: ffffffff
+-1.875000 -0.875000 0.000000
+dwColor: ffffffff
+-1.625000 -0.875000 0.000000
+dwColor: ffffffff
+-1.375000 -0.875000 0.000000
+dwColor: ffffffff
+-1.125000 -0.875000 0.000000
+dwColor: ffffffff
+-0.875000 -0.875000 0.000000
+dwColor: ffffffff
+-0.625000 -0.875000 0.000000
+dwColor: ffffffff
+-0.375000 -0.875000 0.000000
+dwColor: ffffffff
+-0.125000 -0.875000 0.000000
+dwColor: ffffffff
+0.125000 -0.875000 0.000000
+dwColor: ffffffff
+0.375000 -0.875000 0.000000
+dwColor: ffffffff
+0.625000 -0.875000 0.000000
+dwColor: ffffffff
+0.875000 -0.875000 0.000000
+dwColor: ffffffff
+1.125000 -0.875000 0.000000
+dwColor: ffffffff
+1.375000 -0.875000 0.000000
+dwColor: ffffffff
+1.625000 -0.875000 0.000000
+dwColor: ffffffff
+1.875000 -0.875000 0.000000
+dwColor: ffffffff
+2.125000 -0.875000 0.000000
+dwColor: ffffffff
+2.375000 -0.875000 0.000000
+dwColor: ffffffff
+2.625000 -0.875000 0.000000
+dwColor: ffffffff
+2.875000 -0.875000 0.000000
+dwColor: ffffffff
+3.125000 -0.875000 0.000000
+dwColor: ffffffff
+3.375000 -0.875000 0.000000
+dwColor: ffffffff
+3.625000 -0.875000 0.000000
+dwColor: ffffffff
+3.875000 -0.875000 0.000000
+dwColor: ffffffff
+4.125000 -0.875000 0.000000
+dwColor: ffffffff
+4.375000 -0.875000 0.000000
+dwColor: ffffffff
+4.625000 -0.875000 0.000000
+dwColor: ffffffff
+4.875000 -0.875000 0.000000
+dwColor: ffffffff
+-4.875000 -1.125000 0.000000
+dwColor: ffffffff
+-4.625000 -1.125000 0.000000
+dwColor: ffffffff
+-4.375000 -1.125000 0.000000
+dwColor: ffffffff
+-4.125000 -1.125000 0.000000
+dwColor: ffffffff
+-3.875000 -1.125000 0.000000
+dwColor: ffffffff
+-3.625000 -1.125000 0.000000
+dwColor: ffffffff
+-3.375000 -1.125000 0.000000
+dwColor: ffffffff
+-3.125000 -1.125000 0.000000
+dwColor: ffffffff
+-2.875000 -1.125000 0.000000
+dwColor: ffffffff
+-2.625000 -1.125000 0.000000
+dwColor: ffffffff
+-2.375000 -1.125000 0.000000
+dwColor: ffffffff
+-2.125000 -1.125000 0.000000
+dwColor: ffffffff
+-1.875000 -1.125000 0.000000
+dwColor: ffffffff
+-1.625000 -1.125000 0.000000
+dwColor: ffffffff
+-1.375000 -1.125000 0.000000
+dwColor: ffffffff
+-1.125000 -1.125000 0.000000
+dwColor: ffffffff
+-0.875000 -1.125000 0.000000
+dwColor: ffffffff
+-0.625000 -1.125000 0.000000
+dwColor: ffffffff
+-0.375000 -1.125000 0.000000
+dwColor: ffffffff
+-0.125000 -1.125000 0.000000
+dwColor: ffffffff
+0.125000 -1.125000 0.000000
+dwColor: ffffffff
+0.375000 -1.125000 0.000000
+dwColor: ffffffff
+0.625000 -1.125000 0.000000
+dwColor: ffffffff
+0.875000 -1.125000 0.000000
+dwColor: ffffffff
+1.125000 -1.125000 0.000000
+dwColor: ffffffff
+1.375000 -1.125000 0.000000
+dwColor: ffffffff
+1.625000 -1.125000 0.000000
+dwColor: ffffffff
+1.875000 -1.125000 0.000000
+dwColor: ffffffff
+2.125000 -1.125000 0.000000
+dwColor: ffffffff
+2.375000 -1.125000 0.000000
+dwColor: ffffffff
+2.625000 -1.125000 0.000000
+dwColor: ffffffff
+2.875000 -1.125000 0.000000
+dwColor: ffffffff
+3.125000 -1.125000 0.000000
+dwColor: ffffffff
+3.375000 -1.125000 0.000000
+dwColor: ffffffff
+3.625000 -1.125000 0.000000
+dwColor: ffffffff
+3.875000 -1.125000 0.000000
+dwColor: ffffffff
+4.125000 -1.125000 0.000000
+dwColor: ffffffff
+4.375000 -1.125000 0.000000
+dwColor: ffffffff
+4.625000 -1.125000 0.000000
+dwColor: ffffffff
+4.875000 -1.125000 0.000000
+dwColor: ffffffff
+-4.875000 -1.375000 0.000000
+dwColor: ffffffff
+-4.625000 -1.375000 0.000000
+dwColor: ffffffff
+-4.375000 -1.375000 0.000000
+dwColor: ffffffff
+-4.125000 -1.375000 0.000000
+dwColor: ffffffff
+-3.875000 -1.375000 0.000000
+dwColor: ffffffff
+-3.625000 -1.375000 0.000000
+dwColor: ffffffff
+-3.375000 -1.375000 0.000000
+dwColor: ffffffff
+-3.125000 -1.375000 0.000000
+dwColor: ffffffff
+-2.875000 -1.375000 0.000000
+dwColor: ffffffff
+-2.625000 -1.375000 0.000000
+dwColor: ffffffff
+-2.375000 -1.375000 0.000000
+dwColor: ffffffff
+-2.125000 -1.375000 0.000000
+dwColor: ffffffff
+-1.875000 -1.375000 0.000000
+dwColor: ffffffff
+-1.625000 -1.375000 0.000000
+dwColor: ffffffff
+-1.375000 -1.375000 0.000000
+dwColor: ffffffff
+-1.125000 -1.375000 0.000000
+dwColor: ffffffff
+-0.875000 -1.375000 0.000000
+dwColor: ffffffff
+-0.625000 -1.375000 0.000000
+dwColor: ffffffff
+-0.375000 -1.375000 0.000000
+dwColor: ffffffff
+-0.125000 -1.375000 0.000000
+dwColor: ffffffff
+0.125000 -1.375000 0.000000
+dwColor: ffffffff
+0.375000 -1.375000 0.000000
+dwColor: ffffffff
+0.625000 -1.375000 0.000000
+dwColor: ffffffff
+0.875000 -1.375000 0.000000
+dwColor: ffffffff
+1.125000 -1.375000 0.000000
+dwColor: ffffffff
+1.375000 -1.375000 0.000000
+dwColor: ffffffff
+1.625000 -1.375000 0.000000
+dwColor: ffffffff
+1.875000 -1.375000 0.000000
+dwColor: ffffffff
+2.125000 -1.375000 0.000000
+dwColor: ffffffff
+2.375000 -1.375000 0.000000
+dwColor: ffffffff
+2.625000 -1.375000 0.000000
+dwColor: ffffffff
+2.875000 -1.375000 0.000000
+dwColor: ffffffff
+3.125000 -1.375000 0.000000
+dwColor: ffffffff
+3.375000 -1.375000 0.000000
+dwColor: ffffffff
+3.625000 -1.375000 0.000000
+dwColor: ffffffff
+3.875000 -1.375000 0.000000
+dwColor: ffffffff
+4.125000 -1.375000 0.000000
+dwColor: ffffffff
+4.375000 -1.375000 0.000000
+dwColor: ffffffff
+4.625000 -1.375000 0.000000
+dwColor: ffffffff
+4.875000 -1.375000 0.000000
+dwColor: ffffffff
+-4.875000 -1.625000 0.000000
+dwColor: ffffffff
+-4.625000 -1.625000 0.000000
+dwColor: ffffffff
+-4.375000 -1.625000 0.000000
+dwColor: ffffffff
+-4.125000 -1.625000 0.000000
+dwColor: ffffffff
+-3.875000 -1.625000 0.000000
+dwColor: ffffffff
+-3.625000 -1.625000 0.000000
+dwColor: ffffffff
+-3.375000 -1.625000 0.000000
+dwColor: ffffffff
+-3.125000 -1.625000 0.000000
+dwColor: ffffffff
+-2.875000 -1.625000 0.000000
+dwColor: ffffffff
+-2.625000 -1.625000 0.000000
+dwColor: ffffffff
+-2.375000 -1.625000 0.000000
+dwColor: ffffffff
+-2.125000 -1.625000 0.000000
+dwColor: ffffffff
+-1.875000 -1.625000 0.000000
+dwColor: ffffffff
+-1.625000 -1.625000 0.000000
+dwColor: ffffffff
+-1.375000 -1.625000 0.000000
+dwColor: ffffffff
+-1.125000 -1.625000 0.000000
+dwColor: ffffffff
+-0.875000 -1.625000 0.000000
+dwColor: ffffffff
+-0.625000 -1.625000 0.000000
+dwColor: ffffffff
+-0.375000 -1.625000 0.000000
+dwColor: ffffffff
+-0.125000 -1.625000 0.000000
+dwColor: ffffffff
+0.125000 -1.625000 0.000000
+dwColor: ffffffff
+0.375000 -1.625000 0.000000
+dwColor: ffffffff
+0.625000 -1.625000 0.000000
+dwColor: ffffffff
+0.875000 -1.625000 0.000000
+dwColor: ffffffff
+1.125000 -1.625000 0.000000
+dwColor: ffffffff
+1.375000 -1.625000 0.000000
+dwColor: ffffffff
+1.625000 -1.625000 0.000000
+dwColor: ffffffff
+1.875000 -1.625000 0.000000
+dwColor: ffffffff
+2.125000 -1.625000 0.000000
+dwColor: ffffffff
+2.375000 -1.625000 0.000000
+dwColor: ffffffff
+2.625000 -1.625000 0.000000
+dwColor: ffffffff
+2.875000 -1.625000 0.000000
+dwColor: ffffffff
+3.125000 -1.625000 0.000000
+dwColor: ffffffff
+3.375000 -1.625000 0.000000
+dwColor: ffffffff
+3.625000 -1.625000 0.000000
+dwColor: ffffffff
+3.875000 -1.625000 0.000000
+dwColor: ffffffff
+4.125000 -1.625000 0.000000
+dwColor: ffffffff
+4.375000 -1.625000 0.000000
+dwColor: ffffffff
+4.625000 -1.625000 0.000000
+dwColor: ffffffff
+4.875000 -1.625000 0.000000
+dwColor: ffffffff
+-4.875000 -1.875000 0.000000
+dwColor: ffffffff
+-4.625000 -1.875000 0.000000
+dwColor: ffffffff
+-4.375000 -1.875000 0.000000
+dwColor: ffffffff
+-4.125000 -1.875000 0.000000
+dwColor: ffffffff
+-3.875000 -1.875000 0.000000
+dwColor: ffffffff
+-3.625000 -1.875000 0.000000
+dwColor: ffffffff
+-3.375000 -1.875000 0.000000
+dwColor: ffffffff
+-3.125000 -1.875000 0.000000
+dwColor: ffffffff
+-2.875000 -1.875000 0.000000
+dwColor: ffffffff
+-2.625000 -1.875000 0.000000
+dwColor: ffffffff
+-2.375000 -1.875000 0.000000
+dwColor: ffffffff
+-2.125000 -1.875000 0.000000
+dwColor: ffffffff
+-1.875000 -1.875000 0.000000
+dwColor: ffffffff
+-1.625000 -1.875000 0.000000
+dwColor: ffffffff
+-1.375000 -1.875000 0.000000
+dwColor: ffffffff
+-1.125000 -1.875000 0.000000
+dwColor: ffffffff
+-0.875000 -1.875000 0.000000
+dwColor: ffffffff
+-0.625000 -1.875000 0.000000
+dwColor: ffffffff
+-0.375000 -1.875000 0.000000
+dwColor: ffffffff
+-0.125000 -1.875000 0.000000
+dwColor: ffffffff
+0.125000 -1.875000 0.000000
+dwColor: ffffffff
+0.375000 -1.875000 0.000000
+dwColor: ffffffff
+0.625000 -1.875000 0.000000
+dwColor: ffffffff
+0.875000 -1.875000 0.000000
+dwColor: ffffffff
+1.125000 -1.875000 0.000000
+dwColor: ffffffff
+1.375000 -1.875000 0.000000
+dwColor: ffffffff
+1.625000 -1.875000 0.000000
+dwColor: ffffffff
+1.875000 -1.875000 0.000000
+dwColor: ffffffff
+2.125000 -1.875000 0.000000
+dwColor: ffffffff
+2.375000 -1.875000 0.000000
+dwColor: ffffffff
+2.625000 -1.875000 0.000000
+dwColor: ffffffff
+2.875000 -1.875000 0.000000
+dwColor: ffffffff
+3.125000 -1.875000 0.000000
+dwColor: ffffffff
+3.375000 -1.875000 0.000000
+dwColor: ffffffff
+3.625000 -1.875000 0.000000
+dwColor: ffffffff
+3.875000 -1.875000 0.000000
+dwColor: ffffffff
+4.125000 -1.875000 0.000000
+dwColor: ffffffff
+4.375000 -1.875000 0.000000
+dwColor: ffffffff
+4.625000 -1.875000 0.000000
+dwColor: ffffffff
+4.875000 -1.875000 0.000000
+dwColor: ffffffff
+-4.875000 -2.125000 0.000000
+dwColor: ffffffff
+-4.625000 -2.125000 0.000000
+dwColor: ffffffff
+-4.375000 -2.125000 0.000000
+dwColor: ffffffff
+-4.125000 -2.125000 0.000000
+dwColor: ffffffff
+-3.875000 -2.125000 0.000000
+dwColor: ffffffff
+-3.625000 -2.125000 0.000000
+dwColor: ffffffff
+-3.375000 -2.125000 0.000000
+dwColor: ffffffff
+-3.125000 -2.125000 0.000000
+dwColor: ffffffff
+-2.875000 -2.125000 0.000000
+dwColor: ffffffff
+-2.625000 -2.125000 0.000000
+dwColor: ffffffff
+-2.375000 -2.125000 0.000000
+dwColor: ffffffff
+-2.125000 -2.125000 0.000000
+dwColor: ffffffff
+-1.875000 -2.125000 0.000000
+dwColor: ffffffff
+-1.625000 -2.125000 0.000000
+dwColor: ffffffff
+-1.375000 -2.125000 0.000000
+dwColor: ffffffff
+-1.125000 -2.125000 0.000000
+dwColor: ffffffff
+-0.875000 -2.125000 0.000000
+dwColor: ffffffff
+-0.625000 -2.125000 0.000000
+dwColor: ffffffff
+-0.375000 -2.125000 0.000000
+dwColor: ffffffff
+-0.125000 -2.125000 0.000000
+dwColor: ffffffff
+0.125000 -2.125000 0.000000
+dwColor: ffffffff
+0.375000 -2.125000 0.000000
+dwColor: ffffffff
+0.625000 -2.125000 0.000000
+dwColor: ffffffff
+0.875000 -2.125000 0.000000
+dwColor: ffffffff
+1.125000 -2.125000 0.000000
+dwColor: ffffffff
+1.375000 -2.125000 0.000000
+dwColor: ffffffff
+1.625000 -2.125000 0.000000
+dwColor: ffffffff
+1.875000 -2.125000 0.000000
+dwColor: ffffffff
+2.125000 -2.125000 0.000000
+dwColor: ffffffff
+2.375000 -2.125000 0.000000
+dwColor: ffffffff
+2.625000 -2.125000 0.000000
+dwColor: ffffffff
+2.875000 -2.125000 0.000000
+dwColor: ffffffff
+3.125000 -2.125000 0.000000
+dwColor: ffffffff
+3.375000 -2.125000 0.000000
+dwColor: ffffffff
+3.625000 -2.125000 0.000000
+dwColor: ffffffff
+3.875000 -2.125000 0.000000
+dwColor: ffffffff
+4.125000 -2.125000 0.000000
+dwColor: ffffffff
+4.375000 -2.125000 0.000000
+dwColor: ffffffff
+4.625000 -2.125000 0.000000
+dwColor: ffffffff
+4.875000 -2.125000 0.000000
+dwColor: ffffffff
+-4.875000 -2.375000 0.000000
+dwColor: ffffffff
+-4.625000 -2.375000 0.000000
+dwColor: ffffffff
+-4.375000 -2.375000 0.000000
+dwColor: ffffffff
+-4.125000 -2.375000 0.000000
+dwColor: ffffffff
+-3.875000 -2.375000 0.000000
+dwColor: ffffffff
+-3.625000 -2.375000 0.000000
+dwColor: ffffffff
+-3.375000 -2.375000 0.000000
+dwColor: ffffffff
+-3.125000 -2.375000 0.000000
+dwColor: ffffffff
+-2.875000 -2.375000 0.000000
+dwColor: ffffffff
+-2.625000 -2.375000 0.000000
+dwColor: ffffffff
+-2.375000 -2.375000 0.000000
+dwColor: ffffffff
+-2.125000 -2.375000 0.000000
+dwColor: ffffffff
+-1.875000 -2.375000 0.000000
+dwColor: ffffffff
+-1.625000 -2.375000 0.000000
+dwColor: ffffffff
+-1.375000 -2.375000 0.000000
+dwColor: ffffffff
+-1.125000 -2.375000 0.000000
+dwColor: ffffffff
+-0.875000 -2.375000 0.000000
+dwColor: ffffffff
+-0.625000 -2.375000 0.000000
+dwColor: ffffffff
+-0.375000 -2.375000 0.000000
+dwColor: ffffffff
+-0.125000 -2.375000 0.000000
+dwColor: ffffffff
+0.125000 -2.375000 0.000000
+dwColor: ffffffff
+0.375000 -2.375000 0.000000
+dwColor: ffffffff
+0.625000 -2.375000 0.000000
+dwColor: ffffffff
+0.875000 -2.375000 0.000000
+dwColor: ffffffff
+1.125000 -2.375000 0.000000
+dwColor: ffffffff
+1.375000 -2.375000 0.000000
+dwColor: ffffffff
+1.625000 -2.375000 0.000000
+dwColor: ffffffff
+1.875000 -2.375000 0.000000
+dwColor: ffffffff
+2.125000 -2.375000 0.000000
+dwColor: ffffffff
+2.375000 -2.375000 0.000000
+dwColor: ffffffff
+2.625000 -2.375000 0.000000
+dwColor: ffffffff
+2.875000 -2.375000 0.000000
+dwColor: ffffffff
+3.125000 -2.375000 0.000000
+dwColor: ffffffff
+3.375000 -2.375000 0.000000
+dwColor: ffffffff
+3.625000 -2.375000 0.000000
+dwColor: ffffffff
+3.875000 -2.375000 0.000000
+dwColor: ffffffff
+4.125000 -2.375000 0.000000
+dwColor: ffffffff
+4.375000 -2.375000 0.000000
+dwColor: ffffffff
+4.625000 -2.375000 0.000000
+dwColor: ffffffff
+4.875000 -2.375000 0.000000
+dwColor: ffffffff
+-4.875000 -2.625000 0.000000
+dwColor: ffffffff
+-4.625000 -2.625000 0.000000
+dwColor: ffffffff
+-4.375000 -2.625000 0.000000
+dwColor: ffffffff
+-4.125000 -2.625000 0.000000
+dwColor: ffffffff
+-3.875000 -2.625000 0.000000
+dwColor: ffffffff
+-3.625000 -2.625000 0.000000
+dwColor: ffffffff
+-3.375000 -2.625000 0.000000
+dwColor: ffffffff
+-3.125000 -2.625000 0.000000
+dwColor: ffffffff
+-2.875000 -2.625000 0.000000
+dwColor: ffffffff
+-2.625000 -2.625000 0.000000
+dwColor: ffffffff
+-2.375000 -2.625000 0.000000
+dwColor: ffffffff
+-2.125000 -2.625000 0.000000
+dwColor: ffffffff
+-1.875000 -2.625000 0.000000
+dwColor: ffffffff
+-1.625000 -2.625000 0.000000
+dwColor: ffffffff
+-1.375000 -2.625000 0.000000
+dwColor: ffffffff
+-1.125000 -2.625000 0.000000
+dwColor: ffffffff
+-0.875000 -2.625000 0.000000
+dwColor: ffffffff
+-0.625000 -2.625000 0.000000
+dwColor: ffffffff
+-0.375000 -2.625000 0.000000
+dwColor: ffffffff
+-0.125000 -2.625000 0.000000
+dwColor: ffffffff
+0.125000 -2.625000 0.000000
+dwColor: ffffffff
+0.375000 -2.625000 0.000000
+dwColor: ffffffff
+0.625000 -2.625000 0.000000
+dwColor: ffffffff
+0.875000 -2.625000 0.000000
+dwColor: ffffffff
+1.125000 -2.625000 0.000000
+dwColor: ffffffff
+1.375000 -2.625000 0.000000
+dwColor: ffffffff
+1.625000 -2.625000 0.000000
+dwColor: ffffffff
+1.875000 -2.625000 0.000000
+dwColor: ffffffff
+2.125000 -2.625000 0.000000
+dwColor: ffffffff
+2.375000 -2.625000 0.000000
+dwColor: ffffffff
+2.625000 -2.625000 0.000000
+dwColor: ffffffff
+2.875000 -2.625000 0.000000
+dwColor: ffffffff
+3.125000 -2.625000 0.000000
+dwColor: ffffffff
+3.375000 -2.625000 0.000000
+dwColor: ffffffff
+3.625000 -2.625000 0.000000
+dwColor: ffffffff
+3.875000 -2.625000 0.000000
+dwColor: ffffffff
+4.125000 -2.625000 0.000000
+dwColor: ffffffff
+4.375000 -2.625000 0.000000
+dwColor: ffffffff
+4.625000 -2.625000 0.000000
+dwColor: ffffffff
+4.875000 -2.625000 0.000000
+dwColor: ffffffff
+-4.875000 -2.875000 0.000000
+dwColor: ffffffff
+-4.625000 -2.875000 0.000000
+dwColor: ffffffff
+-4.375000 -2.875000 0.000000
+dwColor: ffffffff
+-4.125000 -2.875000 0.000000
+dwColor: ffffffff
+-3.875000 -2.875000 0.000000
+dwColor: ffffffff
+-3.625000 -2.875000 0.000000
+dwColor: ffffffff
+-3.375000 -2.875000 0.000000
+dwColor: ffffffff
+-3.125000 -2.875000 0.000000
+dwColor: ffffffff
+-2.875000 -2.875000 0.000000
+dwColor: ffffffff
+-2.625000 -2.875000 0.000000
+dwColor: ffffffff
+-2.375000 -2.875000 0.000000
+dwColor: ffffffff
+-2.125000 -2.875000 0.000000
+dwColor: ffffffff
+-1.875000 -2.875000 0.000000
+dwColor: ffffffff
+-1.625000 -2.875000 0.000000
+dwColor: ffffffff
+-1.375000 -2.875000 0.000000
+dwColor: ffffffff
+-1.125000 -2.875000 0.000000
+dwColor: ffffffff
+-0.875000 -2.875000 0.000000
+dwColor: ffffffff
+-0.625000 -2.875000 0.000000
+dwColor: ffffffff
+-0.375000 -2.875000 0.000000
+dwColor: ffffffff
+-0.125000 -2.875000 0.000000
+dwColor: ffffffff
+0.125000 -2.875000 0.000000
+dwColor: ffffffff
+0.375000 -2.875000 0.000000
+dwColor: ffffffff
+0.625000 -2.875000 0.000000
+dwColor: ffffffff
+0.875000 -2.875000 0.000000
+dwColor: ffffffff
+1.125000 -2.875000 0.000000
+dwColor: ffffffff
+1.375000 -2.875000 0.000000
+dwColor: ffffffff
+1.625000 -2.875000 0.000000
+dwColor: ffffffff
+1.875000 -2.875000 0.000000
+dwColor: ffffffff
+2.125000 -2.875000 0.000000
+dwColor: ffffffff
+2.375000 -2.875000 0.000000
+dwColor: ffffffff
+2.625000 -2.875000 0.000000
+dwColor: ffffffff
+2.875000 -2.875000 0.000000
+dwColor: ffffffff
+3.125000 -2.875000 0.000000
+dwColor: ffffffff
+3.375000 -2.875000 0.000000
+dwColor: ffffffff
+3.625000 -2.875000 0.000000
+dwColor: ffffffff
+3.875000 -2.875000 0.000000
+dwColor: ffffffff
+4.125000 -2.875000 0.000000
+dwColor: ffffffff
+4.375000 -2.875000 0.000000
+dwColor: ffffffff
+4.625000 -2.875000 0.000000
+dwColor: ffffffff
+4.875000 -2.875000 0.000000
+dwColor: ffffffff
+-4.875000 -3.125000 0.000000
+dwColor: ffffffff
+-4.625000 -3.125000 0.000000
+dwColor: ffffffff
+-4.375000 -3.125000 0.000000
+dwColor: ffffffff
+-4.125000 -3.125000 0.000000
+dwColor: ffffffff
+-3.875000 -3.125000 0.000000
+dwColor: ffffffff
+-3.625000 -3.125000 0.000000
+dwColor: ffffffff
+-3.375000 -3.125000 0.000000
+dwColor: ffffffff
+-3.125000 -3.125000 0.000000
+dwColor: ffffffff
+-2.875000 -3.125000 0.000000
+dwColor: ffffffff
+-2.625000 -3.125000 0.000000
+dwColor: ffffffff
+-2.375000 -3.125000 0.000000
+dwColor: ffffffff
+-2.125000 -3.125000 0.000000
+dwColor: ffffffff
+-1.875000 -3.125000 0.000000
+dwColor: ffffffff
+-1.625000 -3.125000 0.000000
+dwColor: ffffffff
+-1.375000 -3.125000 0.000000
+dwColor: ffffffff
+-1.125000 -3.125000 0.000000
+dwColor: ffffffff
+-0.875000 -3.125000 0.000000
+dwColor: ffffffff
+-0.625000 -3.125000 0.000000
+dwColor: ffffffff
+-0.375000 -3.125000 0.000000
+dwColor: ffffffff
+-0.125000 -3.125000 0.000000
+dwColor: ffffffff
+0.125000 -3.125000 0.000000
+dwColor: ffffffff
+0.375000 -3.125000 0.000000
+dwColor: ffffffff
+0.625000 -3.125000 0.000000
+dwColor: ffffffff
+0.875000 -3.125000 0.000000
+dwColor: ffffffff
+1.125000 -3.125000 0.000000
+dwColor: ffffffff
+1.375000 -3.125000 0.000000
+dwColor: ffffffff
+1.625000 -3.125000 0.000000
+dwColor: ffffffff
+1.875000 -3.125000 0.000000
+dwColor: ffffffff
+2.125000 -3.125000 0.000000
+dwColor: ffffffff
+2.375000 -3.125000 0.000000
+dwColor: ffffffff
+2.625000 -3.125000 0.000000
+dwColor: ffffffff
+2.875000 -3.125000 0.000000
+dwColor: ffffffff
+3.125000 -3.125000 0.000000
+dwColor: ffffffff
+3.375000 -3.125000 0.000000
+dwColor: ffffffff
+3.625000 -3.125000 0.000000
+dwColor: ffffffff
+3.875000 -3.125000 0.000000
+dwColor: ffffffff
+4.125000 -3.125000 0.000000
+dwColor: ffffffff
+4.375000 -3.125000 0.000000
+dwColor: ffffffff
+4.625000 -3.125000 0.000000
+dwColor: ffffffff
+4.875000 -3.125000 0.000000
+dwColor: ffffffff
+-4.875000 -3.375000 0.000000
+dwColor: ffffffff
+-4.625000 -3.375000 0.000000
+dwColor: ffffffff
+-4.375000 -3.375000 0.000000
+dwColor: ffffffff
+-4.125000 -3.375000 0.000000
+dwColor: ffffffff
+-3.875000 -3.375000 0.000000
+dwColor: ffffffff
+-3.625000 -3.375000 0.000000
+dwColor: ffffffff
+-3.375000 -3.375000 0.000000
+dwColor: ffffffff
+-3.125000 -3.375000 0.000000
+dwColor: ffffffff
+-2.875000 -3.375000 0.000000
+dwColor: ffffffff
+-2.625000 -3.375000 0.000000
+dwColor: ffffffff
+-2.375000 -3.375000 0.000000
+dwColor: ffffffff
+-2.125000 -3.375000 0.000000
+dwColor: ffffffff
+-1.875000 -3.375000 0.000000
+dwColor: ffffffff
+-1.625000 -3.375000 0.000000
+dwColor: ffffffff
+-1.375000 -3.375000 0.000000
+dwColor: ffffffff
+-1.125000 -3.375000 0.000000
+dwColor: ffffffff
+-0.875000 -3.375000 0.000000
+dwColor: ffffffff
+-0.625000 -3.375000 0.000000
+dwColor: ffffffff
+-0.375000 -3.375000 0.000000
+dwColor: ffffffff
+-0.125000 -3.375000 0.000000
+dwColor: ffffffff
+0.125000 -3.375000 0.000000
+dwColor: ffffffff
+0.375000 -3.375000 0.000000
+dwColor: ffffffff
+0.625000 -3.375000 0.000000
+dwColor: ffffffff
+0.875000 -3.375000 0.000000
+dwColor: ffffffff
+1.125000 -3.375000 0.000000
+dwColor: ffffffff
+1.375000 -3.375000 0.000000
+dwColor: ffffffff
+1.625000 -3.375000 0.000000
+dwColor: ffffffff
+1.875000 -3.375000 0.000000
+dwColor: ffffffff
+2.125000 -3.375000 0.000000
+dwColor: ffffffff
+2.375000 -3.375000 0.000000
+dwColor: ffffffff
+2.625000 -3.375000 0.000000
+dwColor: ffffffff
+2.875000 -3.375000 0.000000
+dwColor: ffffffff
+3.125000 -3.375000 0.000000
+dwColor: ffffffff
+3.375000 -3.375000 0.000000
+dwColor: ffffffff
+3.625000 -3.375000 0.000000
+dwColor: ffffffff
+3.875000 -3.375000 0.000000
+dwColor: ffffffff
+4.125000 -3.375000 0.000000
+dwColor: ffffffff
+4.375000 -3.375000 0.000000
+dwColor: ffffffff
+4.625000 -3.375000 0.000000
+dwColor: ffffffff
+4.875000 -3.375000 0.000000
+dwColor: ffffffff
+-4.875000 -3.625000 0.000000
+dwColor: ffffffff
+-4.625000 -3.625000 0.000000
+dwColor: ffffffff
+-4.375000 -3.625000 0.000000
+dwColor: ffffffff
+-4.125000 -3.625000 0.000000
+dwColor: ffffffff
+-3.875000 -3.625000 0.000000
+dwColor: ffffffff
+-3.625000 -3.625000 0.000000
+dwColor: ffffffff
+-3.375000 -3.625000 0.000000
+dwColor: ffffffff
+-3.125000 -3.625000 0.000000
+dwColor: ffffffff
+-2.875000 -3.625000 0.000000
+dwColor: ffffffff
+-2.625000 -3.625000 0.000000
+dwColor: ffffffff
+-2.375000 -3.625000 0.000000
+dwColor: ffffffff
+-2.125000 -3.625000 0.000000
+dwColor: ffffffff
+-1.875000 -3.625000 0.000000
+dwColor: ffffffff
+-1.625000 -3.625000 0.000000
+dwColor: ffffffff
+-1.375000 -3.625000 0.000000
+dwColor: ffffffff
+-1.125000 -3.625000 0.000000
+dwColor: ffffffff
+-0.875000 -3.625000 0.000000
+dwColor: ffffffff
+-0.625000 -3.625000 0.000000
+dwColor: ffffffff
+-0.375000 -3.625000 0.000000
+dwColor: ffffffff
+-0.125000 -3.625000 0.000000
+dwColor: ffffffff
+0.125000 -3.625000 0.000000
+dwColor: ffffffff
+0.375000 -3.625000 0.000000
+dwColor: ffffffff
+0.625000 -3.625000 0.000000
+dwColor: ffffffff
+0.875000 -3.625000 0.000000
+dwColor: ffffffff
+1.125000 -3.625000 0.000000
+dwColor: ffffffff
+1.375000 -3.625000 0.000000
+dwColor: ffffffff
+1.625000 -3.625000 0.000000
+dwColor: ffffffff
+1.875000 -3.625000 0.000000
+dwColor: ffffffff
+2.125000 -3.625000 0.000000
+dwColor: ffffffff
+2.375000 -3.625000 0.000000
+dwColor: ffffffff
+2.625000 -3.625000 0.000000
+dwColor: ffffffff
+2.875000 -3.625000 0.000000
+dwColor: ffffffff
+3.125000 -3.625000 0.000000
+dwColor: ffffffff
+3.375000 -3.625000 0.000000
+dwColor: ffffffff
+3.625000 -3.625000 0.000000
+dwColor: ffffffff
+3.875000 -3.625000 0.000000
+dwColor: ffffffff
+4.125000 -3.625000 0.000000
+dwColor: ffffffff
+4.375000 -3.625000 0.000000
+dwColor: ffffffff
+4.625000 -3.625000 0.000000
+dwColor: ffffffff
+4.875000 -3.625000 0.000000
+dwColor: ffffffff
+-4.875000 -3.875000 0.000000
+dwColor: ffffffff
+-4.625000 -3.875000 0.000000
+dwColor: ffffffff
+-4.375000 -3.875000 0.000000
+dwColor: ffffffff
+-4.125000 -3.875000 0.000000
+dwColor: ffffffff
+-3.875000 -3.875000 0.000000
+dwColor: ffffffff
+-3.625000 -3.875000 0.000000
+dwColor: ffffffff
+-3.375000 -3.875000 0.000000
+dwColor: ffffffff
+-3.125000 -3.875000 0.000000
+dwColor: ffffffff
+-2.875000 -3.875000 0.000000
+dwColor: ffffffff
+-2.625000 -3.875000 0.000000
+dwColor: ffffffff
+-2.375000 -3.875000 0.000000
+dwColor: ffffffff
+-2.125000 -3.875000 0.000000
+dwColor: ffffffff
+-1.875000 -3.875000 0.000000
+dwColor: ffffffff
+-1.625000 -3.875000 0.000000
+dwColor: ffffffff
+-1.375000 -3.875000 0.000000
+dwColor: ffffffff
+-1.125000 -3.875000 0.000000
+dwColor: ffffffff
+-0.875000 -3.875000 0.000000
+dwColor: ffffffff
+-0.625000 -3.875000 0.000000
+dwColor: ffffffff
+-0.375000 -3.875000 0.000000
+dwColor: ffffffff
+-0.125000 -3.875000 0.000000
+dwColor: ffffffff
+0.125000 -3.875000 0.000000
+dwColor: ffffffff
+0.375000 -3.875000 0.000000
+dwColor: ffffffff
+0.625000 -3.875000 0.000000
+dwColor: ffffffff
+0.875000 -3.875000 0.000000
+dwColor: ffffffff
+1.125000 -3.875000 0.000000
+dwColor: ffffffff
+1.375000 -3.875000 0.000000
+dwColor: ffffffff
+1.625000 -3.875000 0.000000
+dwColor: ffffffff
+1.875000 -3.875000 0.000000
+dwColor: ffffffff
+2.125000 -3.875000 0.000000
+dwColor: ffffffff
+2.375000 -3.875000 0.000000
+dwColor: ffffffff
+2.625000 -3.875000 0.000000
+dwColor: ffffffff
+2.875000 -3.875000 0.000000
+dwColor: ffffffff
+3.125000 -3.875000 0.000000
+dwColor: ffffffff
+3.375000 -3.875000 0.000000
+dwColor: ffffffff
+3.625000 -3.875000 0.000000
+dwColor: ffffffff
+3.875000 -3.875000 0.000000
+dwColor: ffffffff
+4.125000 -3.875000 0.000000
+dwColor: ffffffff
+4.375000 -3.875000 0.000000
+dwColor: ffffffff
+4.625000 -3.875000 0.000000
+dwColor: ffffffff
+4.875000 -3.875000 0.000000
+dwColor: ffffffff
+-4.875000 -4.125000 0.000000
+dwColor: ffffffff
+-4.625000 -4.125000 0.000000
+dwColor: ffffffff
+-4.375000 -4.125000 0.000000
+dwColor: ffffffff
+-4.125000 -4.125000 0.000000
+dwColor: ffffffff
+-3.875000 -4.125000 0.000000
+dwColor: ffffffff
+-3.625000 -4.125000 0.000000
+dwColor: ffffffff
+-3.375000 -4.125000 0.000000
+dwColor: ffffffff
+-3.125000 -4.125000 0.000000
+dwColor: ffffffff
+-2.875000 -4.125000 0.000000
+dwColor: ffffffff
+-2.625000 -4.125000 0.000000
+dwColor: ffffffff
+-2.375000 -4.125000 0.000000
+dwColor: ffffffff
+-2.125000 -4.125000 0.000000
+dwColor: ffffffff
+-1.875000 -4.125000 0.000000
+dwColor: ffffffff
+-1.625000 -4.125000 0.000000
+dwColor: ffffffff
+-1.375000 -4.125000 0.000000
+dwColor: ffffffff
+-1.125000 -4.125000 0.000000
+dwColor: ffffffff
+-0.875000 -4.125000 0.000000
+dwColor: ffffffff
+-0.625000 -4.125000 0.000000
+dwColor: ffffffff
+-0.375000 -4.125000 0.000000
+dwColor: ffffffff
+-0.125000 -4.125000 0.000000
+dwColor: ffffffff
+0.125000 -4.125000 0.000000
+dwColor: ffffffff
+0.375000 -4.125000 0.000000
+dwColor: ffffffff
+0.625000 -4.125000 0.000000
+dwColor: ffffffff
+0.875000 -4.125000 0.000000
+dwColor: ffffffff
+1.125000 -4.125000 0.000000
+dwColor: ffffffff
+1.375000 -4.125000 0.000000
+dwColor: ffffffff
+1.625000 -4.125000 0.000000
+dwColor: ffffffff
+1.875000 -4.125000 0.000000
+dwColor: ffffffff
+2.125000 -4.125000 0.000000
+dwColor: ffffffff
+2.375000 -4.125000 0.000000
+dwColor: ffffffff
+2.625000 -4.125000 0.000000
+dwColor: ffffffff
+2.875000 -4.125000 0.000000
+dwColor: ffffffff
+3.125000 -4.125000 0.000000
+dwColor: ffffffff
+3.375000 -4.125000 0.000000
+dwColor: ffffffff
+3.625000 -4.125000 0.000000
+dwColor: ffffffff
+3.875000 -4.125000 0.000000
+dwColor: ffffffff
+4.125000 -4.125000 0.000000
+dwColor: ffffffff
+4.375000 -4.125000 0.000000
+dwColor: ffffffff
+4.625000 -4.125000 0.000000
+dwColor: ffffffff
+4.875000 -4.125000 0.000000
+dwColor: ffffffff
+-4.875000 -4.375000 0.000000
+dwColor: ffffffff
+-4.625000 -4.375000 0.000000
+dwColor: ffffffff
+-4.375000 -4.375000 0.000000
+dwColor: ffffffff
+-4.125000 -4.375000 0.000000
+dwColor: ffffffff
+-3.875000 -4.375000 0.000000
+dwColor: ffffffff
+-3.625000 -4.375000 0.000000
+dwColor: ffffffff
+-3.375000 -4.375000 0.000000
+dwColor: ffffffff
+-3.125000 -4.375000 0.000000
+dwColor: ffffffff
+-2.875000 -4.375000 0.000000
+dwColor: ffffffff
+-2.625000 -4.375000 0.000000
+dwColor: ffffffff
+-2.375000 -4.375000 0.000000
+dwColor: ffffffff
+-2.125000 -4.375000 0.000000
+dwColor: ffffffff
+-1.875000 -4.375000 0.000000
+dwColor: ffffffff
+-1.625000 -4.375000 0.000000
+dwColor: ffffffff
+-1.375000 -4.375000 0.000000
+dwColor: ffffffff
+-1.125000 -4.375000 0.000000
+dwColor: ffffffff
+-0.875000 -4.375000 0.000000
+dwColor: ffffffff
+-0.625000 -4.375000 0.000000
+dwColor: ffffffff
+-0.375000 -4.375000 0.000000
+dwColor: ffffffff
+-0.125000 -4.375000 0.000000
+dwColor: ffffffff
+0.125000 -4.375000 0.000000
+dwColor: ffffffff
+0.375000 -4.375000 0.000000
+dwColor: ffffffff
+0.625000 -4.375000 0.000000
+dwColor: ffffffff
+0.875000 -4.375000 0.000000
+dwColor: ffffffff
+1.125000 -4.375000 0.000000
+dwColor: ffffffff
+1.375000 -4.375000 0.000000
+dwColor: ffffffff
+1.625000 -4.375000 0.000000
+dwColor: ffffffff
+1.875000 -4.375000 0.000000
+dwColor: ffffffff
+2.125000 -4.375000 0.000000
+dwColor: ffffffff
+2.375000 -4.375000 0.000000
+dwColor: ffffffff
+2.625000 -4.375000 0.000000
+dwColor: ffffffff
+2.875000 -4.375000 0.000000
+dwColor: ffffffff
+3.125000 -4.375000 0.000000
+dwColor: ffffffff
+3.375000 -4.375000 0.000000
+dwColor: ffffffff
+3.625000 -4.375000 0.000000
+dwColor: ffffffff
+3.875000 -4.375000 0.000000
+dwColor: ffffffff
+4.125000 -4.375000 0.000000
+dwColor: ffffffff
+4.375000 -4.375000 0.000000
+dwColor: ffffffff
+4.625000 -4.375000 0.000000
+dwColor: ffffffff
+4.875000 -4.375000 0.000000
+dwColor: ffffffff
+-4.875000 -4.625000 0.000000
+dwColor: ffffffff
+-4.625000 -4.625000 0.000000
+dwColor: ffffffff
+-4.375000 -4.625000 0.000000
+dwColor: ffffffff
+-4.125000 -4.625000 0.000000
+dwColor: ffffffff
+-3.875000 -4.625000 0.000000
+dwColor: ffffffff
+-3.625000 -4.625000 0.000000
+dwColor: ffffffff
+-3.375000 -4.625000 0.000000
+dwColor: ffffffff
+-3.125000 -4.625000 0.000000
+dwColor: ffffffff
+-2.875000 -4.625000 0.000000
+dwColor: ffffffff
+-2.625000 -4.625000 0.000000
+dwColor: ffffffff
+-2.375000 -4.625000 0.000000
+dwColor: ffffffff
+-2.125000 -4.625000 0.000000
+dwColor: ffffffff
+-1.875000 -4.625000 0.000000
+dwColor: ffffffff
+-1.625000 -4.625000 0.000000
+dwColor: ffffffff
+-1.375000 -4.625000 0.000000
+dwColor: ffffffff
+-1.125000 -4.625000 0.000000
+dwColor: ffffffff
+-0.875000 -4.625000 0.000000
+dwColor: ffffffff
+-0.625000 -4.625000 0.000000
+dwColor: ffffffff
+-0.375000 -4.625000 0.000000
+dwColor: ffffffff
+-0.125000 -4.625000 0.000000
+dwColor: ffffffff
+0.125000 -4.625000 0.000000
+dwColor: ffffffff
+0.375000 -4.625000 0.000000
+dwColor: ffffffff
+0.625000 -4.625000 0.000000
+dwColor: ffffffff
+0.875000 -4.625000 0.000000
+dwColor: ffffffff
+1.125000 -4.625000 0.000000
+dwColor: ffffffff
+1.375000 -4.625000 0.000000
+dwColor: ffffffff
+1.625000 -4.625000 0.000000
+dwColor: ffffffff
+1.875000 -4.625000 0.000000
+dwColor: ffffffff
+2.125000 -4.625000 0.000000
+dwColor: ffffffff
+2.375000 -4.625000 0.000000
+dwColor: ffffffff
+2.625000 -4.625000 0.000000
+dwColor: ffffffff
+2.875000 -4.625000 0.000000
+dwColor: ffffffff
+3.125000 -4.625000 0.000000
+dwColor: ffffffff
+3.375000 -4.625000 0.000000
+dwColor: ffffffff
+3.625000 -4.625000 0.000000
+dwColor: ffffffff
+3.875000 -4.625000 0.000000
+dwColor: ffffffff
+4.125000 -4.625000 0.000000
+dwColor: ffffffff
+4.375000 -4.625000 0.000000
+dwColor: ffffffff
+4.625000 -4.625000 0.000000
+dwColor: ffffffff
+4.875000 -4.625000 0.000000
+dwColor: ffffffff
+-4.875000 -4.875000 0.000000
+dwColor: ffffffff
+-4.625000 -4.875000 0.000000
+dwColor: ffffffff
+-4.375000 -4.875000 0.000000
+dwColor: ffffffff
+-4.125000 -4.875000 0.000000
+dwColor: ffffffff
+-3.875000 -4.875000 0.000000
+dwColor: ffffffff
+-3.625000 -4.875000 0.000000
+dwColor: ffffffff
+-3.375000 -4.875000 0.000000
+dwColor: ffffffff
+-3.125000 -4.875000 0.000000
+dwColor: ffffffff
+-2.875000 -4.875000 0.000000
+dwColor: ffffffff
+-2.625000 -4.875000 0.000000
+dwColor: ffffffff
+-2.375000 -4.875000 0.000000
+dwColor: ffffffff
+-2.125000 -4.875000 0.000000
+dwColor: ffffffff
+-1.875000 -4.875000 0.000000
+dwColor: ffffffff
+-1.625000 -4.875000 0.000000
+dwColor: ffffffff
+-1.375000 -4.875000 0.000000
+dwColor: ffffffff
+-1.125000 -4.875000 0.000000
+dwColor: ffffffff
+-0.875000 -4.875000 0.000000
+dwColor: ffffffff
+-0.625000 -4.875000 0.000000
+dwColor: ffffffff
+-0.375000 -4.875000 0.000000
+dwColor: ffffffff
+-0.125000 -4.875000 0.000000
+dwColor: ffffffff
+0.125000 -4.875000 0.000000
+dwColor: ffffffff
+0.375000 -4.875000 0.000000
+dwColor: ffffffff
+0.625000 -4.875000 0.000000
+dwColor: ffffffff
+0.875000 -4.875000 0.000000
+dwColor: ffffffff
+1.125000 -4.875000 0.000000
+dwColor: ffffffff
+1.375000 -4.875000 0.000000
+dwColor: ffffffff
+1.625000 -4.875000 0.000000
+dwColor: ffffffff
+1.875000 -4.875000 0.000000
+dwColor: ffffffff
+2.125000 -4.875000 0.000000
+dwColor: ffffffff
+2.375000 -4.875000 0.000000
+dwColor: ffffffff
+2.625000 -4.875000 0.000000
+dwColor: ffffffff
+2.875000 -4.875000 0.000000
+dwColor: ffffffff
+3.125000 -4.875000 0.000000
+dwColor: ffffffff
+3.375000 -4.875000 0.000000
+dwColor: ffffffff
+3.625000 -4.875000 0.000000
+dwColor: ffffffff
+3.875000 -4.875000 0.000000
+dwColor: ffffffff
+4.125000 -4.875000 0.000000
+dwColor: ffffffff
+4.375000 -4.875000 0.000000
+dwColor: ffffffff
+4.625000 -4.875000 0.000000
+dwColor: ffffffff
+4.875000 -4.875000 0.000000
+dwColor: ffffffff
+fGridSize: 0.500000
+fZOffset: 0.000000
+keyNumber: 0
+AffByScl: 1
+RotFromView: 0
+fOffsetHeight: 0.100000
+StartTime: 0
+KEYPOINTCOUNT: 1
+InterpolateMode: 0
+TimeSpan: -1
+Position: 0.000000, 0.000000, 0.000000
+Color: -922797526
+Scale: 1.000000
+Direction: 0.707107, 0.000000, 0.000000, 0.707107
+Rad_2D: 0.000000
+CtrlMethodCount: 0

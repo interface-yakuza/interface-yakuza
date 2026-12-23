@@ -1,0 +1,11 @@
+{
+  "slot": "carregamento_18",
+  "versao": 9,
+  "variante": "guerreiro_negro",
+  "provedor": "openai",
+  "modelo": "gpt-image-2",
+  "tamanho": "1536x1024",
+  "prompt": "Edit the attached image and keep it exactly the same: same pose, expression, hair, sword, fur coat, armor, white tiger, mountains, banners, snow, composition, line work and ink texture. Change only one thing: the warrior is a Black man, with the facial features of a handsome Black man on his face, and his skin on the face, neck and forearm is drawn strictly in monochrome: deep charcoal gray ink tones with lighter gray and white highlights, with no brown, no orange and no warm color at all, matching the black, white and gray ink rendering of the rest of the image. The black and red irezumi dragon tattoo on his forearm stays, and stays clearly visible on the dark gray skin. The white tiger stays unchanged.\n\nWide cinematic composition with the main subject centered and kept inside the central 60% of the width, so the image can be cropped to 4:3, 5:4 and 16:9. The bottom 22% of the image must be a calm, almost black area with no important details (it will be covered by a banner).\n\nThe ONLY text allowed in the whole image is the single word \"YAKUZA\", spelled exactly, written once; no other letters, no kanji, no numbers, no signatures, no watermarks. The word must be original brush calligraphy, not imitating any existing game or brand logo (especially not the Sega 'Yakuza' game logo). No characters from existing franchises (no anime characters, no esports team logos). No demons, no oni, no hannya, no monsters, no horned creatures, no horned helmets, no fierce or demonic masks, no masks used as decoration. No green, blue, yellow or purple tones.",
+  "data": "2026-11-05T02:17:56",
+  "aprovada_em": "2026-11-05T02:20:36"
+}

@@ -1,0 +1,40 @@
+# Lista de permissão: tudo fica de fora, menos o que é liberado abaixo.
+# Camadas: codigo\ (os programas), conteudo\ (o que se edita), entradas\ (arquivos do jogo e de terceiros), testes\,
+# ferramentas\ e docs\. O que é só deste PC fica em local\ e nas pastas geradas (saida\, distribuicao\), fora do git.
+# O conferidor (ferramentas/conferir.py) confere antes de cada commit.
+/*
+!/.gitignore
+!/.gitattributes
+!/.githooks/
+!/LICENSE
+!/README.md
+!/codigo/
+!/conteudo/
+!/entradas/
+!/testes/
+!/ferramentas/
+!/docs/
+
+# entradas: tudo, menos a cópia extraída do Python embutido (a montagem a recria a partir do zip)
+/entradas/ferramentas/python_embutido/conteudo/
+# prints reais da Caça ao Tesouro (nomes de jogadores e chat): só aceitação local, nunca no repositório
+/entradas/caca_ao_tesouro/
+
+# conteudo: só a arte própria aprovada e os anéis das torres; das coberturas, só a receita
+/conteudo/arte/*
+!/conteudo/arte/aprovada/
+!/conteudo/arte/opcoes/
+!/conteudo/arte/torres/
+/conteudo/receitas/coberturas/*
+!/conteudo/receitas/coberturas/*.json
+
+/codigo/configurador/bin/
+/codigo/configurador/obj/
+
+# em qualquer pasta liberada
+__pycache__/
+*.pyc
+*.tmp
+*.novo
+*.local.*
+local.json

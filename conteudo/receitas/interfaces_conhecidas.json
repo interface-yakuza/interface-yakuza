@@ -1,0 +1,10 @@
+{
+ "nota": "Assinaturas do interfaces.pck de cada versão publicada (gerar_conteudo.py). Mantém o reconhecimento das versões cujos pacotes saíram do disco; não apague entradas.",
+ "assinaturas": {
+  "49142591e56ef25a23cf97a7ca7db0422b254592b9613b078975b8ec6033108b": "v0.1.0",
+  "e1ee41a2193d5160ee347f35c77fb6f00473bd68801200c060de4063bf00de21": "v0.1.1",
+  "79df02be1ae8b631a9ea649ffd1d53c6f2bd6260692fd24b11ba25f2c4324ba6": "v0.1.2",
+  "ccffa50fe6af49e681cd381818ab50bbd971fe61306ba153d3b5bb5ee538b862": "v1.0.0",
+  "82d34b6c4f9ec3572b5870550cbf3919e46a03179ec465cca25502557fa449cc": "v1.1.0"
+ }
+}

@@ -1,0 +1,38 @@
+{
+  "nota": "Receita de skins de armas (skins_armas.py). Cada entrada: alvo = id da arma que muda; origem = id da arma ou arma de moda cujo visual é copiado (ou modelo = caminho .ecm); opcionais: chao ('origem' padrão | 'manter' | caminho .ecm), icone ('manter' padrão | 'origem'), subtipo (EXPERIMENTAL, ex.: 'Arco': usa as animações do tipo; só dentro do mesmo grupo), ativo (false desliga), nome_alvo (confere o nome), nota. Os ids vêm de um visualizador de itens. Teste com: python skins_armas.py aplicar --simular",
+  "skins": [
+    {
+      "alvo": 14891,
+      "nome_alvo": "★Alma Estilhaçada",
+      "origem": 62392,
+      "subtipo": "Arco",
+      "nota": "Besta nv 99 com o visual do Arco: Andrômeda (moda GalaxyBow) e animação de arco; igual ao elements.data recebido em 03/11/2026"
+    },
+    {
+      "alvo": 14887,
+      "nome_alvo": "★Supernova",
+      "origem": 61706,
+      "subtipo": "Arco",
+      "nota": "Besta Supernova com o visual do Arco da Águia Branca (moda, illusion/airbornbow, 15 efeitos) e animação de arco (trocado em 08/11/2026; antes: 60915 Startdust Crusaders)"
+    },
+    {
+      "alvo": 14892,
+      "nome_alvo": "★★Trovão Celestial",
+      "origem": 61710,
+      "subtipo": "Arco",
+      "nota": "Besta Trovão Celestial com o visual do Arco do Comensal da Morte (moda, illusion/deatheaterbow, 31 efeitos) e animação de arco (08/11/2026)"
+    },
+    {
+      "alvo": 14920,
+      "nome_alvo": "★Roda do Rei Entrópico",
+      "origem": 62436,
+      "nota": "Roda com o visual da ★★Diversão Contagiante (moda, 法器/法剑/16品法剑, espada mágica) (08/11/2026; antes: 60272 Roda Magica Demoníaca IV e outras)"
+    },
+    {
+      "alvo": 14922,
+      "nome_alvo": "★Cajado da Proteção Divina",
+      "origem": 55239,
+      "nota": "Cajado com o visual do Cajado Celeste (moda, 幡杖/29品幡杖) (08/11/2026)"
+    }
+  ]
+}

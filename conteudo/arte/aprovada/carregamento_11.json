@@ -1,0 +1,13 @@
+{
+  "slot": "carregamento_11",
+  "versao": 2,
+  "variante": "sem_oni",
+  "provedor": "openai",
+  "modelo": "gpt-image-2",
+  "tamanho": "1536x1024",
+  "prompt": "Edit the attached image and keep it exactly the same: same torii corridor, dragon, red moon, pagoda, sakura, clouds, composition, line work, colors and ink texture. Change only one thing: remove the two pale horned masks at the left and at the right of the first torii gate. In their place, draw swirling black and white sumi-e ink clouds that continue the surrounding clouds, with a few red sakura blossoms and petals. Do not add any character or any other object.\n\nWide cinematic composition with the main subject centered and kept inside the central 60% of the width, so the image can be cropped to 4:3, 5:4 and 16:9. The bottom 22% of the image must be a calm, almost black area with no important details (it will be covered by a banner).\n\nAbsolutely no text, no letters, no kanji, no numbers, no signatures, no watermarks, no logos. No characters from existing franchises (no anime characters, no characters or logos from the Sega 'Yakuza' games, no esports team logos). No demons, no oni, no hannya, no monsters, no horned creatures, no horned helmets, no fierce or demonic masks, no masks used as decoration. No green, blue, yellow or purple tones.",
+  "data": "2026-11-05T02:06:43",
+  "arte_origem": "carregamento_06_v4",
+  "nota": "carregamento_06_v1 sem as máscaras, com os restos dos cabos de katana apagados localmente, colocada na tela 11 a pedido do usuário.",
+  "aprovada_em": "2026-11-05T02:06:44"
+}

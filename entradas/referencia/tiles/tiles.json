@@ -1,0 +1,526 @@
+{
+ "origem": "interface de referência (surfaces.pck)",
+ "formato": "DXT1",
+ "tiles": [
+  {
+   "tile": "surfaces\\maps\\000.dds",
+   "arquivo": "000.dds",
+   "sha256": "8c8d3797ecb7240847aff04ff56be536fdc6a380fba46a8121daa397725db835",
+   "tamanho": 524416,
+   "sha256_referencia": "185d11236b3329f3ffef8327b60fd28ef1fa2d3b2d89e64b9dd827ebd8a357d4",
+   "mesmo_tamanho_do_servidor": true
+  },
+  {
+   "tile": "surfaces\\maps\\011.dds",
+   "arquivo": "011.dds",
+   "sha256": "278acb90ef13a81c0fa45c36a9d4bf4103dd944a7182133c98441c7159ebe52a",
+   "tamanho": 524416,
+   "sha256_referencia": "04286a76bafa118e1752be05d7811e5bb4d0ab54a12712df088d857f24304983",
+   "mesmo_tamanho_do_servidor": true
+  },
+  {
+   "tile": "surfaces\\maps\\012.dds",
+   "arquivo": "012.dds",
+   "sha256": "1a0a421d2d7fa801be17950d115ed04ca3e418645ab946dbd600e1b701f7ba6f",
+   "tamanho": 524416,
+   "sha256_referencia": "a58fb0309b61117b9b3e661ad3f30efe35f6b6a5fcbe15ce11f5c70406cd232c",
+   "mesmo_tamanho_do_servidor": true
+  },
+  {
+   "tile": "surfaces\\maps\\013.dds",
+   "arquivo": "013.dds",
+   "sha256": "d31245e2dc0465b47b6867ade63c73fe468f7a275861f139cb2f0eb1ad74ba35",
+   "tamanho": 524416,
+   "sha256_referencia": "40dbab6f1822ebd3563e692df0975375682962534671d592637a69978c9d129e",
+   "mesmo_tamanho_do_servidor": true
+  },
+  {
+   "tile": "surfaces\\maps\\014.dds",
+   "arquivo": "014.dds",
+   "sha256": "908d5e1ee2ef82718d7b048a7d8a4f16db1480aa8a9f558cd774a8ca254fe219",
+   "tamanho": 524416,
+   "sha256_referencia": "fe4949e7d38fdb555dee3788eea62b8df00d6f2b19d0d9bb2aa63ce80c1be17d",
+   "mesmo_tamanho_do_servidor": true
+  },
+  {
+   "tile": "surfaces\\maps\\015.dds",
+   "arquivo": "015.dds",
+   "sha256": "1b0215cbb9b9568a051262fa3ccb3033792e11f7527871a9c931be02be1f8861",
+   "tamanho": 524416,
+   "sha256_referencia": "91f5b264e164acd85a4fe4f995efdd5e47059b6bb7f9c0455ee98b25d7421c7e",
+   "mesmo_tamanho_do_servidor": true
+  },
+  {
+   "tile": "surfaces\\maps\\016.dds",
+   "arquivo": "016.dds",
+   "sha256": "20177ce88b68e9bfe0670cc4736250994ab620ad7a9ab7986ae0c83173fb2690",
+   "tamanho": 524416,
+   "sha256_referencia": "25d45c60bb98561a4733c37c60a349b697012ec6b37bc3b86fa978be558a2b54",
+   "mesmo_tamanho_do_servidor": true
+  },
+  {
+   "tile": "surfaces\\maps\\017.dds",
+   "arquivo": "017.dds",
+   "sha256": "b1164c44736f0b410c5101611ab4616d9926969e574348f9ec03f9199d752628",
+   "tamanho": 524416,
+   "sha256_referencia": "25cedc7b74a31599d434526367f21e21e74bb05bf7166525d54c2c8e02b2e956",
+   "mesmo_tamanho_do_servidor": true
+  },
+  {
+   "tile": "surfaces\\maps\\021.dds",
+   "arquivo": "021.dds",
+   "sha256": "8f4bb13b16737a25973fd5be795dbe74bacb4470982af5820753d5899d28e108",
+   "tamanho": 524416,
+   "sha256_referencia": "11c8db82d22088d95719d6ee1bd731c61b4833c79a49c1c4f7d8e20ac691f7ec",
+   "mesmo_tamanho_do_servidor": true
+  },
+  {
+   "tile": "surfaces\\maps\\022.dds",
+   "arquivo": "022.dds",
+   "sha256": "1e9dcf428a898bf052b4085bbca20af8b4bdb4ccd082becfd4cba5c21ec23c29",
+   "tamanho": 524416,
+   "sha256_referencia": "69f8f086348234646121cb148a71ad90965823cbfbb18f9b7b8cef239593ebde",
+   "mesmo_tamanho_do_servidor": true
+  },
+  {
+   "tile": "surfaces\\maps\\023.dds",
+   "arquivo": "023.dds",
+   "sha256": "b460d4f7189e6d5087a2940b708be514dc35db4afaa73d62e87d922207236ba2",
+   "tamanho": 524416,
+   "sha256_referencia": "f7617b331fbcc12afbccf9317d1695e64426949ddad98e12f24cc42256763722",
+   "mesmo_tamanho_do_servidor": true
+  },
+  {
+   "tile": "surfaces\\maps\\024.dds",
+   "arquivo": "024.dds",
+   "sha256": "25fef8275f680955b1d89ea1013ba17248156102a0cd21d41b27a7dab58b0729",
+   "tamanho": 524416,
+   "sha256_referencia": "0c20afe286cfcb764729a0cce7be335c6eeecf66f004028b767094d0e0266edc",
+   "mesmo_tamanho_do_servidor": true
+  },
+  {
+   "tile": "surfaces\\maps\\025.dds",
+   "arquivo": "025.dds",
+   "sha256": "45c01389495812623d5b4e337189b8858590be2405ddedd81585324fbef2f96f",
+   "tamanho": 524416,
+   "sha256_referencia": "bdd969d9b460a41d9ad4ce59866989024a051330fb6994a4124ea02fea100fa0",
+   "mesmo_tamanho_do_servidor": true
+  },
+  {
+   "tile": "surfaces\\maps\\026.dds",
+   "arquivo": "026.dds",
+   "sha256": "159b5e3eb0d01dd2619e77955b07a53deedffe5619f4fa60462a9977d215b8f3",
+   "tamanho": 524416,
+   "sha256_referencia": "eaebc9c52397a50aa7aaf8d6a76a2ce5fbe7766f08e6ba4ab2fc969c405a23c0",
+   "mesmo_tamanho_do_servidor": true
+  },
+  {
+   "tile": "surfaces\\maps\\027.dds",
+   "arquivo": "027.dds",
+   "sha256": "a6086e5d9d74c916513be6d02e9fb12f23a7cd4dde15df724fded17129af1f20",
+   "tamanho": 524416,
+   "sha256_referencia": "78e494c0c5f4e3fcdbe40c03c5c303e3c6265a3859d625d29f726c1152e20ef8",
+   "mesmo_tamanho_do_servidor": true
+  },
+  {
+   "tile": "surfaces\\maps\\031.dds",
+   "arquivo": "031.dds",
+   "sha256": "dc94cac0a6d24328cb8c9cb6a20dc41653f62f96aed3caf874e6b2ad8ef611c1",
+   "tamanho": 524416,
+   "sha256_referencia": "e67e3d1510e93aab9ac50bb4607192a8bc9f00bd62f92f45dff88d5455b20029",
+   "mesmo_tamanho_do_servidor": true
+  },
+  {
+   "tile": "surfaces\\maps\\032.dds",
+   "arquivo": "032.dds",
+   "sha256": "a90253575a29bebe1474670ea5db25664f7f12267011778d29c21908e0f4a54b",
+   "tamanho": 524416,
+   "sha256_referencia": "629d633b82ed1bf512791682384a8cfd835aa9f15ee1285c12011198ce7b422e",
+   "mesmo_tamanho_do_servidor": true
+  },
+  {
+   "tile": "surfaces\\maps\\033.dds",
+   "arquivo": "033.dds",
+   "sha256": "0a8b00136a5449730aaec35f52908a4fd87ece46765fa66fcbf509f199e091b9",
+   "tamanho": 524416,
+   "sha256_referencia": "6f34ba048ef10ca5ea5f98f9b5bc74c5472b1e24a6052eea65a78f73b46c08a6",
+   "mesmo_tamanho_do_servidor": true
+  },
+  {
+   "tile": "surfaces\\maps\\034.dds",
+   "arquivo": "034.dds",
+   "sha256": "d652ef50477a3a7a50026b94be908f5d3f90e99eaa8799f046a21db0d5076a03",
+   "tamanho": 524416,
+   "sha256_referencia": "53a7b2287084c4148255b321a4738ee754e9d1bae2d1280747071e3392660e1b",
+   "mesmo_tamanho_do_servidor": true
+  },
+  {
+   "tile": "surfaces\\maps\\035.dds",
+   "arquivo": "035.dds",
+   "sha256": "5910187b8ecdaadd96d7946a58c60cded2ed6a8a3a52d10c63b0a5647c4a494d",
+   "tamanho": 524416,
+   "sha256_referencia": "f931bfeae6e7329d7340fed9cb91541178d0625aa124a5b8a716d1db5b2c9ac6",
+   "mesmo_tamanho_do_servidor": true
+  },
+  {
+   "tile": "surfaces\\maps\\036.dds",
+   "arquivo": "036.dds",
+   "sha256": "2742926c363b0fd768cae1b2de8986adf124aa6d6d27190da63123fabb67fd72",
+   "tamanho": 524416,
+   "sha256_referencia": "0c4d58db4311f3611799bd11eb94584287235b6cfbfb9dd2a3c68e6eb3b9b162",
+   "mesmo_tamanho_do_servidor": true
+  },
+  {
+   "tile": "surfaces\\maps\\041.dds",
+   "arquivo": "041.dds",
+   "sha256": "cfb80216f91d56c79d5022c5dac6e9d359b6303bb86ea6b14f80e6614c94226b",
+   "tamanho": 524416,
+   "sha256_referencia": "86d086958d18c98f82a502ffe1b7a22a93bbf744d971b64c40b5f5ee060ea7fa",
+   "mesmo_tamanho_do_servidor": true
+  },
+  {
+   "tile": "surfaces\\maps\\042.dds",
+   "arquivo": "042.dds",
+   "sha256": "e7d21ad0ec45dc2733df8b46cbea53740d9f2b2b7bbcfef8deda08618a425aee",
+   "tamanho": 524416,
+   "sha256_referencia": "542c6e78d9e5548b10a155adfec3e5a478c5e34acb17c337ef46555bb95b9fd2",
+   "mesmo_tamanho_do_servidor": true
+  },
+  {
+   "tile": "surfaces\\maps\\043.dds",
+   "arquivo": "043.dds",
+   "sha256": "13283f15ed66c0abd1db1c5fb9a9dcaa6dc369256b5b25979d1e9f8aef873d30",
+   "tamanho": 524416,
+   "sha256_referencia": "2502f3d086e5e429845409df1b9333382707aa0c0f222fabbe2c125913d28e2d",
+   "mesmo_tamanho_do_servidor": true
+  },
+  {
+   "tile": "surfaces\\maps\\044.dds",
+   "arquivo": "044.dds",
+   "sha256": "4e8b75e243e55ae13ffd80e0439fbdebf2b51f4736f90cd3267619b89835248a",
+   "tamanho": 524416,
+   "sha256_referencia": "84fa37cd36dd3482d469473ee289907e21663e0f37218cb5ff3ce2c3bd6958c8",
+   "mesmo_tamanho_do_servidor": true
+  },
+  {
+   "tile": "surfaces\\maps\\046.dds",
+   "arquivo": "046.dds",
+   "sha256": "aa18ec9c87ac8298accb50b450aaf74cd9e43e8d2a61efb66f626359a920c3ed",
+   "tamanho": 524416,
+   "sha256_referencia": "d31e44573da5138f98774c79307cc69abcabc4e77a519f6f030f4d0fea52d937",
+   "mesmo_tamanho_do_servidor": true
+  },
+  {
+   "tile": "surfaces\\maps\\051.dds",
+   "arquivo": "051.dds",
+   "sha256": "d4ea47c5589b3eaeae8c3c9fb51a21704686344fd98bd7373f2919190b72b6ea",
+   "tamanho": 524416,
+   "sha256_referencia": "bff2fc3cd0e5719a39c6c8133a89fe605ca853ce91cee43ad32dfa8f7e03851f",
+   "mesmo_tamanho_do_servidor": true
+  },
+  {
+   "tile": "surfaces\\maps\\052.dds",
+   "arquivo": "052.dds",
+   "sha256": "63ec27b6530d3faf6e1f6470cf1ab8b3a3ed78dcafdc131c4c82193e2a643519",
+   "tamanho": 524416,
+   "sha256_referencia": "2d032ae1d1b40316346f7f63cb91d4b5ff73232e78c72f637b58426fd276dc20",
+   "mesmo_tamanho_do_servidor": true
+  },
+  {
+   "tile": "surfaces\\maps\\053.dds",
+   "arquivo": "053.dds",
+   "sha256": "b464e1c62057385ded0e12454fc12bfdf7eed57b04bd6abcb21c943d7d33b259",
+   "tamanho": 524416,
+   "sha256_referencia": "5ad6ecc77823ab7016164e6a52fcc8b58f48ce741ece6cda05056e82ccda70ff",
+   "mesmo_tamanho_do_servidor": true
+  },
+  {
+   "tile": "surfaces\\maps\\054.dds",
+   "arquivo": "054.dds",
+   "sha256": "afc0952793281e90f468e228604d23ebfa95dd09e7a4c9c2d58974f2ff92388d",
+   "tamanho": 524416,
+   "sha256_referencia": "517c569bf0ee7956b8f1d2327b05ffb02aeb943a4ecd4b76d3069358deb72ecd",
+   "mesmo_tamanho_do_servidor": true
+  },
+  {
+   "tile": "surfaces\\maps\\055.dds",
+   "arquivo": "055.dds",
+   "sha256": "3d7a7422fd6d1170cc8adddf48aeaf4e41aacefd6b0b2e01cca5c52233c2c432",
+   "tamanho": 524416,
+   "sha256_referencia": "6c3a954bae881110637f6c3f72611111c41d1e38e5f966a27de8ad3fccb2e4b6",
+   "mesmo_tamanho_do_servidor": true
+  },
+  {
+   "tile": "surfaces\\maps\\056.dds",
+   "arquivo": "056.dds",
+   "sha256": "3a1b9d2010be8ed00513c990b2df60538dbe4e04d8d6e97d4a84e9b3485af9e7",
+   "tamanho": 524416,
+   "sha256_referencia": "1dd552f055cbab511688bad8c94b5b6430059118fee8d82981c361deb8e4e7be",
+   "mesmo_tamanho_do_servidor": true
+  },
+  {
+   "tile": "surfaces\\maps\\061.dds",
+   "arquivo": "061.dds",
+   "sha256": "d37666df635fb14210dfc31958257e576f8cd7d1438e5b18242903adda6d3e6b",
+   "tamanho": 524416,
+   "sha256_referencia": "c41f01a62b8648d932a2ef321d5bd07bf36017580a366171e10e02b4fddb6b35",
+   "mesmo_tamanho_do_servidor": true
+  },
+  {
+   "tile": "surfaces\\maps\\062.dds",
+   "arquivo": "062.dds",
+   "sha256": "c860d7dd5fb9d166ae30abd28fa708804c587c3afbde5409ef99b78f253cb200",
+   "tamanho": 524416,
+   "sha256_referencia": "63518498ae7c98443f179c1db485044f00d9b1156fab5758214b8e1bfa3fb296",
+   "mesmo_tamanho_do_servidor": true
+  },
+  {
+   "tile": "surfaces\\maps\\063.dds",
+   "arquivo": "063.dds",
+   "sha256": "76d8f8c8a6640e7da0a0c6c824e9254c760c11b22d247b498f9a8dc035d40f2b",
+   "tamanho": 524416,
+   "sha256_referencia": "f70deb24ea37e35a5b553afee76afd07ebec0c4c22d8169c87c753b68f7c42c7",
+   "mesmo_tamanho_do_servidor": true
+  },
+  {
+   "tile": "surfaces\\maps\\064.dds",
+   "arquivo": "064.dds",
+   "sha256": "9d01503a2a118b0e2cc866d2c7b15525a13460ab1d3c144c24d29d5201d4cb11",
+   "tamanho": 524416,
+   "sha256_referencia": "fe8f4d977c8af2c0dcc70bf38560280020764e9cc7fb6f7b83cba6a9a7cf4171",
+   "mesmo_tamanho_do_servidor": true
+  },
+  {
+   "tile": "surfaces\\maps\\065.dds",
+   "arquivo": "065.dds",
+   "sha256": "be1ca3bb96884dd99c4a56c7dda27184ce318a650ede3bde071e593f7046d0dc",
+   "tamanho": 524416,
+   "sha256_referencia": "131b6e700bb5e98dad6ed0ad94a10543b8c0304315b9a8dec6cd47003ee9c183",
+   "mesmo_tamanho_do_servidor": true
+  },
+  {
+   "tile": "surfaces\\maps\\066.dds",
+   "arquivo": "066.dds",
+   "sha256": "6fdc059cabb1d02ec4475ed8c282c8974116dceefd32c7fa9143ec76567be7bf",
+   "tamanho": 524416,
+   "sha256_referencia": "c480e1f5718cac3bc0264b93d30145d5ffe4e38b066ac68dd64f3dba807cdb38",
+   "mesmo_tamanho_do_servidor": true
+  },
+  {
+   "tile": "surfaces\\maps\\070.dds",
+   "arquivo": "070.dds",
+   "sha256": "22013b2f74a7469545424f6d17574a3c235bf05e79a5d7528704a235462a7f17",
+   "tamanho": 524416,
+   "sha256_referencia": "3c93b13255b70f39813371a2a4571b6a160131b644cc21a6d61eed85aa1621f9",
+   "mesmo_tamanho_do_servidor": true
+  },
+  {
+   "tile": "surfaces\\maps\\072.dds",
+   "arquivo": "072.dds",
+   "sha256": "9c1b53e13074c83ee705f37f5d3961dceeef5d613217f01ac86dd9f631f6dc24",
+   "tamanho": 524416,
+   "sha256_referencia": "01ac0ebdf2086944e403d032e6793139d116d62f21f19fc75abf70b3bd5c8b5a",
+   "mesmo_tamanho_do_servidor": true
+  },
+  {
+   "tile": "surfaces\\maps\\073.dds",
+   "arquivo": "073.dds",
+   "sha256": "e9259aa313aaf0b7795272d299bd4c13af7f70298435e1f31d72f8b07c15a67e",
+   "tamanho": 524416,
+   "sha256_referencia": "143506ea4e64aa2cdf0851daad657ecf7b4709783b093d1790c347d4bf72eb0f",
+   "mesmo_tamanho_do_servidor": true
+  },
+  {
+   "tile": "surfaces\\maps\\074.dds",
+   "arquivo": "074.dds",
+   "sha256": "b173834d1ad1edbe342bccfea27c454c9c52106a3f27711f6fa7c54c73d9e779",
+   "tamanho": 524416,
+   "sha256_referencia": "62a9623edfea2dfcbef58b95602ededb9fcfd5acca294d18a00681a3c1d681c2",
+   "mesmo_tamanho_do_servidor": true
+  },
+  {
+   "tile": "surfaces\\maps\\075.dds",
+   "arquivo": "075.dds",
+   "sha256": "08812240f4aa92315b3ea557d8c5a1830b4a2e49d7545b3fcd80b59bd678a77f",
+   "tamanho": 524416,
+   "sha256_referencia": "a39c9988a523502965eb0c271fbcc76da918f969c38c8b04ad78c4c2578607de",
+   "mesmo_tamanho_do_servidor": true
+  },
+  {
+   "tile": "surfaces\\maps\\076.dds",
+   "arquivo": "076.dds",
+   "sha256": "da59d862e3037c0b2081ad4632f22fb1825d10e9abdc1d7a5098ad4a14319c0e",
+   "tamanho": 524416,
+   "sha256_referencia": "0254458593f3b82f434f941d2994922b395c277c30ad3507274bb2ce62913501",
+   "mesmo_tamanho_do_servidor": true
+  },
+  {
+   "tile": "surfaces\\maps\\077.dds",
+   "arquivo": "077.dds",
+   "sha256": "7b86239f651da9736559f90fdf77c4b5f913350907f20386751fa24215951082",
+   "tamanho": 524416,
+   "sha256_referencia": "0adffcc6c511281bc6ff062695e11045aa7512322a5b1734d7adb8222481951e",
+   "mesmo_tamanho_do_servidor": true
+  },
+  {
+   "tile": "surfaces\\maps\\080.dds",
+   "arquivo": "080.dds",
+   "sha256": "ebbf4e5503d91ce717778ba25c55aefc1b27426cec5a38b03276e5933e3d9159",
+   "tamanho": 524416,
+   "sha256_referencia": "bed400664bdcbf3b1542f59aca52fd8b621bd837b879e2951a7c28fbd8d2663d",
+   "mesmo_tamanho_do_servidor": true
+  },
+  {
+   "tile": "surfaces\\maps\\081.dds",
+   "arquivo": "081.dds",
+   "sha256": "54f5ab16172081f6da43cc174ada025ff572060f1c85bfd9bbd68eb63d74c298",
+   "tamanho": 524416,
+   "sha256_referencia": "a51152fa3838e8271ce43b1146b122eeeb2b86b58161ab167256809ee0031bad",
+   "mesmo_tamanho_do_servidor": true
+  },
+  {
+   "tile": "surfaces\\maps\\082.dds",
+   "arquivo": "082.dds",
+   "sha256": "f76d48a201f8616e5b6f04ff01cb653acfd7cb46aded3c6106962079638a4d95",
+   "tamanho": 524416,
+   "sha256_referencia": "506f589fc233489894ce2947b7f8ebfd8d3e68ebed73c2f95a75e3e1b62f68c5",
+   "mesmo_tamanho_do_servidor": true
+  },
+  {
+   "tile": "surfaces\\maps\\083.dds",
+   "arquivo": "083.dds",
+   "sha256": "9af1ac45309b58fd92798a454b639d3bd287e431aeb5d1c7214e0b7caa63c647",
+   "tamanho": 524416,
+   "sha256_referencia": "f7c15d71abc29bc6cf83811950de284592c2d693c07e776d8e8461182b8c3fcf",
+   "mesmo_tamanho_do_servidor": true
+  },
+  {
+   "tile": "surfaces\\maps\\084.dds",
+   "arquivo": "084.dds",
+   "sha256": "31e0fa2b4b900b4bb9dad35862aa35fd1c1494a4e914d631c726552adafeff40",
+   "tamanho": 524416,
+   "sha256_referencia": "43ec12db8e438a34af2114941df57f6a27b8327831cebb4582585abea977f5f9",
+   "mesmo_tamanho_do_servidor": true
+  },
+  {
+   "tile": "surfaces\\maps\\085.dds",
+   "arquivo": "085.dds",
+   "sha256": "4e5751678aa41502a76b8f8745d26361484c62e622078ee9d600b0b7b9300f74",
+   "tamanho": 524416,
+   "sha256_referencia": "a053c68b0dbfa8bd0038db4f173a3b802a9f025883dc5661fc6dc47091788e59",
+   "mesmo_tamanho_do_servidor": true
+  },
+  {
+   "tile": "surfaces\\maps\\086.dds",
+   "arquivo": "086.dds",
+   "sha256": "7571c59dbf387ade96fba1db1fb6fb61419376c3635a45c6ced45b3a6f4efe78",
+   "tamanho": 524416,
+   "sha256_referencia": "28bee87d9c4c048d14cfd69e993ee107faa84a1183aad659fb1e9290af133915",
+   "mesmo_tamanho_do_servidor": true
+  },
+  {
+   "tile": "surfaces\\maps\\087.dds",
+   "arquivo": "087.dds",
+   "sha256": "7a2566bd26bde337c617a0c5f6f070032c5b20bc0528c87d68ebec5c7649aedf",
+   "tamanho": 524416,
+   "sha256_referencia": "3bd3e85b662c2aa13e8739aaa3474be69f3aa132a77777f232a9731375e2748f",
+   "mesmo_tamanho_do_servidor": true
+  },
+  {
+   "tile": "surfaces\\maps\\090.dds",
+   "arquivo": "090.dds",
+   "sha256": "31ab805d5da5f5b266ba70138d78f8251d3c88018190a4ad7441d7d441ac0b30",
+   "tamanho": 524416,
+   "sha256_referencia": "e02ba0cf4cbf60bc50756c8ef3b613a29207913a0dcb3b8e751a3e1e04912a00",
+   "mesmo_tamanho_do_servidor": true
+  },
+  {
+   "tile": "surfaces\\maps\\091.dds",
+   "arquivo": "091.dds",
+   "sha256": "3a2292fa46268cd65eebf79ad519df1f5f5dc11c2b70e1f1ea65018aac06592b",
+   "tamanho": 524416,
+   "sha256_referencia": "977af79fbab2c731e33a1233c3d12cc45c30364f100706ebde82868a0cec926b",
+   "mesmo_tamanho_do_servidor": true
+  },
+  {
+   "tile": "surfaces\\maps\\092.dds",
+   "arquivo": "092.dds",
+   "sha256": "4189deeb3f8b156d6d5042dc387696dcbfa338352d7f69863a37dc1d4e078f4a",
+   "tamanho": 524416,
+   "sha256_referencia": "94f7a2d837cf6bb3fad6a75f9c5d1fc244c7f1f3549af4ff97b5582558146b31",
+   "mesmo_tamanho_do_servidor": true
+  },
+  {
+   "tile": "surfaces\\maps\\093.dds",
+   "arquivo": "093.dds",
+   "sha256": "03a73caaeb2350f9694075bf49b88d8cdc3682b8dd8540276590128bbaadd054",
+   "tamanho": 524416,
+   "sha256_referencia": "c596f4e18a6529955d71f7d52f50a5bc8175e28c2e846fea6b1b45457345df4c",
+   "mesmo_tamanho_do_servidor": true
+  },
+  {
+   "tile": "surfaces\\maps\\094.dds",
+   "arquivo": "094.dds",
+   "sha256": "24388a0e1004ef35505f1e9a31dff669c89e72a6e4ab8ecf1d28772355a355ae",
+   "tamanho": 524416,
+   "sha256_referencia": "efee1ea51840b7d12acc7dd9a63b1eda05161118e63db8c383b866fb3665ea4a",
+   "mesmo_tamanho_do_servidor": true
+  },
+  {
+   "tile": "surfaces\\maps\\095.dds",
+   "arquivo": "095.dds",
+   "sha256": "96384bc63cd2bb9bd16ae24cff090f86628aa7d016a6ee561ede036703b7c7fb",
+   "tamanho": 524416,
+   "sha256_referencia": "8e7dde24da05a683d607e2dc37b2cf4c428cca164da73d8bfea886ff952bb1c1",
+   "mesmo_tamanho_do_servidor": true
+  },
+  {
+   "tile": "surfaces\\maps\\096.dds",
+   "arquivo": "096.dds",
+   "sha256": "cf275f2fdbc4e69240dd158a518f4f7a0ada610c8e289e21fc09d4782ae764c8",
+   "tamanho": 524416,
+   "sha256_referencia": "51f7fb4e9f43c3f436130dd64996234c7811cf33e482e6c3aa25463822fe7b26",
+   "mesmo_tamanho_do_servidor": true
+  },
+  {
+   "tile": "surfaces\\maps\\097.dds",
+   "arquivo": "097.dds",
+   "sha256": "320e116ca799ff84de5ae7639ee43d5d15bc602a3ed1ea8df15da9ddeed18062",
+   "tamanho": 524416,
+   "sha256_referencia": "b7d6b84a7e70a46d5eb6798775e49317d4c9bebe157d2f3047dd8af2582a10ae",
+   "mesmo_tamanho_do_servidor": true
+  },
+  {
+   "tile": "surfaces\\maps\\104.dds",
+   "arquivo": "104.dds",
+   "sha256": "acdb6b6f34f06331567c1f3005a0b42b947c2bb44a7e40a0fb13f45ac4afd597",
+   "tamanho": 524416,
+   "sha256_referencia": "8179e8bf2cc6529d4b847038c968d40c72a841c661a0a03c17cd152dd42989e6",
+   "mesmo_tamanho_do_servidor": true
+  },
+  {
+   "tile": "surfaces\\maps\\105.dds",
+   "arquivo": "105.dds",
+   "sha256": "8bc0254cd8f73302fbc5bbe6bf9cb5e0f101f086006ae089c045731616444f22",
+   "tamanho": 524416,
+   "sha256_referencia": "13d98d471393f3a9579ea39080e4fa9894d7c2062ad57034429530a2523ca109",
+   "mesmo_tamanho_do_servidor": true
+  },
+  {
+   "tile": "surfaces\\maps\\106.dds",
+   "arquivo": "106.dds",
+   "sha256": "b6a11efc00b12a4249dada2bab4d8f988eab73fe5fe3fab60e58d5e22d2fce37",
+   "tamanho": 524416,
+   "sha256_referencia": "d7dabaf434ea623663f0f4a79bba412c89ee41fe41ed830426f6cfb0138dcd93",
+   "mesmo_tamanho_do_servidor": true
+  },
+  {
+   "tile": "surfaces\\maps\\107.dds",
+   "arquivo": "107.dds",
+   "sha256": "26395dc43db891cc9d2d659a79f45f9f03abbbac94fe2c5328a4eb327c10141d",
+   "tamanho": 524416,
+   "sha256_referencia": "18f8bee694ba5f4c38b9157b46bebfaf193438ef54e6d53e73c88b066bd2f6aa",
+   "mesmo_tamanho_do_servidor": true
+  }
+ ]
+}

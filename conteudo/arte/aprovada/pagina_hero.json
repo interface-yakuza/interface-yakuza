@@ -1,0 +1,13 @@
+{
+  "slot": "carregamento_13",
+  "versao": 3,
+  "variante": "sem_oni",
+  "provedor": "openai",
+  "modelo": "gpt-image-2",
+  "tamanho": "1536x1024",
+  "prompt": "Edit the attached image and keep it exactly the same: same tattooed warrior, red moon, torii, pagoda, sakura, katanas, clouds, composition, line work, colors and ink texture. Change only one thing: remove the two horned masks at the far left and the far right. At the far left, draw swirling black and white sumi-e ink clouds with red sakura blossoms that continue the branch above. At the far right, draw swirling black and white ink clouds with a few red petals.\n\nWide cinematic composition with the main subject centered and kept inside the central 60% of the width, so the image can be cropped to 4:3, 5:4 and 16:9. The bottom 22% of the image must be a calm, almost black area with no important details (it will be covered by a banner).\n\nAbsolutely no text, no letters, no kanji, no numbers, no signatures, no watermarks, no logos. No characters from existing franchises (no anime characters, no characters or logos from the Sega 'Yakuza' games, no esports team logos). No demons, no oni, no hannya, no monsters, no horned creatures, no horned helmets, no fierce or demonic masks, no masks used as decoration. No green, blue, yellow or purple tones.",
+  "data": "2026-11-05T00:48:57",
+  "arte_origem": "carregamento_13_v3",
+  "nota": "Abertura da página de download, escolhida pelo usuário. Não é slot do pacote.",
+  "aprovada_em": "2026-11-05T01:10:07"
+}

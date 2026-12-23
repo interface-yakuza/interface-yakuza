@@ -1,0 +1,20 @@
+{
+  "versao": "v1.2.0",
+  "sha256": "2eebed4d9d87aeee1753cf14a3589a0ec194ce15261e8e2f3f85a1365cb24df2",
+  "data": "2026-12-02",
+  "encontrados": {
+    "critica": 0,
+    "alta": 0,
+    "media": 2,
+    "baixa": 9,
+    "informativa": 4
+  },
+  "em_aberto": {
+    "critica": 0,
+    "alta": 0,
+    "media": 0,
+    "baixa": 0,
+    "informativa": 0
+  },
+  "aprovado": true
+}

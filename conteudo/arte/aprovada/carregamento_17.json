@@ -1,0 +1,13 @@
+{
+  "slot": "carregamento_17",
+  "versao": 2,
+  "variante": "feiticeira_gato",
+  "provedor": "openai",
+  "modelo": "gpt-image-2",
+  "tamanho": "1536x1024",
+  "prompt": "Edit the attached image and keep it exactly the same: same word YAKUZA, same swordswoman, same silver-haired warrior, same archer, ink clouds, sakura, composition, line work, colors and ink texture. Change only one thing: replace the big man with the tiger head and fur coat, the third figure from the left, with an original adult fantasy sorceress in the same position and at the same size, from the waist up and facing the viewer, with a fully human gentle face and natural dark gray eyes, long wavy jet-black hair with one white streak, two small black cat ears on top of her head, a high-collared fully covering black and red robe with long sleeves, and one hand holding a small red flame. The word YAKUZA stays in front of her, unchanged.\n\nWide cinematic composition with the main subject centered and kept inside the central 60% of the width, so the image can be cropped to 4:3, 5:4 and 16:9. The bottom 22% of the image must be a calm, almost black area with no important details (it will be covered by a banner).\n\nThe ONLY text allowed in the whole image is the single word \"YAKUZA\", spelled exactly, written once; no other letters, no kanji, no numbers, no signatures, no watermarks. The word must be original brush calligraphy, not imitating any existing game or brand logo (especially not the Sega 'Yakuza' game logo). No characters from existing franchises (no anime characters, no esports team logos). No demons, no oni, no hannya, no monsters, no horned creatures, no horned helmets, no fierce or demonic masks, no masks used as decoration. No green, blue, yellow or purple tones.",
+  "data": "2026-11-05T01:50:49",
+  "arte_origem": "carregamento_18_v6",
+  "nota": "Título YAKUZA com feiticeira (carregamento_18_v6), colocado na tela 17 porque a 18 recebeu o guerreiro com tigre.",
+  "aprovada_em": "2026-11-05T01:54:57"
+}

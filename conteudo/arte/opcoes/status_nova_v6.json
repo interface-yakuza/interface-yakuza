@@ -1,0 +1,10 @@
+{
+  "slot": "status_nova",
+  "versao": 6,
+  "variante": "serpente",
+  "provedor": "openai",
+  "modelo": "gpt-image-2",
+  "tamanho": "1536x1024",
+  "prompt": "Original illustration in anime / Japanese sumi-e ink style, very high contrast. Deep pure black background, vivid blood red as the ONLY accent color, white used only for ink brush strokes and highlights. Japanese yakuza mood. The scene has ONE clear main subject, supported only by the secondary elements named in the scene description, which stay smaller and less prominent; do not add other motifs. Use the attached image ONLY as a style and color reference; do not copy its composition, its subjects or its logo.\n\nThe long scaled body of a black and red Japanese dragon winding horizontally across the image like a wave, only the body and a few claws visible, the head out of frame. No eyes, no face. Wide horizontal composition: everything important sits in one thin horizontal band across the vertical middle of the image (about a fifth of its height), from 10% to 90% of the width; everything above and below the band is pure black.\n\nAbsolutely no text, no letters, no kanji, no numbers, no signatures, no watermarks, no logos. No characters from existing franchises (no anime characters, no characters or logos from the Sega 'Yakuza' games, no esports team logos). No demons, no oni, no hannya, no monsters, no horned creatures, no horned helmets, no fierce or demonic masks, no masks used as decoration. No green, blue, yellow or purple tones.",
+  "data": "2026-11-26T20:08:29"
+}

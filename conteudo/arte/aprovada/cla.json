@@ -1,0 +1,13 @@
+{
+  "slot": "cla",
+  "versao": 9,
+  "variante": "equipe_ajustes",
+  "provedor": "openai",
+  "modelo": "gpt-image-2",
+  "tamanho": "1536x1024",
+  "prompt": "Edit the attached image and keep it exactly the same: same six characters, same poses, faces, hair, clothes, swords, red accents, ink waves, sakura, composition, line work and ink texture. Change only three things. First, remove the white feathered wings completely from behind the black-haired swordswoman in the center, including the white wing pieces beside her head and the piece behind the silver-haired warrior: she has no wings, and the background there is plain black. Second, the big man in the fur coat holding the huge sword on his shoulder is a Black man with naturally dark brown-black skin on his face, neck, chest, abdomen and hand, with the same handsome human features, short dark hair and no animal ears, drawn with respectful natural shading and white ink highlights; his fur coat and sword stay the same. Third, the archer at the far left must hold an unmistakable traditional longbow: a smooth, thin, evenly curved wooden bow, tall and vertical, with a clearly visible thin straight bowstring connecting both tips, held at the middle by her left hand. It must not look like a blade or a sword.\n\nAbsolutely no text, no letters, no kanji, no numbers, no signatures, no watermarks, no logos. No characters from existing franchises (no anime characters, no characters or logos from the Sega 'Yakuza' games, no esports team logos). No demons, no oni, no hannya, no monsters, no horned creatures, no horned helmets, no fierce or demonic masks, no masks used as decoration. No green, blue, yellow or purple tones.",
+  "data": "2026-11-05T02:00:56",
+  "arte_origem": "cla_v8",
+  "nota": "Sem IA: v8 com o resto do arco antigo, as pontas das asas e o pedaço branco atrás do guerreiro removidos, e as duas pontas do arco redesenhadas para não sumirem.",
+  "aprovada_em": "2026-11-05T02:04:27"
+}

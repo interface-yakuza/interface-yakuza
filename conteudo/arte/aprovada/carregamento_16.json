@@ -1,0 +1,11 @@
+{
+  "slot": "carregamento_16",
+  "versao": 2,
+  "variante": "sombrinha_chuva",
+  "provedor": "openai",
+  "modelo": "gpt-image-2",
+  "tamanho": "1536x1024",
+  "prompt": "Original illustration in anime / Japanese sumi-e ink style, very high contrast. Deep pure black background, vivid blood red as the ONLY accent color, white used only for ink brush strokes and highlights. Japanese yakuza mood. The scene has ONE clear main subject, supported only by the secondary elements named in the scene description, which stay smaller and less prominent; do not add other motifs. Use the attached image ONLY as a style and color reference; do not copy its composition, its subjects or its logo.\n\nLoading screen artwork. Main subject: an original adult yakuza swordswoman from an oriental wuxia fantasy world, walking toward the viewer down a narrow old Japanese street in heavy rain, front view, serene human face, black hair pinned up with red ornaments, an elegant fully covering black kimono with a red sakura pattern, holding a red paper umbrella in one hand and a sheathed katana low in the other, a black and red irezumi dragon tattoo on her forearm. Secondary elements: rows of glowing red lanterns on wooden houses, reflections on the wet stone ground and streaks of rain drawn with white ink. She faces the viewer; her back is not shown. No moon and no sun disc in the sky.\n\nWide cinematic composition with the main subject centered and kept inside the central 60% of the width, so the image can be cropped to 4:3, 5:4 and 16:9. The bottom 22% of the image must be a calm, almost black area with no important details (it will be covered by a banner).\n\nAbsolutely no text, no letters, no kanji, no numbers, no signatures, no watermarks, no logos. No characters from existing franchises (no anime characters, no characters or logos from the Sega 'Yakuza' games, no esports team logos). No demons, no oni, no hannya, no monsters, no horned creatures, no horned helmets, no fierce or demonic masks, no masks used as decoration. No green, blue, yellow or purple tones.",
+  "data": "2026-11-05T01:29:56",
+  "aprovada_em": "2026-11-05T01:40:41"
+}

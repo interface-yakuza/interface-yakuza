@@ -1,0 +1,11 @@
+{
+  "slot": "equipe_fundo",
+  "versao": 7,
+  "variante": "lua_nevoa_lua_alta",
+  "provedor": "codigo",
+  "modelo": null,
+  "tamanho": "1024x1536",
+  "prompt": "Derivada da equipe_fundo_v5 (lua_nevoa) sem IA: imagem subida 170 px (~55 px na janela T) para a lua sair de trás das caixas de seleção; rodapé completado com a névoa espelhada.",
+  "data": "2026-11-11T22:55:36",
+  "aprovada_em": "2026-11-11T22:55:58"
+}

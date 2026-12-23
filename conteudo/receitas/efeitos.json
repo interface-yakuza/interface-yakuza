@@ -1,0 +1,133 @@
+{
+  "nota": "Efeitos personalizados aplicados sempre sobre o gfx.pck da base (ver DOCUMENTACAO.md). Não edite os hashes à mão: use 'efeitos importar'.",
+  "arquivos": [
+    {
+      "grupo": "referencia",
+      "caminho": "gfx\\textures\\amatory\\ray017.dds",
+      "feature": "atordoamento",
+      "sha256": "c16aed54e2957d6231e931074104ec1ea100143cad16e0b583cf4a12b6ab34d7",
+      "origem": "C:\\PW Interfaces\\interface_referencia_2\\gfx.pck",
+      "importado_em": "2026-11-02T22:06:03"
+    },
+    {
+      "grupo": "referencia",
+      "caminho": "gfx\\策划联入\\状态效果\\震晕.gfx",
+      "feature": "atordoamento",
+      "sha256": "198f822dd27614443e74a7747fc9597a597d4fb52c174a153387eee34fb71453",
+      "origem": "C:\\PW Interfaces\\interface_referencia_2\\gfx.pck",
+      "importado_em": "2026-11-02T22:06:03"
+    },
+    {
+      "grupo": "referencia",
+      "caminho": "gfx\\人物\\技能\\羽灵\\天地无级施放.gfx",
+      "feature": "bolhas_sacerdote",
+      "sha256": "9670a8bceec7936591efed53d6c2ebafb67f22b0c27b25f5f3dd49d203c4c690",
+      "origem": "C:\\PW Interfaces\\interface_referencia_2\\gfx.pck",
+      "importado_em": "2026-11-02T22:06:06"
+    },
+    {
+      "grupo": "referencia",
+      "caminho": "gfx\\人物\\技能\\羽灵\\天地无级释放2.gfx",
+      "feature": "bolhas_sacerdote",
+      "sha256": "1d08165d9c08c00fddedc16b7fd58e33d1d555db7a740afc7f41656c99daa636",
+      "origem": "C:\\PW Interfaces\\interface_referencia_2\\gfx.pck",
+      "importado_em": "2026-11-02T22:06:06"
+    },
+    {
+      "grupo": "referencia",
+      "caminho": "gfx\\人物\\技能\\羽灵\\天地无级释放3.gfx",
+      "feature": "bolhas_sacerdote",
+      "sha256": "0c487888c4baa8df9e6461ce8768aa31125aa0b698efef3610724374c3b0b42f",
+      "origem": "C:\\PW Interfaces\\interface_referencia_2\\gfx.pck",
+      "importado_em": "2026-11-02T22:06:06"
+    },
+    {
+      "grupo": "referencia",
+      "caminho": "gfx\\人物\\技能\\羽灵\\极度乾坤释放2.gfx",
+      "feature": "bolhas_sacerdote",
+      "sha256": "84ddafc0094446a5356e2fb80849929fee11080efb03f450e8ebbae943b55c85",
+      "origem": "C:\\PW Interfaces\\interface_referencia_2\\gfx.pck",
+      "importado_em": "2026-11-02T22:06:06"
+    },
+    {
+      "grupo": "base",
+      "caminho": "gfx\\程序联入\\控制投石车红.gfx",
+      "feature": "catapulta",
+      "sha256": "7f5df97d6e4b6e985afa3ad7497bc337ec40a6023587be24d0b79d128d2416df",
+      "origem": "C:\\PW Interfaces\\distribuicao\\v0.1.0\\gfx.pck",
+      "importado_em": "2026-11-02T22:06:01"
+    },
+    {
+      "grupo": "base",
+      "caminho": "gfx\\程序联入\\控制投石车蓝.gfx",
+      "feature": "catapulta",
+      "sha256": "65f16f263e7ef4512acf776820092dc683062bbf90ed39bd12646770d1ec9601",
+      "origem": "C:\\PW Interfaces\\distribuicao\\v0.1.0\\gfx.pck",
+      "importado_em": "2026-11-02T22:06:01"
+    },
+    {
+      "grupo": "servidor",
+      "caminho": "gfx\\人物\\通用\\飞行\\2022_妖族兔子飞行器_兔子.gfx",
+      "feature": "voo_coelho_original",
+      "sha256": "b582b56b9c65d901ceb6733a9c61f25400c25e822388fddbf47c5251fe4f9f66",
+      "origem": "C:\\The Classic Games - Default\\The Classic PW 1.2.6\\gfx.pck",
+      "importado_em": "2026-11-25T10:26:56"
+    },
+    {
+      "grupo": "servidor",
+      "caminho": "gfx\\人物\\通用\\飞行\\2022_妖族兔子飞行器_兔子条带_子01.gfx",
+      "feature": "voo_coelho_original",
+      "sha256": "077321485d2dbd234fa8f3950abba360bdf24a0d2bf2f30af9f4b30c4ed1caf6",
+      "origem": "C:\\The Classic Games - Default\\The Classic PW 1.2.6\\gfx.pck",
+      "importado_em": "2026-11-25T10:26:56"
+    },
+    {
+      "grupo": "servidor",
+      "caminho": "gfx\\人物\\通用\\飞行\\2022_妖族兔子飞行器_总.gfx",
+      "feature": "voo_coelho_original",
+      "sha256": "df63cb2c3526db5ea0bedd648473caf5277524de46ced1000af09d65f92e6149",
+      "origem": "C:\\The Classic Games - Default\\The Classic PW 1.2.6\\gfx.pck",
+      "importado_em": "2026-11-25T10:26:56"
+    },
+    {
+      "grupo": "servidor",
+      "caminho": "gfx\\人物\\通用\\飞行\\2022_妖族兔子飞行器_烟.gfx",
+      "feature": "voo_coelho_original",
+      "sha256": "308892fa90f8cf9a76d00464e76feeff792c24018eeb6101055638f031075579",
+      "origem": "C:\\The Classic Games - Default\\The Classic PW 1.2.6\\gfx.pck",
+      "importado_em": "2026-11-25T10:26:56"
+    },
+    {
+      "grupo": "servidor",
+      "caminho": "gfx\\人物\\通用\\飞行\\2022_妖族兔子飞行器_珠子.gfx",
+      "feature": "voo_coelho_original",
+      "sha256": "c39fa23e12e6d918f12bff635cf972bf6fc10a0805ce1db8ef4e098bce3ad3a1",
+      "origem": "C:\\The Classic Games - Default\\The Classic PW 1.2.6\\gfx.pck",
+      "importado_em": "2026-11-25T10:26:56"
+    },
+    {
+      "grupo": "servidor",
+      "caminho": "gfx\\人物\\通用\\飞行\\2022_妖族兔子飞行器_花瓣.gfx",
+      "feature": "voo_coelho_original",
+      "sha256": "f930bd21993837c3db8cbf736f5433f88de62b35dcdd1b829a2a721635a09418",
+      "origem": "C:\\The Classic Games - Default\\The Classic PW 1.2.6\\gfx.pck",
+      "importado_em": "2026-11-25T10:26:56"
+    },
+    {
+      "grupo": "servidor",
+      "caminho": "gfx\\人物\\通用\\飞行\\2022_妖族兔子飞行器_铃铛.gfx",
+      "feature": "voo_coelho_original",
+      "sha256": "9be74c175ad47147b0e76d610c89b89bd0f485071c1665b82b77096c76fd7596",
+      "origem": "C:\\The Classic Games - Default\\The Classic PW 1.2.6\\gfx.pck",
+      "importado_em": "2026-11-25T10:26:56"
+    },
+    {
+      "grupo": "servidor",
+      "caminho": "gfx\\人物\\通用\\飞行\\2022_妖族兔子飞行器_飘带.gfx",
+      "feature": "voo_coelho_original",
+      "sha256": "c736177ba08a67f0a95e37d0fc7fe21c6e9d5e2ce4fa9d671aced586716ebc29",
+      "origem": "C:\\The Classic Games - Default\\The Classic PW 1.2.6\\gfx.pck",
+      "importado_em": "2026-11-25T10:26:56"
+    }
+  ]
+}

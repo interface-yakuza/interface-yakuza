@@ -1,0 +1,11 @@
+{
+  "slot": "cobertura_mapa_m",
+  "versao": 1,
+  "variante": "sem_logo",
+  "provedor": "openai",
+  "modelo": "gpt-image-2",
+  "tamanho": "1024x1024",
+  "prompt": "Edit the attached image and keep it exactly the same: same dark stormy sea with thin diagonal rain streaks, same faint coastline at the left, same torn burnt parchment edge, same ornate gray stone frame on the right and at the bottom, same text at the top, same colors, lighting and painting style, same framing and scale. Change only one thing: completely remove the 'The Classic PW 1.2.6' logo (pink swoosh, golden letters, silver letters and its dark shadow) and fill that area by continuing the dark sea, the rain streaks and the burnt parchment edge seamlessly, as if the logo had never been there.\n\nAbsolutely no text, no letters, no numbers, no logos, no signatures, no watermarks, no emblems, no characters, no new objects. Keep the exact colors, lighting, texture and painting style of the attached image.",
+  "data": "2026-11-11T21:36:34",
+  "aprovada_em": "2026-11-11T21:59:30"
+}

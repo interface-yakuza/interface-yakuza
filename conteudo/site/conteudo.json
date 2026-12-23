@@ -1,0 +1,540 @@
+{
+  "versao": "v1.3.0-beta2",
+  "downloads": {
+    "surfaces.pck": [
+      {
+        "servico": "GitHub",
+        "url": "",
+        "sha256": ""
+      }
+    ],
+    "interfaces.pck": [
+      {
+        "servico": "GitHub",
+        "url": "",
+        "sha256": ""
+      }
+    ],
+    "gfx.pck": [
+      {
+        "servico": "GitHub",
+        "url": "",
+        "sha256": ""
+      }
+    ],
+    "trees.pck": [
+      {
+        "servico": "GitHub",
+        "url": "",
+        "sha256": ""
+      }
+    ]
+  },
+  "instalador": {
+    "versao": "v1.3.0-beta2",
+    "novidades": [
+      "Arquivos avulsos de volta no site: interfaces.pck, surfaces.pck e, opcionais, gfx.pck e trees.pck",
+      "Novo visual padrão: fundos Tinta, Dragão no grupo e YAKUZA no HP e MP; quem já instalou mantém o que escolheu"
+    ],
+    "recursos": {
+      "porque": {
+        "titulo": "Por que o instalador",
+        "itens": [
+          "<strong>Mais leve:</strong> usa os arquivos que você já tem no jogo, baixa só as diferenças e grava só o que muda.",
+          "<strong>Do seu jeito:</strong> minimapa, visual de cada painel, efeitos e skins, escolhidos um a um.",
+          "<strong>Recursos exclusivos:</strong> anéis das torres, skins de armas, Yokebones, resolução e Caça ao Tesouro.",
+          "<strong>Sem dor de cabeça:</strong> mude as opções, repare depois do launcher e desfaça com um clique."
+        ]
+      },
+      "interface": [
+        {
+          "id": "mapas",
+          "titulo": "Mapas que ajudam de verdade",
+          "texto": "As informações principais ficam nos próprios mapas do jogo.",
+          "itens": [
+            "<strong>17 world bosses por tier</strong> (T1, T2, T3 e a Rainha dos Ossos), com legenda no mapa.",
+            "<strong>Mapa do Tesouro</strong> funcionando no minimapa, como no jogo original."
+          ]
+        },
+        {
+          "id": "ui",
+          "titulo": "UI personalizada",
+          "texto": "Moderna e temática, pensada para o dia a dia no jogo.",
+          "itens": [
+            "<strong>HP dos mobs.</strong>",
+            "<strong>Painéis</strong> de inventário, personagem, clã e equipe.",
+            "<strong>HP, MP, EXP e chi</strong> redesenhados e <strong>menu de grupo</strong> com ícones de classe modernos."
+          ]
+        },
+        {
+          "id": "telas",
+          "titulo": "18 telas de carregamento",
+          "texto": "Artes exclusivas com a identidade do clã, em 4:3, 5:4 e 16:9.",
+          "itens": []
+        }
+      ],
+      "abas": [
+        {
+          "id": "interface",
+          "titulo": "Minimapa e visual da interface",
+          "texto": "Minimapa original, compacto ou grande, com prévia na resolução do seu jogo, e o visual de cada painel: fundos, imagem do grupo, HP e MP e ícones de chi.",
+          "previas": [
+            {
+              "nome": "original",
+              "legenda": "Original"
+            },
+            {
+              "nome": "compacto",
+              "legenda": "Compacto"
+            },
+            {
+              "nome": "grande",
+              "legenda": "Grande"
+            }
+          ],
+          "cobre": {
+            "minimapa": [
+              "original",
+              "compacto",
+              "grande"
+            ],
+            "fundo_equipe": [
+              "original",
+              "tinta",
+              "sombra"
+            ],
+            "fundo_inventario": [
+              "original",
+              "tinta",
+              "sombra"
+            ],
+            "fundo_personagem": [
+              "original",
+              "tinta",
+              "sombra"
+            ],
+            "fundo_cla": [
+              "original",
+              "tinta",
+              "sombra"
+            ],
+            "grupo": [
+              "torii",
+              "katanas",
+              "dragao",
+              "nenhuma"
+            ],
+            "status": [
+              "original",
+              "yakuza",
+              "serpente"
+            ],
+            "chi": [
+              "original",
+              "chama",
+              "sakura"
+            ]
+          },
+          "comparar": [
+            {
+              "rotulo": "Minimapa",
+              "instalador": "Original, compacto ou grande",
+              "manual": "Só o compacto"
+            },
+            {
+              "rotulo": "Fundos dos painéis",
+              "instalador": "Original, Tinta ou Sombra, painel por painel",
+              "manual": "Só o Tinta"
+            },
+            {
+              "rotulo": "Imagem do grupo",
+              "instalador": "Torii, Katanas, Dragão ou nenhuma",
+              "manual": "Só o Dragão"
+            },
+            {
+              "rotulo": "HP, MP e ícones de chi",
+              "instalador": "Você escolhe o estilo",
+              "manual": "HP e MP YAKUZA; chi original"
+            }
+          ]
+        },
+        {
+          "id": "efeitos",
+          "titulo": "Efeitos, anéis das torres e árvores",
+          "texto": "Efeitos de atordoamento, bolhas e catapultas, os anéis das torres da TW (30 m, 35 m ou os dois) e árvores simplificadas, cada um ligado à parte.",
+          "previas": [
+            {
+              "nome": "aneis_2",
+              "legenda": "Com 2 anéis"
+            }
+          ],
+          "cobre": {
+            "gfx": [
+              "atordoamento",
+              "bolhas_sacerdote",
+              "catapulta"
+            ],
+            "aneis": [
+              "0",
+              "30",
+              "35",
+              "2"
+            ],
+            "trees": []
+          },
+          "comparar": [
+            {
+              "rotulo": "Efeitos visuais",
+              "instalador": "Você escolhe um a um",
+              "manual": "Todos juntos no <code>gfx.pck</code>, opcional"
+            },
+            {
+              "rotulo": "Árvores simplificadas",
+              "instalador": "Se você quiser",
+              "manual": "Opcional, no <code>trees.pck</code>"
+            },
+            {
+              "rotulo": "Anéis das torres",
+              "instalador": "Nenhum, o de 30 m, o de 35 m ou os 2",
+              "manual": "Não tem"
+            }
+          ]
+        },
+        {
+          "id": "skins",
+          "titulo": "Skins de armas",
+          "texto": "Troque o visual das suas armas, e só você vê. Use o preset ou escolha qualquer arma do seu jogo.",
+          "itens": [
+            "<strong>Preset:</strong> as três bestas endgame com visual e animação de arco, um dos pedidos mais antigos.",
+            "<strong>Modo Avançado:</strong> o visual de qualquer arma do seu jogo, entre os compatíveis, com ícones, filtros, exportar e importar."
+          ],
+          "cobre": {
+            "bestas": [
+              14891,
+              14887,
+              14892
+            ],
+            "skins_modo": [
+              "preset",
+              "avancado"
+            ],
+            "skins_avancadas": []
+          },
+          "comparar": [
+            {
+              "rotulo": "Skins de armas",
+              "instalador": "Preset das bestas ou modo Avançado (qualquer arma)",
+              "manual": "Não tem"
+            }
+          ]
+        },
+        {
+          "id": "resolucao",
+          "titulo": "Resolução sem abrir o jogo",
+          "texto": "Tamanho, janela ou tela cheia e tamanho da interface, com o jogo fechado e volta ao que era antes."
+        },
+        {
+          "id": "yokebones",
+          "titulo": "Aparências do personagem",
+          "texto": "Veja os Yokebones salvos de cada classe, exporte em <code>.ini</code> (o formato dos sites de Yokebones), importe os de outros jogadores e apague os que não quer mais, sem procurar a pasta certa."
+        },
+        {
+          "id": "tesouro",
+          "bonus": true,
+          "titulo": "Coordenada do baú pelo print",
+          "texto": "Na quest Caça ao Tesouro, recorte o mapa que ela mostra (Win+Shift+S) e cole na aba: o Configurador acha o lugar no mapa do seu jogo e mostra a coordenada do baú.",
+          "itens": [
+            "<strong>Coordenada pronta:</strong> com botão que copia no formato de cadastro (<code>161, 978</code>) e o lugar marcado no mapa colorido, com um círculo de busca.",
+            "<strong>Funciona com qualquer tamanho de interface</strong> e com ou sem o tema: o mapa usado é o do seu próprio jogo.",
+            "<strong>Só lê:</strong> não mexe em nenhum arquivo do jogo nem lê a memória dele; você entrega o print."
+          ]
+        },
+        {
+          "id": "resumo",
+          "titulo": "Mudar, reparar e desfazer",
+          "texto": "Tudo o que está instalado, num lugar só. Troque as opções, use <strong>Reparar</strong> quando o launcher trocar um arquivo e <strong>Desfazer</strong> para voltar o jogo ao que era antes.",
+          "comparar": [
+            {
+              "rotulo": "Proteção no launcher",
+              "instalador": "Automática",
+              "manual": "Editar o <code>config.ini</code> à mão"
+            },
+            {
+              "rotulo": "Depois de uma atualização do launcher",
+              "instalador": "Reparar com um clique",
+              "manual": "Copiar os arquivos de novo"
+            },
+            {
+              "rotulo": "Desfazer",
+              "instalador": "Com um clique",
+              "manual": "Repor o backup à mão"
+            }
+          ]
+        }
+      ]
+    },
+    "passos": [
+      {
+        "titulo": "Baixe e feche tudo",
+        "texto": "Baixe o instalador na seção <a href=\"#instalador\">Baixar</a>. Depois, feche o jogo e o launcher."
+      },
+      {
+        "titulo": "Abra o instalador",
+        "texto": "O Windows pode mostrar \"O Windows protegeu o computador\", com \"editor desconhecido\". Isso é esperado, porque o instalador ainda não tem assinatura digital, que é paga. Clique em <strong>Mais informações</strong> e depois em <strong>Executar assim mesmo</strong>. Se quiser confirmar antes que o arquivo é o nosso, veja como em <a href=\"#instalador\">Baixar</a>. Depois, siga as telas até abrir o Configurador Yakuza."
+      },
+      {
+        "titulo": "Escolha e aplique",
+        "texto": "Confirme a pasta do jogo e ligue as opções que quiser: no início, o minimapa é o original e os opcionais vêm desligados. Depois, aplique."
+      },
+      {
+        "titulo": "Confira no jogo",
+        "texto": "Abra o jogo. Você deve ver as telas de carregamento Yakuza e, ao apertar <code>M</code>, os world bosses marcados no mapa. Para mudar, reparar ou desfazer, abra o Configurador Yakuza de novo."
+      }
+    ],
+    "problemas": [
+      {
+        "pergunta": "Instalei pelo instalador e algo sumiu depois de uma atualização. E agora?",
+        "resposta": "Feche o jogo e o launcher, abra o Configurador Yakuza e use <strong>Reparar</strong>: ele repõe só o que o launcher trocou."
+      },
+      {
+        "pergunta": "As skins de armas sumiram depois de uma atualização.",
+        "resposta": "O servidor ou o launcher trocou o <code>elements.data</code>. Feche o jogo, abra o Configurador Yakuza e use <strong>Reparar</strong>: ele aplica as skins de novo no arquivo novo."
+      },
+      {
+        "pergunta": "As torres aparecem como ERR.",
+        "resposta": "O launcher repôs só uma parte dos arquivos dos anéis. Feche o jogo e use <strong>Reparar</strong> no Configurador Yakuza."
+      },
+      {
+        "pergunta": "O instalador diz que não dá para aplicar os anéis ou as skins.",
+        "resposta": "O servidor mudou as torres ou as armas desde a última versão. Desligue essa opção para instalar o resto, ou espere a próxima versão da interface."
+      },
+      {
+        "pergunta": "Posso usar o instalador por cima dos arquivos avulsos?",
+        "resposta": "Pode. Ele reconhece a interface instalada com os arquivos avulsos. Ao desfazer, o jogo volta a ela; para o original do servidor, use o reparo do launcher."
+      }
+    ],
+    "links": [
+      {
+        "servico": "GitHub",
+        "url": "https://github.com/interface-yakuza/interface-yakuza/releases/download/v1.3.0-beta/Instalador-Yakuza-v1.3.0-beta.exe",
+        "sha256": "91276cff2164e39906e683d32df32baba0da9066e9d6d1b7de9259075282be7c"
+      }
+    ],
+    "skins_grupos": {
+      "209>96": "Bestas com animação de arco"
+    },
+    "atualizacao_automatica": true
+  },
+  "site_url": "https://interface-yakuza.github.io",
+  "site_url_confirmado": true,
+  "launcher_validado": true,
+  "skins_grupos": {},
+  "arte_hero": "pagina_hero",
+  "arte_compartilhar": "carregamento_17",
+  "bandas": {
+    "carregamento_02": [
+      0,
+      0,
+      1536,
+      780
+    ]
+  },
+  "recrutamento": {
+    "chamada": "Estamos recrutando",
+    "titulo": "Junte-se ao Clã Yakuza",
+    "texto": "Procura um clã no The Classic PW 1.2.6? A Yakuza está de portas abertas para novos jogadores com foco no competitivo.",
+    "passos": [
+      "Entre no The Classic PW 1.2.6.",
+      "Procure um staff do clã Yakuza no jogo.",
+      "Peça o seu convite."
+    ],
+    "contato_url": "",
+    "contato_texto": "Falar com o clã"
+  },
+  "cupom": {
+    "codigo": "YAKUZA10",
+    "beneficio": "Ganhe +10% de gold ao donatar no servidor."
+  },
+  "problemas_visiveis": 4,
+  "problemas": [
+    {
+      "pergunta": "A interface ou os efeitos sumiram. E agora?",
+      "resposta": "Feche o jogo e o launcher. Pelo instalador, abra o Configurador e escolha <strong>Reparar</strong>. Com os arquivos avulsos, confira as duas linhas do <code>config.ini</code> e copie os arquivos de novo."
+    },
+    {
+      "pergunta": "Copiei o elements.data de uma versão anterior da interface. E agora?",
+      "resposta": "Use o reparo do launcher para recuperar os arquivos do servidor. Depois, feche o launcher e instale a interface de novo."
+    },
+    {
+      "pergunta": "Como volto para a interface original?",
+      "resposta": "Feche o jogo e o launcher. Pelo instalador, use <strong>Desfazer</strong> no Configurador. Com os arquivos avulsos, copie de volta os arquivos do backup e troque as linhas de proteção do <code>config.ini</code> para <code>false</code>."
+    },
+    {
+      "pergunta": "O jogo atualizou e as janelas ficaram estranhas. E agora?",
+      "resposta": "Os arquivos foram feitos para os do servidor na data de sincronização informada na seção de download. Volte para os arquivos originais (ou use <strong>Desfazer</strong> no Configurador), atualize pelo launcher e espere uma versão nova da interface."
+    },
+    {
+      "pergunta": "O download parou no meio. O que faço?",
+      "resposta": "Baixe de novo pelo mesmo botão e confira o SHA-256."
+    },
+    {
+      "pergunta": "Como confiro se o arquivo baixou certo?",
+      "resposta": "Abra o PowerShell na pasta do download e rode <code>Get-FileHash</code> seguido do nome do arquivo. Compare o resultado com o SHA-256 publicado na seção de download."
+    },
+    {
+      "pergunta": "Emblemas ou ícones novos do servidor não aparecem.",
+      "resposta": "O pacote traz os arquivos do servidor até a data de sincronização informada na seção de download. O que veio depois só entra na próxima versão da interface."
+    },
+    {
+      "pergunta": "Os outros jogadores veem a interface e os efeitos?",
+      "resposta": "Não. Tudo é local: só quem instalar a interface vê as mudanças."
+    },
+    {
+      "pergunta": "Funciona em outras versões do The Classic?",
+      "resposta": "Não. A interface é só para o cliente The Classic PW 1.2.6."
+    },
+    {
+      "pergunta": "Tenho monitor ultrawide. As telas de carregamento ficam certas?",
+      "resposta": "O jogo tem telas de carregamento nas proporções 4:3, 5:4 e 16:9. Em monitores ultrawide ele usa a versão 16:9."
+    }
+  ],
+  "changelog": [
+    {
+      "versao": "v1.3.0-beta2",
+      "texto": "Os arquivos avulsos voltam: quem prefere copiar arquivos pode baixar o interfaces.pck e o surfaces.pck no site, com o mesmo visual que o instalador aplica por padrão e o minimapa compacto, e, se quiser, o gfx.pck (efeitos) e o trees.pck (árvores simplificadas). O visual padrão muda: fundos de equipe, inventário, personagem e clã em Tinta, Dragão no grupo e YAKUZA no HP e MP; no instalador, quem já escolheu mantém a escolha. O instalador continua sendo o caminho recomendado."
+    },
+    {
+      "versao": "v1.3.0-beta",
+      "texto": "A Interface Yakuza está pronta para a maior atualização do The Classic PW. O servidor foi recompilado, e as mudanças foram tão grandes que reconstruímos a base da interface do zero. Usamos os novos arquivos do jogo para combinar os novos recursos do servidor com o visual Yakuza que você já conhece."
+    },
+    {
+      "versao": "v1.2.2",
+      "texto": "A segunda barra de skills ganha o cadeado do jogo original, ao lado das setas: com ele fechado, as skills da barra ficam travadas. O Configurador mostra o rótulo \"bônus\" da Caça ao Tesouro e o \"extensão\" das abas de extensão em qualquer escala do Windows, inclusive 125%. O aviso de versão nova passa a ser conferido por assinatura, como as atualizações automáticas. Na página, o histórico de versões e os problemas comuns ficam recolhidos, com um botão para ver o resto, e a animação da aba Interface mostra o botão de ampliar a prévia. Nos arquivos avulsos mudou só o interfaces.pck."
+    },
+    {
+      "versao": "v1.2.1",
+      "texto": "Mais vermelho do clã dentro do jogo: botões, bordas, barra de skills, ícones da barra principal, chat, barras de rolagem e caixas de pergunta, que ainda tinham dourado, azul ou verde, passam para o vermelho, com o mesmo desenho, luz e sombra. As telas de login e de seleção de personagem e os marcadores de localização continuam com as cores de sempre. No minimapa, o aviso de carta nova aparece inteiro, logo abaixo do ícone de horário, sem ficar escondido pelo mapa nem pelas coordenadas, nos três tamanhos. Nos arquivos avulsos mudaram só o surfaces.pck e o interfaces.pck."
+    },
+    {
+      "versao": "v1.2.0",
+      "texto": "Chega o instalador: um arquivo só, com três tamanhos de minimapa, visual de cada painel, imagem do grupo, HP/MP e chi, efeitos, árvores, anéis das torres e skins das três bestas, cada um à escolha, e com opções de mudar, reparar e desfazer. Nos arquivos avulsos, o minimapa passa a ser o compacto, um meio-termo entre o original e o grande, a tela de carregamento 5 ganha arte nova, o título e os botões da janela de grupo ficam logo acima da imagem, o selo do mapa de teleporte fica dentro do mapa, sem cobrir a borda, e o efeito do voo do coelho volta a ser o do servidor: mudaram o surfaces.pck, o interfaces.pck e o gfx.pck. Na aba Skins, o modo Avançado deixa trocar o visual de qualquer arma do seu jogo por outro compatível, com ícones, filtros, exportar e importar. O Configurador ganha a aba Caça ao Tesouro: cole o print do mapa da quest e veja a coordenada do baú."
+    },
+    {
+      "versao": "v1.1.0",
+      "texto": "Melhorias no minimapa, que é 1,8× maior que o original: as letras de direção (N, S, L e O) agora são vermelhas, com contorno, fáceis de ler e giram junto com o mapa. A quest do Mapa do Tesouro volta a funcionar no minimapa: o brilho azul, verde, amarelo e vermelho indica se você está longe ou perto do tesouro, como no jogo original. Removido do inventário o contorno amarelo do sistema de meridiano, que não existe no jogo."
+    },
+    {
+      "versao": "v1.0.0",
+      "texto": "Primeira versão final. World bosses separados por tier (T1, T2, T3 e Rainha dos Ossos) com legenda no mapa. Nova arte e melhoria do menu de grupo. Sincronizada com a nova atualização do servidor do dia 11/11/2026. Downloads separados por arquivo: para atualizar, baixe só o que mudou. Novo arquivo de Skins de armas opcionais."
+    },
+    {
+      "versao": "v1.0.0-beta2",
+      "texto": "Novas artes nas telas de carregamento e nos painéis, com foco em personagens. Adição de mapas de instância com localização de bosses, baús e NPCs."
+    },
+    {
+      "versao": "v1.0.0-beta",
+      "texto": "Primeira versão pública da Interface Yakuza."
+    }
+  ],
+  "features": [
+    {
+      "arte": "carregamento_04",
+      "recorte": [
+        0,
+        0,
+        1536,
+        780
+      ],
+      "titulo": "Mapas que ajudam de verdade",
+      "texto": "As informações principais ficam nos próprios mapas do jogo.",
+      "itens": [
+        "<strong>17 world bosses por tier</strong> (T1, T2, T3 e a Rainha dos Ossos), com legenda no mapa.",
+        "<strong>Mapa detalhado</strong> com os materiais do servidor.",
+        "<strong>Minimapa compacto</strong>, um meio-termo entre o original e o grande, com as direções em vermelho.",
+        "<strong>Mapa do Tesouro</strong> funcionando no minimapa, como no jogo original."
+      ]
+    },
+    {
+      "arte": "carregamento_07",
+      "recorte": [
+        0,
+        0,
+        1536,
+        780
+      ],
+      "titulo": "UI personalizada",
+      "texto": "Moderna e temática, pensada para o dia a dia no jogo.",
+      "itens": [
+        "<strong>HP dos mobs.</strong>",
+        "<strong>Painéis</strong> de inventário, personagem, clã e equipe.",
+        "<strong>HP, MP, EXP e chi</strong> redesenhados e <strong>menu de grupo</strong> com ícones de classe modernos.",
+        "<strong>Login e seleção de personagem</strong> com os botões no estilo do clã.",
+        "<strong>Opcionais:</strong> efeitos de atordoamento, bolhas e catapulta (<code>gfx.pck</code>) e árvores simplificadas (<code>trees.pck</code>)."
+      ]
+    },
+    {
+      "arte": "carregamento_14",
+      "recorte": [
+        0,
+        0,
+        1536,
+        780
+      ],
+      "titulo": "18 telas de carregamento",
+      "texto": "Artes exclusivas com a identidade do clã, em 4:3, 5:4 e 16:9.",
+      "itens": []
+    }
+  ],
+  "passos": [
+    {
+      "titulo": "Baixe e feche tudo",
+      "texto": "Baixe o <code>interfaces.pck</code> e o <code>surfaces.pck</code> na seção <a href=\"#download\">Baixar</a>. Se quiser os efeitos e as árvores simplificadas, baixe também o <code>gfx.pck</code> e o <code>trees.pck</code>. Depois, feche o jogo e o launcher. Tenha pelo menos 2 GB livres no disco, ou 4 GB com os opcionais, somando os arquivos baixados e o backup."
+    },
+    {
+      "titulo": "Encontre a pasta do jogo",
+      "texto": "É a pasta <code>The Classic PW 1.2.6</code>, a mesma que contém o <code>ElementClient.exe</code>, dentro de onde você instalou o The Classic Games."
+    },
+    {
+      "titulo": "Faça o backup",
+      "texto": "Copie da pasta do jogo para uma pasta de backup os mesmos arquivos que você baixou. É ela que permite desfazer a instalação. Se você já usa a interface, guarde o backup dos arquivos originais que já tem: não o substitua."
+    },
+    {
+      "titulo": "Proteja a interface no launcher",
+      "texto": "Abra o <code>config.ini</code>, na pasta do <code>The Classic Games Launcher.exe</code>, e deixe estas linhas assim, adicionando-as se não existirem: <code>NO_UPDATE_INTERFACES_PCK_PW126=true</code> e <code>NO_UPDATE_SURFACES_PCK_PW126=true</code>. O <code>gfx.pck</code> e o <code>trees.pck</code> não têm essa proteção: depois de um reparo do launcher, copie-os de novo; depois de uma atualização do servidor, espere a próxima versão da interface."
+    },
+    {
+      "titulo": "Copie os arquivos",
+      "texto": "Copie os arquivos baixados para a pasta do jogo, aceitando substituir os atuais. O <code>interfaces.pck</code> e o <code>surfaces.pck</code> vão sempre juntos, da mesma versão; o <code>gfx.pck</code> e o <code>trees.pck</code> são opcionais. Para atualizar, repita este passo com os arquivos novos."
+    },
+    {
+      "titulo": "Confira no jogo",
+      "texto": "Abra o jogo. Você deve ver as telas de carregamento Yakuza e, ao apertar <code>M</code>, os world bosses marcados no mapa."
+    },
+    {
+      "titulo": "Quando o jogo atualizar",
+      "texto": "Com a proteção ligada, o launcher não atualiza o <code>interfaces.pck</code> e o <code>surfaces.pck</code>. Se o servidor mudar a interface, troque as duas linhas do <code>config.ini</code> para <code>false</code>, atualize pelo launcher e espere uma versão da interface feita para os arquivos novos antes de copiar de novo."
+    }
+  ],
+  "arquivos": {
+    "surfaces.pck": {
+      "funcao": "Artes da interface: telas de carregamento, painéis, ícones, mapas e os botões de login e seleção de personagem.",
+      "instalacao": "Obrigatório",
+      "destino": "Pasta do jogo"
+    },
+    "interfaces.pck": {
+      "funcao": "Layout das janelas e cores dos textos, como os nomes das skills.",
+      "instalacao": "Obrigatório",
+      "destino": "Pasta do jogo"
+    },
+    "gfx.pck": {
+      "funcao": "Efeitos visuais: atordoamento, bolhas do sacerdote e catapulta.",
+      "instalacao": "Opcional",
+      "destino": "Pasta do jogo"
+    },
+    "trees.pck": {
+      "funcao": "Simplifica as árvores dos cenários para melhor visualização.",
+      "instalacao": "Opcional",
+      "destino": "Pasta do jogo"
+    }
+  }
+}

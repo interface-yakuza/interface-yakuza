@@ -1,0 +1,10 @@
+{
+  "slot": "grupo_nova",
+  "versao": 4,
+  "variante": "dragao_b",
+  "provedor": "openai",
+  "modelo": "gpt-image-2",
+  "tamanho": "1536x1024",
+  "prompt": "Original illustration in anime / Japanese sumi-e ink style, very high contrast. Deep pure black background, vivid blood red as the ONLY accent color, white used only for ink brush strokes and highlights. Japanese yakuza mood. The scene has ONE clear main subject, supported only by the secondary elements named in the scene description, which stay smaller and less prominent; do not add other motifs. Use the attached image ONLY as a style and color reference; do not copy its composition, its subjects or its logo.\n\nA small sleek black Japanese dragon with a flowing mane and long whiskers (no horns, no antlers), lying stretched along the top of the beam, its tail curled in a spiral on top of the beam. They rest on a long red lacquered wooden beam that spans the full width at the bottom of the image. NOTHING hangs below the beam: the bottom edge of the beam is the lowest point of the whole drawing. Wide and low composition: about twice as wide as it is tall, so it reads well in a short wide strip about 70 pixels tall. Clean bold outlines and only a few details. No masks, no faces, no people.\n\nIsolated subject on a perfectly flat, solid pure green (#00FF00) background, no gradient, no shadow, no texture on the background, and no green anywhere on the subject itself.\n\nAbsolutely no text, no letters, no kanji, no numbers, no signatures, no watermarks, no logos. No characters from existing franchises (no anime characters, no characters or logos from the Sega 'Yakuza' games, no esports team logos). No demons, no oni, no hannya, no monsters, no horned creatures, no horned helmets, no fierce or demonic masks, no masks used as decoration. No green, blue, yellow or purple tones.",
+  "data": "2026-11-27T00:08:44"
+}
