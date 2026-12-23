@@ -126,8 +126,8 @@ def main(argv=None):
 
 
 def confere_publica(caminho, nome):
-    """Diz se a chave corresponde à pública que vai no programa (instalador/motor/<nome>.pub). Nunca imprime a chave."""
-    motor = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "instalador", "motor")
+    """Diz se a chave corresponde à pública que vai no programa (codigo/motor/<nome>.pub). Nunca imprime a chave."""
+    motor = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "codigo", "motor")
     pub = os.path.join(motor, nome[:-4] + ".pub")
     if not os.path.isfile(pub):
         return "sem chave pública para comparar"

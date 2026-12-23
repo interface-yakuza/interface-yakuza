@@ -3,7 +3,7 @@
     python -m codigo.publicacao.criar_chave_atualizacoes
 
 - chave privada: %USERPROFILE%\\.yakuza\\chave_atualizacoes.key (fora dos repositórios; guarde cópias em lugar seguro)
-- chave pública: instalador\\motor\\chave_atualizacoes.pub (vai junto com o instalador)
+- chave pública: codigo\\motor\\chave_atualizacoes.pub (vai junto com o instalador)
 
 É separada da chave das extensões. Os programas publicados só aceitam atualizações assinadas com esta chave: perder a
 privada faz a atualização automática parar até cada jogador baixar um instalador novo, com chave nova.

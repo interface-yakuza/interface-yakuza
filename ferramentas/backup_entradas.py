@@ -28,6 +28,7 @@ import zipfile
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(AQUI)
 sys.path.insert(0, RAIZ)
+import codigo  # noqa: E402,F401
 import projeto as PJ  # noqa: E402
 
 MANIFESTO = "manifesto_backup.json"
