@@ -53,6 +53,9 @@ def main():
     reais = dict(TY.TEMA["caminhos"])
     versao = "v1.0.0"
     pasta_real = os.path.join(reais["distribuicao"], versao)
+    if not os.path.isfile(os.path.join(pasta_real, "versao.json")):
+        print("A v1.0.0 não está em distribuicao; teste do comando antigo de skins públicas pulado.")
+        return
     real_antes = {n: open(os.path.join(pasta_real, n), "rb").read()
                   for n in ("versao.json", "versao.json.bak") if os.path.isfile(os.path.join(pasta_real, n))}
     real_lista = sorted(os.listdir(pasta_real))
