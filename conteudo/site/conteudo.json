@@ -4,29 +4,29 @@
     "surfaces.pck": [
       {
         "servico": "GitHub",
-        "url": "",
-        "sha256": ""
+        "url": "https://github.com/interface-yakuza/interface-yakuza/releases/download/v1.3.0-beta2/surfaces.pck",
+        "sha256": "f2942ce97a59e43f3fb61ce070b475443c35b11582f756773091474b8a3f5b67"
       }
     ],
     "interfaces.pck": [
       {
         "servico": "GitHub",
-        "url": "",
-        "sha256": ""
+        "url": "https://github.com/interface-yakuza/interface-yakuza/releases/download/v1.3.0-beta2/interfaces.pck",
+        "sha256": "13797a0b18c34d8c6eb38820dcb02604caee4b0010c54bcdcd02390c74e13976"
       }
     ],
     "gfx.pck": [
       {
         "servico": "GitHub",
-        "url": "",
-        "sha256": ""
+        "url": "https://github.com/interface-yakuza/interface-yakuza/releases/download/v1.3.0-beta2/gfx.pck",
+        "sha256": "742e88de58f51b346063f1dff74f37fd19a33741f2756fa969094ccb86802bda"
       }
     ],
     "trees.pck": [
       {
         "servico": "GitHub",
-        "url": "",
-        "sha256": ""
+        "url": "https://github.com/interface-yakuza/interface-yakuza/releases/download/v1.3.0-beta2/trees.pck",
+        "sha256": "4ac6a269cc64bb6e873571422750fa02ed2843fd49f4504c60b469c9a5630732"
       }
     ]
   },
@@ -316,8 +316,8 @@
     "links": [
       {
         "servico": "GitHub",
-        "url": "https://github.com/interface-yakuza/interface-yakuza/releases/download/v1.3.0-beta/Instalador-Yakuza-v1.3.0-beta.exe",
-        "sha256": "91276cff2164e39906e683d32df32baba0da9066e9d6d1b7de9259075282be7c"
+        "url": "https://github.com/interface-yakuza/interface-yakuza/releases/download/v1.3.0-beta2/Instalador-Yakuza-v1.3.0-beta2.exe",
+        "sha256": "a642a5e1552a776981d51bceec71344bfc288c789370c3272f111e34ad2c7166"
       }
     ],
     "skins_grupos": {
