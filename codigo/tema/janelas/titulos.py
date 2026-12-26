@@ -240,6 +240,68 @@ TITULOS_PT = {
     "Quest Info": "Missões",
 }
 
+# Janelas que ainda usam a faixa original: {janela: (rótulo do título, texto de origem, português)}. O texto de origem é
+# conferido; se o servidor mandar outro, o dele fica. None = o título já vem em português.
+CABECALHOS = {
+    "goldtrade": ("Title", None, None),
+    "goldinquire": ("Title", None, None),
+    "offlineshopcreate": ("Lbl_Title", "Активация магазина", "Ativar loja"),
+    "offlineshopset": ("Lab_MyShop", "Управление магазином", "Gerenciar loja"),
+    "qshopbuy": ("Control_595702470", "Купить", "Comprar"),
+    "tokenshop": ("Lab_Title", "Десятилетие за миг", "Uma década num instante"),
+    "touchshop": ("txt_title", "Город торговцев", "Cidade dos mercadores"),
+    "web_myshop": ("Lab_Txt11", "Моя лавка", "Minha loja"),
+    "web_viewproduct": ("Control_493420362", "Осмотреть товар", "Ver produto"),
+    "elf_equipremove": ("Lbl_Title", "Снаряжение", "Equipamento"),
+    "elf_geniusreset": ("Lbl_Title", "Сброс стихий", "Redefinir elementos"),
+    "elf_learn": ("Txt_npc", "Имя НИП", "Nome do NPC"),
+    "elf_refine": ("Lbl_Title", "Очистка вещей", "Purificar itens"),
+    "elf_refinetrans": ("Lbl_Title", "Перенос", "Transferência"),
+    "elf_retrain": ("TITEL", "Удаление умений джинна", "Remover habilidades do Daimon"),
+    "elf_topill": ("Lbl_Title", "Разделение джинна", "Decompor Daimon"),
+    "elf_xidian": ("Control_44657954", "Сброс характеристик", "Redefinir atributos"),
+    "engrave": ("Lbl_Title", "Гравировка", "Gravação"),
+    "generalcard": ("Lbl_Title", "Магические карты", "Cartas mágicas"),
+    "generalcardbuy": ("lbl_title", "Магические карты", "Cartas mágicas"),
+    "generalcardvolume": ("Label_251238330", "Справочник по картам", "Catálogo de cartas"),
+    "randprop": ("标题", "Знак Злых Духов", "Marca dos Espíritos Malignos"),
+    "stone_change": ("Txt_Title", "Трансформация", "Transformação"),
+    "stone_transfer": ("Txt_Title", "Превращение", "Conversão"),
+    "viewmodel": ("Lab_01", None, None),
+    "countryreward": ("Lab_Title", None, None),
+    "event": ("Txt_Tips1", "Титулы", "Títulos"),
+    "event_list": ("Txt_Tips1", "События", "Eventos"),
+    "exclusiveaward": ("Control_37969000", "Unique Reward", "Recompensa única"),
+    "fortress_build": ("标题", "Строительство базы", "Construção da base"),
+    "fortress_info": ("Lab_GuildName", "Доступно только при наличии Тирана", "Disponível só com o Tirano"),
+    "fortress_war": ("Control_68593356", "Объявить войну гильдии", "Declarar guerra a um clã"),
+    "questiontask": ("Lbl_Title", "Викторина", "Quiz"),
+    "questlist": ("Txt_Title", "Задания Лиги", "Missões da Liga"),
+    "addexp2": ("title", "Медитация", "Meditação"),
+    "aircraft": ("Lab_Title", "Ускорение", "Aceleração"),
+    "astrolabe": ("Lbl_Title", "Название нового Звездного диска, 9 символов", "Nome do novo Disco Estelar"),
+    "astrolabeswallow": ("lbl_title", "Звездное поглощение", "Absorção estelar"),
+    "fireworks": ("Lab_Title", "Фейерверки", "Fogos de artifício"),
+    "mailtofriend": ("标题", "Письмо", "Carta"),
+    "meridiansimpact": ("Lbl_Title", "Открытие чакры", "Abertura do chakra"),
+    "previewpet": ("Lbl_Title", "Очищение разума", "Purificação da mente"),
+    "reincarnation": ("Txt_Title", "Перерождение", "Renascimento"),
+    "solotowerchallengeselectlayer": ("Lbl_Title", "Башня Будды", "Torre de Buda"),
+    "wedding": ("Lbl_Title", "Регистрация", "Registro de casamento"),
+    "wedding_invitation": ("Lbl_Title", "Приглашение", "Convite"),
+}
+# Faixas originais aceitas em CABECALHOS e quanto a nova desce: a de missões (96 px) tem o corpo mais baixo.
+FAIXAS_ORIGINAIS = {"version02\\标题\\" + nome: desce for nome, desce in {
+    "标题栏（长）.tga": 0, "标题栏（最长）.tga": 0, "标题栏mini(2).tga": 0, "标题栏1.tga": 0,
+    "势力标题栏.tga": 0, "任务信息标题栏.tga": 10}.items()}
+MOLDURA_JANELA = "通用一级底框.tga"
+MARGEM_CABECALHO = 36  # os botões fechar e ajuda ficam fora da área do título
+FIGURA = re.compile(r'<(IMAGEPICTURE|EDIT)\s[^>]*(?<!/)>.*?</\1\s*>', re.S)
+
+
+class ErroCabecalho(ValueError):
+    """O cabeçalho de uma janela da lista não é o conhecido; a montagem para."""
+
 
 def ajustar_negociacao_e_barra(janela, texto):
     if janela not in ("trade", "winmain"):
@@ -418,6 +480,62 @@ def ajustar_painel(janela, texto):
     return texto
 
 
+def ajustar_cabecalho(janela, texto, fontes=None):
+    """Faixa vermelha e título em português nas janelas de CABECALHOS. Devolve (texto, info).
+
+    Trabalha nos dois blocos (faixa e título) sem analisar o resto, porque o aircraft.xml do servidor tem fechamento
+    desbalanceado. Para (ErroCabecalho) se a faixa ou o título não forem os conhecidos."""
+    rotulo, origem, portugues = CABECALHOS[janela]
+    m = re.search(r"<DIALOG\b[^>]*>", texto)
+    largura = int(tp._abertura(m[0])[1]["Width"])
+    faixas, molduras = [], []
+    for m in FIGURA.finditer(texto):
+        _tag, at, _ = tp._abertura(m[0])
+        im = IMAGEM.search(m[0])
+        if not im or tp.escondido(at):
+            continue
+        arquivo = im[1].replace("/", "\\").lower()
+        if arquivo in FAIXAS_ORIGINAIS or (arquivo == FAIXA_PERSONAGEM.lower() and int(at.get("y", 0)) <= 40):
+            faixas.append((m, at, FAIXAS_ORIGINAIS.get(arquivo, 0)))
+        elif arquivo.endswith("\\" + MOLDURA_JANELA):
+            molduras.append(at)
+    titulos = [m for m in re.finditer(r'<LABEL\s+Name="' + re.escape(rotulo) + r'"[^>]*(?<!/)>.*?</LABEL\s*>', texto, re.S)
+               if TEXTO.search(m[0])]
+    if len(faixas) != 1:
+        raise ErroCabecalho(f"{janela}: {'nenhuma faixa conhecida' if not faixas else 'mais de uma faixa'} no cabeçalho")
+    if len(titulos) != 1:
+        raise ErroCabecalho(f"{janela}: o título {rotulo} {'não existe' if not titulos else 'aparece mais de uma vez'}")
+    (faixa, at, desce), titulo = faixas[0], titulos[0]
+    # O centro é o da moldura visível, que em algumas janelas é mais estreita ou mais larga que a janela.
+    corpo_x, corpo_w = (int(molduras[0].get("x", 0)), int(molduras[0]["Width"])) if molduras else (0, largura)
+    centro = corpo_x + corpo_w / 2
+    w = int(min(364, corpo_w, 2 * centro, 2 * (largura - centro)))
+    x, y = int(centro - w / 2), int(at.get("y", 0)) + desce
+    nova_faixa = IMAGEM.sub(lambda i: i[0].replace(i[1], FAIXA_PERSONAGEM),
+                            _atributos(faixa[0], dict(x=x, y=y, Width=w, Height=62)), count=1)
+    bloco = titulo[0]
+    if origem:
+        bloco = bloco.replace(f'String="{origem}"', f'String="{portugues}"', 1)
+    marca = TEXTO.search(bloco)
+    texto_titulo = dict(tp._ATR.findall(marca[0])).get("String", "").strip()
+    disponivel = w - 2 * MARGEM_CABECALHO
+    tamanho = min(TAMANHO_TITULO, max(10, int(disponivel / (.57 * max(1, len(texto_titulo))))))
+    nova = tp._atributos(marca[0], dict(ESTILO, FontSize=str(tamanho)), (*ESTILO, "FontSize", "Color"))
+    for nome_fonte, forma in (fontes or {}).items():
+        nova = nova.replace('FontName="%s"' % nome_fonte, 'FontName="%s"' % forma)
+    bloco = bloco[:marca.start()] + nova + bloco[marca.end():]
+    banda = BANDAS[FAIXA_PERSONAGEM.rsplit("\\", 1)[1]]
+    y_titulo = round(y + banda * 62 + .5 - CENTRO_TEXTO * tamanho)
+    bloco = _atributos(bloco, dict(x=x + MARGEM_CABECALHO, y=y_titulo, Width=disponivel, Height=26, Align=1))
+    if titulo.start() < faixa.start():  # o título é desenhado por cima da faixa
+        texto = (texto[:titulo.start()] + texto[titulo.end():faixa.start()] + nova_faixa + "\n\t" + bloco
+                 + texto[faixa.end():])
+    else:
+        texto = (texto[:faixa.start()] + nova_faixa + texto[faixa.end():titulo.start()] + bloco
+                 + texto[titulo.end():])
+    return texto, {"titulo": rotulo, "y": y_titulo, "tamanho": tamanho, "x": x + MARGEM_CABECALHO}
+
+
 def padronizar(janela, texto, fontes=None):
     """Estilo único e centro vertical do título de qualquer janela com faixa conhecida. Devolve (texto, info).
     fontes = {nome: forma que o cliente reconhece}: o nome da fonte do título passa para essa forma."""
@@ -505,6 +623,9 @@ def aplicar(inter, tema, fontes=None):
     from tema_yakuza import decodificar_xml
     protegidas = {j["janela"] for j in tema["personalizacoes"]["janelas"] if "area" not in j}
     rel = dict(examinados=0, ajustados={}, padronizados={}, preservados=[], revisar={})
+    faltam = sorted(n for n in CABECALHOS if f"interfaces\\{n}.xml" not in set(inter.names()))
+    if faltam:
+        raise ErroCabecalho("janelas da lista de cabeçalhos que não estão mais no pacote: " + ", ".join(faltam))
     for caminho in sorted(inter.names()):
         if not caminho.endswith(".xml"):
             continue
@@ -532,7 +653,7 @@ def aplicar(inter, tema, fontes=None):
         # Última passagem, inclusive nas janelas aprovadas: mesma cor e centro vertical em todos os títulos.
         final = ajustar_negociacao_e_barra(janela, final)
         final = ajustar_painel(janela, final)
-        final, info = padronizar(janela, final, fontes)
+        final, info = (ajustar_cabecalho if janela in CABECALHOS else padronizar)(janela, final, fontes)
         if "revisar" in info:
             rel["revisar"].setdefault(caminho, info["revisar"])
         elif info:

@@ -118,10 +118,10 @@ def main():
     esperado = {
         "interfaces" + B + "inventory_m.xml": {"Btn_Meridians": {"x": "-999130"}, "Btn_FashionShop": {"x": "-12129"}},
         "interfaces" + B + "inventory_f.xml": {"Btn_Meridians": {"x": "-999130"}, "Btn_FashionShop": {"x": "-12129"}},
-        # v1.2.1: aviso de carta em 291,23 com o tamanho do grande e a imagem própria (a linha da imagem não tem Name:
+        # aviso de carta no ponto do executável, com o tamanho do grande e a imagem própria (a linha da imagem não tem Name:
         # a chave é o arquivo antigo)
         "interfaces" + B + "map.xml": {"Img_TreasureHint": {"x": "295", "y": "106", "Width": "40", "Height": "40"},
-                                       "Chk_Mail": {"x": "291", "y": "23", "Width": "148", "Height": "294"},
+                                       "Chk_Mail": {"x": "403", "y": "164", "Width": "31", "Height": "192"},
                                        "0ZiG\\mapa\\email.tga": {"FileName": "0ZiG\\mapa\\email_aviso_grande.tga"}},
     }
     with Pck(TY.caminho("interfaces_pck")) as base:

@@ -127,29 +127,18 @@ def main():
         t_base = TY.decodificar_xml(base)[0]
         TY.conferir_aviso_carta(t_base, CFG, "minimapa grande")
         conferir(True, "grande: aviso de carta livre")
-        if "email_aviso_pequeno.tga" in t_base:
-            for invalido in (t_base.replace("email_aviso_pequeno.tga", "email_aviso_grande.tga"),
-                             TY.ajustar_controle(t_base, "Chk_Mail", {"Height": 191})[0]):
-                try:
-                    TY.conferir_aviso_carta(invalido, CFG, "minimapa grande")
-                except TY.ErroDirecoes:
-                    conferir(True, "grande: perfil incompatível recusado")
-                else:
-                    conferir(False, "grande: perfil incompatível aceito")
         todos = {"grande": base, **{n: a["map.xml"] for n, a in tams.items()}}
         for nome, dados in todos.items():
             t = TY.decodificar_xml(dados)[0]
             tag = controles(dados)["Chk_Mail"]
-            atual = nome == "grande" and "email_aviso_pequeno.tga" in t
-            origem = (403, 164) if atual else tuple(ac["origem_jogo"])
-            conferir((TY._atributo(tag, "x"), TY._atributo(tag, "y")) == origem,
-                     f"{nome}: controle na posição prevista {origem}")
-            env = TY.retangulo_envelope(t, CFG, nome)
+            conferir([TY._atributo(tag, "x"), TY._atributo(tag, "y")] == ac["pontos_jogo"]["1"],
+                     f"{nome}: controle no ponto do modo inicial")
             xyz, hora = controles(dados)["Txt_xyz"], controles(dados)["Img_SystemTime"]
-            conferir(env[0] > TY._atributo(xyz, "x") and env[1] >= TY._atributo(hora, "y") + TY._atributo(hora, "Height"),
-                     f"{nome}: envelope {env[:2]} abaixo do ícone de horário e à direita das coordenadas")
-            imagem = ac["grande_atual"]["imagem"] if atual else ac["imagens"][nome]
-            conferir(imagem in re.search(r'Name="Chk_Mail".*?</CHECK>', t, re.S).group(0),
+            for modo, x, y, w, h in TY.retangulos_envelope(t, CFG, nome):
+                conferir(x > TY._atributo(xyz, "x") and x + w <= 440
+                         and y >= TY._atributo(hora, "y") + TY._atributo(hora, "Height"),
+                         f"{nome}, modo {modo}: envelope em {x},{y}, inteiro, abaixo do horário e à direita das coordenadas")
+            conferir(ac["imagens"][nome] in re.search(r'Name="Chk_Mail".*?</CHECK>', t, re.S).group(0),
                      f"{nome}: imagem do próprio tamanho")
             if de_saida or mini:
                 try:
@@ -166,13 +155,15 @@ def main():
             c = copy.deepcopy(CFG)
             c["tamanhos"][nome]["ajustar_controles"]["Chk_Mail"] = {"Width": w, "Height": h}
             return c
-        conferir(aborta(base, cfg_com("compacto", 80, 211), "compacto", "Txt_Address"),
+        conferir(aborta(base, cfg_com("compacto", 23, 70), "compacto", "Txt_Address"),
                  "envelope na área do nome do lugar aborta")
-        conferir(aborta(base, cfg_com("compacto", 32, 54), "compacto", "círculo do radar"),
+        conferir(aborta(base, cfg_com("compacto", 23, 17), "compacto", "círculo do radar"),
                  "envelope sobre o radar aborta")
-        conferir(aborta(base, cfg_com("compacto", 160, 238), "compacto", "sai do minimapa"),
-                 "envelope fora do minimapa aborta")
-        conferir(aborta(base, cfg_com("compacto", 130, 186), "compacto", "Shop"),
+        conferir(aborta(base, cfg_com("compacto", 148, 238), "compacto", "sai do minimapa"),
+                 "geometria antiga (envelope fora da janela) aborta")
+        conferir(aborta(base, cfg_com("compacto", 34, 136), "compacto", "modo 0"),
+                 "envelope cortado só no segundo modo aborta")
+        conferir(aborta(base, cfg_com("compacto", 31, 45), "compacto", "Shop"),
                  "envelope por cima de um botão aborta")
         conferir(aviso_aborta({"x": 178, "y": 194}, "ignora o x/y"), "controle fora do ponto do jogo aborta")
         sem_xy = re.sub(r'(<CHECK Name="Chk_Mail")[^>]*>', r'\1 Width="152" Height="270">', t_base)
@@ -181,6 +172,13 @@ def main():
             conferir(False, "aviso sem posição (como na v1.2.0) aborta")
         except TY.ErroDirecoes as ex:
             conferir("x, y" in str(ex), "aviso sem posição (como na v1.2.0) aborta")
+        exe = os.path.join(TY.caminho("elements_oficial"), "ElementClient.exe")
+        if os.path.isfile(exe):
+            with open(exe, "rb") as f:
+                pontos = TY.pontos_do_aviso_no_exe(f.read())
+            conferir(pontos == list(ac["pontos_jogo"].values()), f"pontos do aviso no ElementClient.exe: {pontos}")
+        else:
+            print("  pulado: sem o ElementClient.exe, os pontos do aviso não foram conferidos")
     conferir(antes == {n: TY.carimbo(os.path.join(pasta, n)) for n in antes}, "os pacotes lidos não mudaram")
     print("\nTodos os testes passaram." if not falhas else f"\n{len(falhas)} FALHAS")
     return 1 if falhas else 0

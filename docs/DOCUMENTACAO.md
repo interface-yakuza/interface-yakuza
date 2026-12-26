@@ -99,7 +99,8 @@ título, enfeites e botão de fechar do servidor em toda janela que não seja um
 apenas nas imagens comuns de botão ativo. Abas, ícones e imagens de desabilitado permanecem próprios.
 Depois de empacotar, rode `python -m testes.tema.testar_janelas` para conferir a geometria, comandos e imagens nos pacotes.
 `personalizacoes.traducao` (`janelas`: expressão do nome; `textos`: original → português) troca só `<Text String>`
-inteiro, hoje nas janelas de skills e de ações.
+inteiro, hoje nas janelas de skills e de ações. `personalizacoes.traducao_janelas` faz o mesmo para uma janela, inclusive nas
+dicas (Criador de Builds: "Genie" → "Daimon"); o que o executável escreve com a janela aberta não muda.
 
 ### 2.2 Revisão de títulos e botões após trocar a arte
 
@@ -114,6 +115,15 @@ inteiro, hoje nas janelas de skills e de ações.
    `python -m testes.tema.testar_titulos`, `python -m testes.tema.testar_janelas` e `python -m testes.tema.testar_prompt`.
    No cliente de teste, confira nomes longos, estados dos botões, rotação da barra e abertura
    do Criador de Builds. Prévias estáticas não reproduzem o texto preenchido em tempo de execução.
+
+### 2.3 Cabeçalhos originais do servidor (`titulos.py → CABECALHOS`)
+
+46 janelas (Negociar GOLD, Registros Comerciais, Daimon, cartas, base do clã etc.) vêm com uma das seis faixas de
+`version02\标题\` (`FAIXAS_ORIGINAIS`). `ajustar_cabecalho` troca a referência pela faixa vermelha do Personagem,
+centraliza pela moldura visível da janela, grava a altura 62 e põe o título sobre a faixa, 36 px para dentro de cada lado
+(`MARGEM_CABECALHO`), longe dos botões fechar e ajuda. A lista guarda, por janela, o rótulo do título, o texto de origem e
+o português. Se o servidor mudar o texto, vale o dele. Se faltar a janela, a faixa conhecida ou o título, a montagem para
+com o nome da janela. Alguns títulos o jogo preenche ao abrir a janela; esses não dependem do pacote.
 
 ## 3. Comandos
 
@@ -456,20 +466,23 @@ todos os DDS de três dígitos do mapa detalhado. As 88 partes atuais vêm diret
 - **Inventário sem o Meridiano:** `Btn_Meridians` e `Btn_FashionShop` (`inventory_m.xml`/`inventory_f.xml`) ficavam
   empilhados no meio dos equipamentos com o contorno amarelo `0ZiG\bag\roupa_image.tga`. O tema os manda para fora
   da tela com os mesmos `x` do servidor. Eles não são apagados, porque o cliente os procura pelo nome.
-- **Aviso de carta nova**. O grande da camada 2 usa o perfil `aviso_carta.grande_atual` com
-  `email_aviso_pequeno.tga`, posição (403, 164) e tamanho 34 × 192. O verificador exige a combinação
-  completa. Os derivados compacto e original recuperam a posição (291, 23) e a arte de cada tamanho.
+- **Aviso de carta nova.** O executável ignora o `x`/`y` do `Chk_Mail` do `map.xml` e o põe num de dois pontos fixos,
+  conforme o modo do minimapa: **(403, 164) no modo 1** (o inicial) e **(409, 152) no modo 0**. Os pontos foram lidos no
+  `ElementClient.exe` do servidor atual e ficam em `aviso_carta.pontos_jogo`; `minimapa.pontos_do_aviso_no_exe` os relê do
+  executável. O cliente estica a imagem para `Width`×`Height`, então o tema usa, para cada tamanho, um controle de 31 px
+  de largura (altura 192 no grande, 136 no compacto e 80 no original) e uma imagem do mesmo tamanho com o envelope no
+  canto inferior direito (`texturas_derivadas`). A geração confere o envelope nos **dois** pontos contra a janela, os
+  textos (nome do lugar e coordenadas crescem para a esquerda; a distância do tanque cresce para a direita até x = 415),
+  os outros controles visíveis, o radar e a borda, e aborta dizendo o tamanho e o modo.
+  Até a v1.3.0-beta2 o compacto e o original supunham (291, 23), a posição do cliente antigo: o envelope caía em
+  x = 528, fora da janela de 440, e não aparecia. Não dependia da resolução.
   Rode `python -m testes.tema.testar_minimapas --de-saida` para a montagem e `python -m testes.tema.testar_minimapas` para a publicação.
-  A geometria do XML não garante a posição final no jogo. Na v1.2.1, o cliente desenhava o controle
-  `Chk_Mail` do `map.xml` **sempre em (291, 23)** da janela do minimapa, qualquer que seja o `x`/`y` do layout, e estica a
-  imagem para `Width`×`Height` (medido nos prints do grande e do compacto). Por isso o tema deixa o controle em
-  `origem_jogo` e usa, para cada tamanho, uma imagem do tamanho exato do controle com o envelope no canto inferior
-  direito (saída de `texturas_derivadas`: recorte do envelope numa tela transparente). O envelope fica abaixo do ícone de
-  horário, à direita das coordenadas: (416, 300) no grande, (416, 244) no compacto e (416, 188) no original. A geração
-  confere o envelope desenhado contra a área dos textos (nome do lugar e coordenadas crescem para a esquerda; a distância
-  do tanque cresce para a direita até x = 415), os outros controles visíveis, o círculo do radar e a borda, e aborta
-  dizendo o tamanho. Enquanto o aviso aparece, o controle (transparente) cobre a metade direita do radar, como na versão
-  base; os botões da fileira vêm depois dele no layout e ficam por cima.
+
+- **Espada do bônus de PvP e ícone de Equilíbrio** (`hpmpxp.xml`). O executável cria os dois (`TC126_Img_BonusPvp` e
+  `TC126_Img_Equilibrio`) à direita da fileira de botões do personagem, com a altura do último botão, mas só considera
+  botões com `y` de 0 a 4. Fora disso, a espada vai para baixo do retrato (`Size`). Por isso a fileira fica em `y` 3 e 4,
+  e a porcentagem de experiência (`TXT_EXP`) saiu do fim dela: fica numa lingueta ao lado da bola do nível. A lingueta é
+  o controle `Back2`, com a textura `0ZiG\tg\nivel_exp.tga`, desenhada por `placa.py` (`texturas_derivadas → placa`).
 
 ### 9.7 Cores do clã (`cores_cla.py`, `tema.json → cores_cla`, v1.2.1)
 Peças douradas, verdes e azuis da interface (botões genéricos, bordas, barra de skills, ícones da barra principal,
@@ -813,6 +826,7 @@ O tema declara `INTERFACE_EXTENSAO` (hoje 1); uma receita que requer outra vers�
 | 02/12 | **Cores do clã por troca de matiz** (v1.2.1), com aprovação por prancha e impressão digital | mesmo estilo, só a cor; reproduzível e refeito sozinho quando o servidor muda uma peça | colorizar a imagem inteira; arte nova por IA; editar à mão |
 | 03/12 | **Login, seleção de personagem e marcadores com as cores originais** | o vermelho ficou forte demais nessas telas no teste do jogo | recolorir tudo; tirar da lista as peças compartilhadas (o vermelho foi aprovado nelas dentro do jogo) |
 | 03/12 | **Aviso de carta pela imagem, não pela posição** | o executável ignora o `x`/`y` do `Chk_Mail`; a imagem do tamanho do controle põe o envelope onde se quer | mover o controle (sem efeito) |
+| 26/12 | **Aviso de carta conferido nos dois pontos do executável** | o cliente de 19/12 usa (403, 164) ou (409, 152), conforme o modo do minimapa; com (291, 23) o envelope sumia no compacto e no original | manter só o ponto do modo inicial |
 | 07/12 | **Cadeado da barra de skills de volta** (`Chk_Lock` em `quickbar13ha.xml` em 383,15, com a janela 385→397, e em `quickbar13va.xml` em 14,373, via `layout_texto → inserir_controles`; v1.2.2) | o jogo original tem o cadeado, que trava as skills (ao entrar de novo volta aberto, como no original); a versão base o tirou e o executável já procura o controle pelo nome. O executável move o cadeado junto com os botões da ponta (+111 px com 12 espaços), por isso ele fica ao lado das setas | junto do S (testado: com 12 espaços caía sobre o 3º espaço); abaixo da seta de descer, sem mudar a janela |
 | 11/11 | **Sincronização com a instalação Default** (`--origem "C:\The Classic Games - Default\The Classic PW 1.2.6"`) | é onde o usuário baixa as atualizações do servidor | a origem padrão do `tema.json` |
 

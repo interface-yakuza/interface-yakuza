@@ -8,6 +8,7 @@
   "personalizacoes": {
     "fontes_anteriores": true,
     "botao_padrao": "0ZiG\\bag\\botao_vermelho_fosco.tga",
+    "traducao_janelas": {"tc126_builds_janela": {"Genie da build: o mesmo nos sets de Ataque e de Defesa.\\rClique para escolher.": "Daimon da build: o mesmo nos sets de Ataque e de Defesa.\\rClique para escolher.", "Genie (vale nos 2 sets)": "Daimon (vale nos 2 sets)"}},
     "traducao": {"janelas": "skill(_\\d|_pet)?|action", "textos": {"Skill List": "Habilidades", "Active Skills": "Habilidades ativas", "Passive Skills": "Habilidades passivas", "Combo Skills": "Macros", "Edit": "Editar", "Delete": "Excluir", "New": "Nova", "Skill Tree": "Árvore", "Blademaster": "Guerreiro", "Wizard": "Mago", "Psychic": "Espiritualista", "Venomancer": "Feiticeira", "Barbarian": "Bárbaro", "Assassin": "Mercenário", "Archer": "Arqueiro", "Cleric": "Sacerdote", "Seeker": "Arcano", "Mystic": "Místico", "Action": "Ações", "Basic": "Básico", "Group": "Grupo", "Trade": "Negociação", "Pet Skills": "Skills do mascote", "Attack Skills": "Ataque", "Curses": "Maldições", "Assisting Skills": "Suporte", "Bash": "Golpe", "Flesh Ream": "Dilacerar", "Fireball": "Bola de fogo", "Icicle": "Gelo", "Toxic Mist": "Névoa", "Thunderbolt": "Raio", "Sandblow": "Areia", "Sacrifice": "Sacrifício", "Penetrate": "Perfurar", "Bloodthirst": "Sede", "Consume": "Consumir", "Bloodhunger": "Fome", "Devour": "Devorar", "Roar": "Rugido", "Howl": "Uivo", "Threaten": "Ameaça", "Pierce": "Fura", "Shriek": "Grito", "Slow": "Lentidão", "Tough": "Resistir", "Boost": "Reforço", "Pounce": "Bote", "Reflect": "Refletir", "Claw": "Garra", "Protect": "Proteger", "Strong": "Força", "Fire": "Fogo", "A Pet can have 4 skills at maximum. You need a Tame Scroll or ": "O mascote pode ter até 4 skills. Use um pergaminho ou ", "a skill scroll to upgrade it or train it new skills.": "um manual para melhorar ou ensinar novas skills."}},
     "imagens_do_estilo": [["window\\\\对话框_标准边框[0-9x]?\\.dds", "0ZiG\\bag\\通用一级底框.tga"], ["version02\\\\背景图\\\\一级底图\\\\通用一级底框\\.tga", "0ZiG\\bag\\通用一级底框.tga"], ["window\\\\对话框_标题\\.tga", "0ZiG\\bag\\titulo_inventory_expand_vermelho_fosco.tga"], ["version02\\\\标题\\\\通用标题框底衬\\.tga", "0ZiG\\bag\\titulo_inventory_expand_vermelho_fosco.tga"], ["[^\"]*faixa_titulo\\.tga", "0ZiG\\bag\\titulo_inventory_expand_vermelho_fosco.tga"], ["window\\\\花纹_[^\"\\\\]*\\.dds", "version02\\背景图\\二级底图\\全透明.tga"], ["new\\\\buttons\\\\close\\\\close_1\\.png", "version02\\按钮\\图形按钮\\关闭_普通.tga"], ["new\\\\buttons\\\\close\\\\close_2\\.png", "version02\\按钮\\图形按钮\\关闭_按下.tga"], ["new\\\\buttons\\\\close\\\\close_3\\.png", "version02\\按钮\\图形按钮\\关闭_高亮.tga"], ["人鱼传说新界面\\\\title\\.tga", "0ZiG\\bag\\titulo_inventory_expand_vermelho_fosco.tga"], ["人鱼传说新界面\\\\未命名-1副本\\.dds", "version02\\背景图\\二级底图\\全透明.tga"], ["人鱼传说新界面\\\\面板关闭按钮_1\\.tga", "version02\\按钮\\图形按钮\\关闭_普通.tga"], ["人鱼传说新界面\\\\面板关闭按钮_2\\.tga", "version02\\按钮\\图形按钮\\关闭_按下.tga"], ["人鱼传说新界面\\\\面板关闭按钮_3\\.tga", "version02\\按钮\\图形按钮\\关闭_高亮.tga"]],
     "janelas": [
@@ -54,8 +55,8 @@
       {"janela": "quickbaricon", "camada": 2, "ordem": "tema", "fundo": "tema"},
       {"janela": "quickbarpeth", "camada": 2, "ordem": "tema", "fundo": "tema"},
       {"janela": "quickbarpetv", "camada": 2, "ordem": "tema", "fundo": "tema"},
-      {"janela": "map", "camada": 2, "ajustes": [{"imagens_controles": {"Chk_Mail": {"CheckedImage": "0ZiG\\mapa\\email_aviso_pequeno.tga"}}}, {"ajustar_controles": {"Chk_Mail": {"x": 403, "y": 164, "Width": 34, "Height": 192}}}]},
-      {"janela": "teammain", "camada": 2, "modo": "tema", "ajustes": [{"ajustar_controles": {"Chk_Mini": {"x": 108, "y": 5, "Width": 14, "Height": 14}, "Btn_Arrow": {"x": 125, "y": 5, "Width": 14, "Height": 14}, "Chk_Buff": {"x": 142, "y": 5, "Width": 14, "Height": 14}, "Control_187688941": {"x": -2000}, "Edit_01": {"y": 0}}}, {"imagens_controles": {"Chk_Mini": {"NormalImage": "0ZiG\\grupo\\fechar_painel_realce.tga", "CheckedImage": "0ZiG\\grupo\\fechar_painel_realce.tga", "OnHoverImage": "0ZiG\\grupo\\fechar_painel_realce.tga"}, "Btn_Arrow": {"FrameUpImage": "0ZiG\\grupo\\ocultar_lider_realce.tga", "FrameDownImage": "0ZiG\\grupo\\ocultar_lider_realce.tga", "FrameOnHoverImage": "0ZiG\\grupo\\ocultar_lider_realce.tga"}, "Chk_Buff": {"NormalImage": "0ZiG\\grupo\\buffs_realce.tga", "CheckedImage": "0ZiG\\grupo\\buffs_realce.tga", "OnHoverImage": "0ZiG\\grupo\\buffs_realce.tga"}, "Edit_01": {"FrameImage": "0ZiG\\grupo\\layout_grupo_titulo.tga"}}}]},
+      {"janela": "map", "camada": 2, "ajustes": [{"imagens_controles": {"Chk_Mail": {"CheckedImage": "0ZiG\\mapa\\email_aviso_grande.tga"}}}, {"ajustar_controles": {"Chk_Mail": {"x": 403, "y": 164, "Width": 31, "Height": 192}}}]},
+      {"janela": "teammain", "camada": 2, "modo": "tema", "ajustes": [{"ajustar_controles": {"Win_TeamMain": {"Width": 190}, "Chk_Mini": {"x": 108, "y": 5, "Width": 14, "Height": 14}, "Btn_Arrow": {"x": 125, "y": 5, "Width": 14, "Height": 14}, "Chk_Buff": {"x": 142, "y": 5, "Width": 14, "Height": 14}, "Control_187688941": {"x": -2000}, "Edit_01": {"y": 0}}}, {"imagens_controles": {"Chk_Mini": {"NormalImage": "0ZiG\\grupo\\fechar_painel_realce.tga", "CheckedImage": "0ZiG\\grupo\\fechar_painel_realce.tga", "OnHoverImage": "0ZiG\\grupo\\fechar_painel_realce.tga"}, "Btn_Arrow": {"FrameUpImage": "0ZiG\\grupo\\ocultar_lider_realce.tga", "FrameDownImage": "0ZiG\\grupo\\ocultar_lider_realce.tga", "FrameOnHoverImage": "0ZiG\\grupo\\ocultar_lider_realce.tga"}, "Chk_Buff": {"NormalImage": "0ZiG\\grupo\\buffs_realce.tga", "CheckedImage": "0ZiG\\grupo\\buffs_realce.tga", "OnHoverImage": "0ZiG\\grupo\\buffs_realce.tga"}, "Edit_01": {"FrameImage": "0ZiG\\grupo\\layout_grupo_titulo.tga"}}}]},
       {"janela": "teammate1", "camada": 2, "modo": "tema"},
       {"janela": "teammate2", "camada": 2, "modo": "tema"},
       {"janela": "teammate3", "camada": 2, "modo": "tema"},
@@ -66,7 +67,7 @@
       {"janela": "teammate8", "camada": 2, "modo": "tema"},
       {"janela": "teammate9", "camada": 2, "modo": "tema"},
       {"janela": "arrangeteamsip", "camada": 2, "modo": "tema", "area": "equipe", "ajustes": [{"ajustar_controles": {"Img_Title": {"x": 4, "y": 6, "Width": 312, "Height": 30}, "ImagePicture_62815862": {"x": -9999}, "Lbl_Title": {"x": 30, "y": 6, "Width": 260, "Height": 22, "Align": 1}, "Edi_Bg1": {"Height": 213}, "Lst_Nearbypp": {"Height": 204}, "Img_Bg2": {"x": 76, "y": 231, "Width": 108, "Height": 31}, "DEFAULT_Lst_CurrentTmate": {"Height": 177}, "Control_215515218": {"Width": 38}, "Control_123750529": {"Width": 36}, "Control_429956670": {"Width": 38}}}, {"texto_controles": {"Lbl_Title": {"Color": "255,255,255,255", "FadeColor": "false", "String": "Equipe"}, "Control_215515218": {"String": "Inim."}, "Control_134084409": {"String": "Aceitar auto."}}}, {"imagens_controles": {"Img_Title": {"FrameImage": "0ZiG\\bag\\titulo_inventory_expand_vermelho_fosco.tga"}}}]},
-      {"janela": "hpmpxp", "camada": 2, "ajustes": [{"ajustar_controles": {"Back2": {"x": -9999}}}, {"texto_controles": {"Txt_Name": {"TextUpperColor": "232,52,52,255", "TextLowerColor": "200,20,20,255"}}}], "ordem": "tema"},
+      {"janela": "hpmpxp", "camada": 2, "ajustes": [{"ajustar_controles": {"Back2": {"x": 29, "y": 83, "Width": 50, "Height": 18}, "Chk_AutoLock": {"y": 4}, "Chk_SwitchSafety": {"y": 4}, "Chk_Sight": {"y": 3}, "Chk_Player": {"y": 4}, "Chk_Surround": {"y": 4}, "Btn_Setting": {"y": 4}, "TXT_EXP": {"x": 53, "y": 85}}}, {"imagens_controles": {"Back2": {"FrameImage": "0ZiG\\tg\\nivel_exp.tga"}}}, {"texto_controles": {"TXT_EXP": {"FontSize": "9"}, "Txt_Name": {"TextUpperColor": "232,52,52,255", "TextLowerColor": "200,20,20,255"}}}], "ordem": "tema"},
       {"janela": "hpmpother", "camada": 2, "ajustes": [{"ajustar_controles": {"ProBg": {"x": -9999}}}]},
       {"janela": "hpmpotherb", "camada": 2, "ajustes": [{"ajustar_controles": {"ProBg": {"x": -9999}}}]},
       {"janela": "hpother", "camada": 2, "ajustes": [{"ajustar_controles": {"Win_HpOther": {"Width": 345}}}, {"ajustar_controles": {"Txt_HP": {"x": 97, "y": 34, "Width": 184}}}]},
@@ -777,13 +778,13 @@
       "arquivos": "interfaces\\map.xml",
       "ajustar_controles": {
         "Chk_Mail": {
-          "x": 291,
-          "y": 23,
-          "Width": 148,
-          "Height": 294
+          "x": 403,
+          "y": 164,
+          "Width": 31,
+          "Height": 192
         }
       },
-      "nota": "v1.2.1: o jogo desenha o aviso de carta sempre em 291,23 (ignora o x/y) e estica a imagem para Width x Height. O tamanho do controle e a imagem do tamanho (texturas_derivadas) põem o envelope abaixo do ícone de horário, à direita das coordenadas. Os tamanhos derivados mudam só Width, Height e a imagem (minimapa_tamanhos.aviso_carta)."
+      "nota": "O jogo desenha o aviso de carta em um ponto fixo por modo do minimapa (minimapa_tamanhos.aviso_carta.pontos_jogo; ignora o x/y) e estica a imagem para Width x Height. O tamanho do controle e a imagem do tamanho (texturas_derivadas) põem o envelope abaixo do ícone de horário, à direita das coordenadas. Os tamanhos derivados mudam só Width, Height e a imagem."
     },
     {
       "arquivos": "interfaces\\map.xml",
@@ -899,8 +900,8 @@
             "y": 78
           },
           "Chk_Mail": {
-            "Width": 148,
-            "Height": 238
+            "Width": 31,
+            "Height": 136
           }
         },
         "deslocar_controles": [
@@ -964,8 +965,8 @@
             "y": 50
           },
           "Chk_Mail": {
-            "Width": 148,
-            "Height": 182
+            "Width": 31,
+            "Height": 80
           }
         },
         "deslocar_controles": [
@@ -1005,7 +1006,7 @@
       }
     },
     "aviso_carta": {
-      "nota": "O grande da camada 2 usa grande_atual com posição, tamanho e imagem próprios. O grande antigo e os derivados usam origem_jogo. A geração verifica o envelope no canto inferior direito contra os textos, os controles visíveis, o radar e a borda. largura_max_textos estima o nome de lugar mais longo na fonte do minimapa (~30 caracteres).",
+      "nota": "pontos_jogo: onde o ElementClient.exe de 19/12/2026 põe o controle em cada modo do minimapa (o 1 é o inicial e o que vai no layout). A geração confere o envelope, no canto inferior direito da imagem, nos dois pontos contra os textos, os controles visíveis, o radar e a borda. largura_max_textos estima o nome de lugar mais longo na fonte do minimapa (~30 caracteres).",
       "controle": "Chk_Mail",
       "largura_max_textos": 210,
       "altura_linha": 15,
@@ -1023,11 +1024,7 @@
         "cover1",
         "Img_TreasureHint"
       ],
-      "grande_atual": {"retangulo": [403, 164, 34, 192], "imagem": "0ZiG\\mapa\\email_aviso_pequeno.tga"},
-      "origem_jogo": [
-        291,
-        23
-      ],
+      "pontos_jogo": {"1": [403, 164], "0": [409, 152]},
       "envelope": [
         23,
         17
@@ -1046,6 +1043,7 @@
   "restricoes_com_titulo": "The ONLY text allowed in the whole image is the single word \"{titulo}\", spelled exactly, written once; no other letters, no kanji, no numbers, no signatures, no watermarks. The word must be original brush calligraphy, not imitating any existing game or brand logo (especially not the Sega 'Yakuza' game logo). No characters from existing franchises (no anime characters, no esports team logos). No demons, no oni, no hannya, no monsters, no horned creatures, no horned helmets, no fierce or demonic masks, no masks used as decoration. No green, blue, yellow or purple tones.",
   "prompt_base_icone": "Original game UI icon in Japanese sumi-e ink style, flat bold shapes, very thick clean outlines, high contrast, only black, vivid red and white. One single object, centered, filling most of the image, with NO scenery and NO extra elements (no moon, no torii, no pagoda, no flowers, no masks, no clouds). Must stay readable when shrunk to 24 pixels. Use the attached image ONLY as a color reference.",
   "texturas_derivadas": [
+    {"de": "surfaces\\0ZiG\\tg\\tg_2.tga", "para": "surfaces\\0ZiG\\tg\\nivel_exp.tga", "placa": {"tamanho": [50, 18], "pontos": [[0, 0], [49, 0], [40, 17], [0, 17]], "aro": [[150, 150, 152], [52, 52, 55]], "miolo": [[26, 26, 28], [4, 4, 5]], "borda": 1.5, "vazado": [-7.5, 8, 13.6]}, "nota": "Lingueta da porcentagem de experiência, saindo de trás da bola do nível (opção A da prancha de 26/12/2026). O corte inclinado é o da barra do nome."},
     {"de": "surfaces\\0ZiG\\bag\\title_bar_long.tga", "para": "surfaces\\0ZiG\\bag\\title_bar_long.tga", "tom_vermelho": {"matiz": 0.986, "ganho_saturacao": 1.23, "fator_brilho": 1.07}, "nota": "Faixa do menu do clã e da diplomacia no mesmo vermelho das demais molduras (a original é mais pálida e rosada)."},
     {"de": "surfaces\\0ZiG\\bag\\titulo_b_vermelho_fosco.tga", "para": "surfaces\\0ZiG\\bag\\titulo_missoes.tga", "alargar": {"largura": 564, "cap_esq": 120, "cap_dir": 120, "centro": [150, 214], "faixa_esq": [120, 150], "faixa_dir": [214, 244]}, "tom_vermelho": {"matiz": 0.986, "ganho_saturacao": 1.15, "fator_brilho": 1.23}, "nota": "Cabeçalho de Missões: o mesmo enfeite de Personagem, em 564 de largura."},
     {"de": "surfaces\\0ZiG\\bag\\titulo.tga", "para": "surfaces\\0ZiG\\bag\\titulo_tom_cla.tga", "tom_vermelho": {"matiz": 0.986, "ganho_saturacao": 1.3, "fator_brilho": 0.92}, "nota": "Título do inventário no mesmo vermelho das demais molduras (o original é mais pálido e rosado)."},
@@ -1059,7 +1057,6 @@
       "nota": "Moldura comum a tmpl_hint e tmpl_msgbox. Manter o tamanho, o alfa e o miolo da moldura do servidor."
     },
     {"de": "surfaces\\0ZiG\\grupo\\layout_grupo.tga", "para": "surfaces\\0ZiG\\grupo\\layout_grupo_titulo.tga", "escrita": {"texto": "Grupo", "centro": [42, 12], "tamanho": 18, "cor": [235, 45, 45, 255], "contorno": 2}, "recorte": [31, 37, 176, 106], "tamanho": [145, 89], "tela": [207, 113], "posicao": [31, 24]},
-    {"de": "surfaces\\0ZiG\\mapa\\email.tga", "para": "surfaces\\0ZiG\\mapa\\email_aviso_pequeno.tga", "recorte": [142, 250, 165, 267], "tela": [34, 192]},
     {
       "de": "surfaces\\0ZiG\\grupo\\fechar_painel.tga",
       "para": "surfaces\\0ZiG\\grupo\\fechar_painel_discreto.tga",
@@ -1116,30 +1113,30 @@
       "para": "surfaces\\0ZiG\\mapa\\email_aviso_grande.tga",
       "recorte": [142, 250, 165, 267],
       "tela": [
-        148,
-        294
+        31,
+        192
       ],
-      "nota": "v1.2.1: aviso de carta do minimapa grande. O jogo desenha o Chk_Mail sempre em 291,23 e estica a imagem para Width x Height; esta imagem tem o tamanho do controle, com o envelope no canto inferior direito, que cai em 416,300."
+      "nota": "Aviso de carta do minimapa grande: imagem do tamanho exato do controle, com o envelope no canto inferior direito."
     },
     {
       "de": "surfaces\\0ZiG\\mapa\\email.tga",
       "para": "surfaces\\0ZiG\\mapa\\email_aviso_compacto.tga",
       "recorte": [142, 250, 165, 267],
       "tela": [
-        148,
-        238
+        31,
+        136
       ],
-      "nota": "v1.2.1: aviso de carta do minimapa compacto. O jogo desenha o Chk_Mail sempre em 291,23 e estica a imagem para Width x Height; esta imagem tem o tamanho do controle, com o envelope no canto inferior direito, que cai em 416,244."
+      "nota": "Aviso de carta do minimapa compacto: imagem do tamanho exato do controle, com o envelope no canto inferior direito."
     },
     {
       "de": "surfaces\\0ZiG\\mapa\\email.tga",
       "para": "surfaces\\0ZiG\\mapa\\email_aviso_original.tga",
       "recorte": [142, 250, 165, 267],
       "tela": [
-        148,
-        182
+        31,
+        80
       ],
-      "nota": "v1.2.1: aviso de carta do minimapa original. O jogo desenha o Chk_Mail sempre em 291,23 e estica a imagem para Width x Height; esta imagem tem o tamanho do controle, com o envelope no canto inferior direito, que cai em 416,188."
+      "nota": "Aviso de carta do minimapa original: imagem do tamanho exato do controle, com o envelope no canto inferior direito."
     },
     {
       "de": "surfaces\\procbar-1024.tga",

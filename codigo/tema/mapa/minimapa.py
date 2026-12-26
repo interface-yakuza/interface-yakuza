@@ -1,6 +1,7 @@
 """Minimapa: letras de direção, tamanhos das opções do instalador e o aviso de carta."""
 import os
 import re
+import struct
 from pck import Pck, PckError, gravar_com_trocas, gravar_novo
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
@@ -129,10 +130,6 @@ def mapa_do_tamanho(dados, nome, cfg=None):
     texto, enc, bom = decodificar_xml(dados)
     original = texto
     ajustes = {c: dict(a) for c, a in tam.get("ajustar_controles", {}).items()}
-    ac = cfg.get("aviso_carta") or {}
-    if _aviso_grande_atual(original, ac) and ac["controle"] in ajustes:
-        x, y = ac["origem_jogo"]
-        ajustes[ac["controle"]].update(x=x, y=y)
     for d in tam.get("deslocar_controles", []):
         for c in d["controles"]:
             if c in ajustes:
@@ -179,37 +176,46 @@ def _imagem_aviso_carta(texto, cfg, nome, onde):
     return pad.sub(lambda m: m.group(1) + arq + m.group(3), texto)
 
 
-def _aviso_grande_atual(texto, ac):
-    """Reconhece só a textura e a geometria do minimapa grande da camada 2."""
-    if not ac.get("grande_atual"):
-        return False
-    perfil = ac["grande_atual"]
-    tag = _tag_controle(texto, ac["controle"], "minimapa grande")
-    if [_atributo(tag, k) for k in ("x", "y", "Width", "Height")] != perfil["retangulo"]:
-        return False
-    bloco = texto.split(tag, 1)[1].split("</CHECK>", 1)[0]
-    return re.findall(r'<CheckedImage\s+FileName="([^"]+)"', bloco) == [perfil["imagem"]]
+def retangulos_envelope(texto, cfg, onde):
+    """[(modo, x, y, largura, altura)] do envelope em cada ponto em que o jogo põe o aviso de carta.
 
-
-def retangulo_envelope(texto, cfg, onde):
-    """Retângulo do envelope no canto inferior direito da textura de cada perfil."""
+    O jogo ignora o x/y do layout e usa um ponto por modo do minimapa (aviso_carta.pontos_jogo; o primeiro é o do modo
+    inicial). O envelope fica no canto inferior direito da imagem, que tem o tamanho do controle."""
     ac = cfg["aviso_carta"]
     tag = _tag_controle(texto, ac["controle"], onde)
     x, y, w, h = (_atributo(tag, a) for a in ("x", "y", "Width", "Height"))
     if None in (x, y, w, h) or not w or not h:
         raise ErroDirecoes(f"{onde}: o aviso de carta ({ac['controle']}) precisa de x, y, Width e Height")
-    if not ac.get("origem_jogo"):
-        return x, y, w, h
-    ox, oy = ac["origem_jogo"]
-    if (x, y) != (ox, oy) and not _aviso_grande_atual(texto, ac):
-        raise ErroDirecoes(f"{onde}: o aviso de carta está em {x},{y}, mas o jogo sempre o desenha em {ox},{oy} "
-                           "(ignora o x/y do layout); mude Width/Height e a imagem, não a posição")
-    if x + w > 440 or y + h > 440:
-        raise ErroDirecoes(f"{onde}: o aviso de carta ({x},{y} {w}x{h}) sai do minimapa (440x440)")
+    pontos = ac["pontos_jogo"]
+    if [x, y] != next(iter(pontos.values())):
+        raise ErroDirecoes(f"{onde}: o aviso de carta está em {x},{y}, mas o jogo o desenha em "
+                           f"{' ou '.join(f'{a},{b}' for a, b in pontos.values())} (ignora o x/y do layout); "
+                           "mude Width/Height e a imagem, não a posição")
     ew, eh = ac["envelope"]
     if w < ew or h < eh:
         raise ErroDirecoes(f"{onde}: o aviso de carta ({w}x{h}) é menor que o envelope ({ew}x{eh})")
-    return x + w - ew, y + h - eh, ew, eh
+    return [(modo, px + w - ew, py + h - eh, ew, eh) for modo, (px, py) in pontos.items()]
+
+
+def pontos_do_aviso_no_exe(exe):
+    """Os pontos em que o ElementClient.exe (bytes) põe o Chk_Mail, na ordem do código.
+
+    Cada ponto é o par `push y; push x; call [eax+68h]` (SetPos) logo depois do uso do nome do controle."""
+    pe = struct.unpack_from("<I", exe, 0x3C)[0]
+    secoes, opcional = struct.unpack_from("<H", exe, pe + 6)[0], struct.unpack_from("<H", exe, pe + 20)[0]
+    base, nome = struct.unpack_from("<I", exe, pe + 52)[0], exe.find(b"\0Chk_Mail\0") + 1
+    va = None
+    for s in range(secoes):
+        _vt, rva, tam, ini = struct.unpack_from("<IIII", exe, pe + 24 + opcional + 40 * s + 8)
+        if nome and ini <= nome < ini + tam:
+            va = base + rva + nome - ini
+    pontos = []
+    if va is not None:
+        for uso in re.finditer(re.escape(b"\xba" + struct.pack("<I", va)), exe):
+            m = re.search(rb"\x68(....)\x68(....)\xff\x50\x68", exe[uso.end():uso.end() + 130], re.S)
+            if m:
+                pontos.append([struct.unpack("<i", m[2])[0], struct.unpack("<i", m[1])[0]])
+    return pontos
 
 
 def _retangulos_visiveis(texto):
@@ -226,18 +232,14 @@ def _retangulos_visiveis(texto):
 
 def conferir_aviso_carta(texto, cfg, onde):
     """O aviso de carta tem que ficar dentro do minimapa, fora do círculo do radar, da área dos textos (que crescem
-    conforme o nome do lugar) e dos outros controles visíveis. Aborta (ErroDirecoes) dizendo tamanho e controle."""
+    conforme o nome do lugar) e dos outros controles visíveis, nos dois modos do minimapa. Aborta (ErroDirecoes) dizendo tamanho e controle."""
     ac = cfg.get("aviso_carta")
     if not ac:
         return
-    x, y, w, h = retangulo_envelope(texto, cfg, onde)
-    if x < 0 or y < 0 or x + w > 440 or y + h > 440:
-        raise ErroDirecoes(f"{onde}: o aviso de carta ({x},{y} {w}x{h}) sai do minimapa (440x440)")
 
     def cruza(a, b):
         return a[0] < b[0] + b[2] and b[0] < a[0] + a[2] and a[1] < b[1] + b[3] and b[1] < a[1] + a[3]
 
-    aviso = (x, y, w, h)
     rets = _retangulos_visiveis(texto)
     lmax, alt = ac["largura_max_textos"], ac["altura_linha"]
     areas = {}
@@ -252,13 +254,17 @@ def conferir_aviso_carta(texto, cfg, onde):
     for c, rr in rets.items():
         if c != ac["controle"] and c not in ac.get("ignorar", []) and rr[2] and rr[3]:
             areas[c] = rr
-    for c, rr in areas.items():
-        if cruza(aviso, rr):
-            raise ErroDirecoes(f"{onde}: o aviso de carta ({x},{y} {w}x{h}) encosta em {c} {rr}")
     cx, cy, rw, rh = _centro(texto, cfg["radar"], onde)
-    px, py = min(max(cx, x), x + w), min(max(cy, y), y + h)
-    if (px - cx) ** 2 + (py - cy) ** 2 < (min(rw, rh) / 2) ** 2:
-        raise ErroDirecoes(f"{onde}: o aviso de carta ({x},{y} {w}x{h}) fica sobre o círculo do radar")
+    for modo, x, y, w, h in retangulos_envelope(texto, cfg, onde):
+        aviso = f"{onde}, modo {modo}: o aviso de carta ({x},{y} {w}x{h})"
+        if x < 0 or y < 0 or x + w > 440 or y + h > 440:
+            raise ErroDirecoes(f"{aviso} sai do minimapa (440x440)")
+        for c, rr in areas.items():
+            if cruza((x, y, w, h), rr):
+                raise ErroDirecoes(f"{aviso} encosta em {c} {rr}")
+        px, py = min(max(cx, x), x + w), min(max(cy, y), y + h)
+        if (px - cx) ** 2 + (py - cy) ** 2 < (min(rw, rh) / 2) ** 2:
+            raise ErroDirecoes(f"{aviso} fica sobre o círculo do radar")
 
 
 def gerar_tamanhos_minimapa(interfaces, surfaces):
@@ -277,7 +283,7 @@ def gerar_tamanhos_minimapa(interfaces, surfaces):
 def conferir_imagem_aviso(dados, surfaces, cfg, onde):
     """A imagem do aviso de carta existe no surfaces.pck e tem o tamanho do controle (o jogo a estica)."""
     ac = cfg.get("aviso_carta") or {}
-    if not ac.get("origem_jogo"):
+    if not ac:
         return
     texto = decodificar_xml(dados)[0] if isinstance(dados, bytes) else dados
     m = re.search(r'<(\w+)\s+Name="' + re.escape(ac["controle"]) + r'"[^>]*>.*?<CheckedImage\s+FileName="([^"]+)"'

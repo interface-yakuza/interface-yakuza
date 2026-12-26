@@ -60,6 +60,7 @@ import servidor as SV
 import elementos as EL
 import cores_cla as CC
 import transplante as TP
+import placa
 import projeto as PJ  # noqa: E402
 
 # por assunto (os nomes continuam acessíveis como tema_yakuza.<nome>)
@@ -84,7 +85,7 @@ from layouts_texto import (
 )
 from minimapa import (
     ErroDirecoes, _fonte_direcoes, _cor_valida, desenhar_direcoes, montar_direcoes, _atributo, _tag_controle, _centro,
-    conferir_letras_no_circulo, mapa_do_tamanho, _imagem_aviso_carta, _aviso_grande_atual, retangulo_envelope,
+    conferir_letras_no_circulo, mapa_do_tamanho, _imagem_aviso_carta, retangulos_envelope, pontos_do_aviso_no_exe,
     _retangulos_visiveis, conferir_aviso_carta, gerar_tamanhos_minimapa, conferir_imagem_aviso, tamanhos_do_minimapa,
     _compor_minimapa, cmd_minimapas,
 )
@@ -1035,7 +1036,10 @@ class Montagem:
             import acentos_menus
             with open(os.path.join(self.origem or caminho("elements_oficial"), "ElementClient.exe"), "rb") as f:
                 fontes_cliente = TP.nomes_de_fonte_do_cliente(f.read())
-            rel = titulos.aplicar(self.inter, TEMA, fontes_cliente)
+            try:
+                rel = titulos.aplicar(self.inter, TEMA, fontes_cliente)
+            except titulos.ErroCabecalho as ex:
+                sys.exit(f"ERRO: {ex}. Nada foi gravado.")
             if FUNDO_BUILDS in self.surf.names():
                 self.surf.definir(FUNDO_BUILDS, fundo_preto_builds(self.surf.read_name(FUNDO_BUILDS)))
             with open(os.path.join(SAIDA, "titulos.json"), "w", encoding="utf-8") as arquivo:
@@ -1129,6 +1133,17 @@ class Montagem:
                     self.inter.definir(nome, bom + novo.encode(enc))
                     quantos += n
             print(f"  textos traduzidos: {quantos}")
+        # rótulos e dicas de uma janela só; se o servidor mudar o texto, vale o dele
+        for janela, textos in (cfg.get("traducao_janelas") or {}).items() if self.camada >= 2 else ():
+            nome = f"interfaces\\{janela}.xml"
+            texto, enc, bom = decodificar_xml(self.inter.read_name(nome))
+            novo = texto
+            for original, portugues in textos.items():
+                if f'String="{original}"' not in novo:
+                    print(f"  aviso: {janela}: o texto {original!r} mudou no servidor; ficou o dele")
+                novo = novo.replace(f'String="{original}"', f'String="{portugues}"')
+            if novo != texto:
+                self.inter.definir(nome, bom + novo.encode(enc))
         with open(os.path.join(SAIDA, "transplante.json"), "w", encoding="utf-8") as f:
             json.dump(relatorio, f, ensure_ascii=False, indent=1)
         print(f"  desenho do tema em {len(ativas)} janela(s); o que revisar: saida\\tema\\transplante.json")
@@ -1178,6 +1193,8 @@ class Montagem:
             fonte = self.srv if d.get("do_servidor") and self.srv else self.surf
             orig = fonte.read_name(d["de"])
             im = abrir_imagem(orig).convert("RGBA")
+            if d.get("placa"):  # desenhada do zero; a origem só dá o formato do arquivo
+                im = placa.desenhar(d["placa"])
             if d.get("borda_vermelha"):
                 margem = d["borda_vermelha"]
                 pixels = np.array(im)

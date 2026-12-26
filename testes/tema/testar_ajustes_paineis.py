@@ -1,9 +1,12 @@
 """Verificação do espaço de campos e ações após empacotar a camada 2."""
 import os
+import re
 import unittest
 from xml.etree import ElementTree as ET
 
 import tema_yakuza as tema
+import titulos
+import transplante as tp
 from pck import Pck
 
 
@@ -128,6 +131,90 @@ class Paineis(unittest.TestCase):
                     self.assertEqual(c.get("Password"), "true")
                     fim = int(c.get("y")) + int(c.get("Height"))
                 self.assertLess(fim, int(controles["Btn_Decide"].get("y")))
+
+    def test_cabecalhos_do_servidor_trocados(self):
+        """As 46 janelas: faixa vermelha dentro da janela, título em português e nada clicável embaixo dele."""
+        for janela, (rotulo, _origem, _pt) in titulos.CABECALHOS.items():
+            with self.subTest(janela):
+                texto = tema.decodificar_xml(self.pacote.read_name(f"interfaces\\{janela}.xml"))[0]
+                largura = int(re.search(r'<DIALOG\b[^>]*?\sWidth="(\d+)"', texto)[1])
+                self.assertNotIn("version02\\标题\\", texto)
+                faixa = next(m[0] for m in titulos.FIGURA.finditer(texto) if titulos.FAIXA_PERSONAGEM in m[0])
+                at = tp._abertura(faixa)[1]
+                self.assertGreaterEqual(int(at["x"]), 0)
+                self.assertLessEqual(int(at["x"]) + int(at["Width"]), largura)
+                titulo = re.search(rf'<LABEL Name="{re.escape(rotulo)}"[^>]*>.*?</LABEL>', texto, re.S)[0]
+                self.assertNotRegex(re.search(r'String="([^"]*)"', titulo)[1], "[А-я一-龥]|Unique")
+                x, y, w = (int(tp._abertura(titulo)[1][k]) for k in ("x", "y", "Width"))
+                for m in re.finditer(r"<(STILLIMAGEBUTTON|CHECK|RADIO|COMBO)\s[^>]*>", texto):
+                    c = tp._abertura(m[0])[1]
+                    if tp.escondido(c):
+                        continue
+                    try:
+                        a, b, lc, ac = (int(c.get(k, 0)) for k in ("x", "y", "Width", "Height"))
+                    except ValueError:
+                        continue
+                    self.assertFalse(a < x + w and x < a + lc and b < y + 20 and y < b + ac,
+                                     f"título sobre {c.get('Name')}")
+
+    def test_botao_remontar_cabe_no_grupo(self):
+        """O cliente cria o botão "Remontar grupo" (23 px) 20 px depois do ícone mais à direita do cabeçalho e ignora o
+        mouse fora do retângulo da janela."""
+        texto = tema.decodificar_xml(self.pacote.read_name("interfaces\\teammain.xml"))[0]
+        def campo(nome, atributo):
+            return int(re.search(rf'<\w+ Name="{nome}"[^>]*?\s{atributo}="(-?\d+)"', texto)[1])
+        fim = max(campo(n, "x") for n in ("Chk_Mini", "Btn_Arrow", "Chk_Buff")) + 20 + 23
+        self.assertLessEqual(fim, campo("Win_TeamMain", "Width"))
+        self.assertEqual(campo("Edit_01", "Width"), 170)
+
+    def test_icones_do_servidor_ao_lado_dos_botoes(self):
+        """O cliente cria os ícones de bônus de PvP e de Equilíbrio à direita da fileira de botões do personagem, com a
+        altura do último botão, mas só considera botões com y de 0 a 4. Fora disso, põe a espada embaixo do retrato."""
+        texto = tema.decodificar_xml(self.pacote.read_name("interfaces\\hpmpxp.xml"))[0]
+        def caixa(nome):
+            at = tp._abertura(re.search(rf'<\w+ Name="{nome}"[^>]*>', texto)[0])[1]
+            return tuple(int(at.get(k, 0)) for k in ("x", "y", "Width", "Height"))
+        botoes = [caixa(n) for n in ("Chk_AutoLock", "Chk_SwitchSafety", "Chk_Sight", "Chk_Player", "Chk_Surround",
+                                     "Btn_Setting")]
+        for x, y, _w, _h in botoes:
+            self.assertGreaterEqual(x, 0)
+            self.assertIn(y, range(0, 5))
+        x, y, w, h = max(botoes, key=lambda b: b[0] + b[2])
+        fim = x + w + 1 + 2 * (h + 1)  # os dois ícones
+        self.assertLessEqual(fim, caixa("Win_Hpmpxp")[2])
+        self.assertLess(y + h, caixa("Prgs_HP")[1])
+
+    def test_daimon_no_lugar_de_genie(self):
+        for janela in ("tc126_builds_janela", "elf_retrain", "elf_topill"):
+            with self.subTest(janela):
+                texto = tema.decodificar_xml(self.pacote.read_name(f"interfaces\\{janela}.xml"))[0]
+                textos = " ".join(re.findall(r'String="([^"]*)"', texto))
+                self.assertIn("Daimon", textos)
+                self.assertNotRegex(textos, "(?i)genie|gênio")
+
+    def test_lingueta_da_porcentagem(self):
+        """A porcentagem de experiência fica dentro da lingueta, ao lado da bola do nível, com letra menor que a dele."""
+        texto = tema.decodificar_xml(self.pacote.read_name("interfaces\\hpmpxp.xml"))[0]
+        def controle(nome):
+            bloco = re.search(rf'<(\w+) Name="{nome}".*?</\1>', texto, re.S)[0]
+            return bloco, tp._abertura(re.match(r"<[^>]*>", bloco)[0])[1]
+        lingueta, at = controle("Back2")
+        self.assertIn("0ZiG\\tg\\nivel_exp.tga", lingueta)
+        x, y, w, h = (int(at[k]) for k in ("x", "y", "Width", "Height"))
+        with Pck(os.path.join(tema.SAIDA, "surfaces.pck")) as s:
+            im = tema.abrir_imagem(s.read_name("surfaces\\0zig\\tg\\nivel_exp.tga")).convert("RGBA")
+        self.assertEqual(im.size, (w, h))
+        self.assertEqual(im.getpixel((0, h // 2))[3], 0)  # vazado onde fica a bola do nível
+        self.assertEqual(im.getpixel((w // 2, h // 2))[3], 255)
+        exp, ate = controle("TXT_EXP")
+        nivel = controle("TXT_LV")[0]
+        # a bola do nível cobre os 7 px da esquerda e o corte inclinado, os 8 da direita; o texto tem uns 22 px
+        self.assertTrue(x + 7 <= int(ate["x"]) - 11 and int(ate["x"]) + 11 <= x + w - 8, ate["x"])
+        self.assertTrue(y <= int(ate["y"]) <= y + h - 9)
+        tamanho = lambda b: int(re.search(r'FontSize="(\d+)"', b)[1])
+        self.assertLess(tamanho(exp), tamanho(nivel))
+        self.assertLess(texto.index('Name="Back1"'), texto.index('Name="Back2"'))
+        self.assertLess(texto.index('Name="Back2"'), texto.index('Name="TXT_EXP"'))
 
 
 if __name__ == "__main__":

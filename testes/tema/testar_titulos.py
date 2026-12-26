@@ -193,5 +193,99 @@ class Padronizar(unittest.TestCase):
         self.assertEqual(titulos.padronizar("qualquer", xml), (xml, {}))
 
 
+
+class Cabecalhos(unittest.TestCase):
+    """Janelas de CABECALHOS: faixa original do servidor trocada pela vermelha, título em português."""
+
+    def xml(self, janela, texto=None, faixa="标题栏（长）.tga", largura=649, moldura=(4, 639), antes=False, y=0, resto=""):
+        rotulo, origem, _pt = titulos.CABECALHOS[janela]
+        titulo = (f'<LABEL Name="{rotulo}" x="30" y="9"><Text String="{texto or origem or "Negociar GOLD"}" '
+                  'FontName="AAA" FontSize="13" Color="1,2,3,4"/></LABEL>')
+        banda = (f'<IMAGEPICTURE Name="Img_Title" x="84" y="{y}" Width="565" Height="67"><Resource>'
+                 f'<FrameImage FileName="version02\\标题\\{faixa}" Frames="0"/></Resource></IMAGEPICTURE>')
+        return (f'<DIALOG Name="Win" Width="{largura}" Height="400"><EDIT Name="Edi_Bg" x="{moldura[0]}" y="16" '
+                f'Width="{moldura[1]}" Height="380"><Resource><FrameImage FileName="0ZiG\\bag\\通用一级底框.tga"/>'
+                f'</Resource></EDIT>{titulo + banda if antes else banda + titulo}'
+                f'<STILLIMAGEBUTTON Name="Btn_Close" x="612" y="26" Command="IDCANCEL"/>{resto}</DIALOG>')
+
+    def partes(self, janela, xml):
+        novo, _ = titulos.ajustar_cabecalho(janela, xml)
+        self.assertEqual(titulos.ajustar_cabecalho(janela, novo)[0], novo)  # aplicar de novo não muda nada
+        raiz = ET.fromstring(novo)
+        filhos = list(raiz)
+        faixa = next(f for f in filhos if f.get("Name") == "Img_Title")
+        titulo = next(f for f in filhos if f.get("Name") == titulos.CABECALHOS[janela][0])
+        self.assertLess(filhos.index(faixa), filhos.index(titulo))
+        self.assertEqual(faixa.find("Resource/FrameImage").get("FileName"), titulos.FAIXA_PERSONAGEM)
+        return faixa, titulo, raiz
+
+    def test_lista(self):
+        self.assertEqual(len(titulos.CABECALHOS), 46)
+        self.assertFalse(titulos.CABECALHOS.keys() & titulos.PAINEIS_METALICOS)
+        self.assertEqual(sum(1 for _r, o, _p in titulos.CABECALHOS.values() if o), 42)
+
+    def test_cada_faixa_de_origem(self):
+        self.assertEqual(len(titulos.FAIXAS_ORIGINAIS), 6)
+        for arquivo, desce in titulos.FAIXAS_ORIGINAIS.items():
+            with self.subTest(arquivo):
+                faixa, titulo, raiz = self.partes("goldtrade", self.xml("goldtrade", faixa=arquivo.rsplit("\\", 1)[1]))
+                self.assertEqual([faixa.get(k) for k in ("x", "y", "Width", "Height")], ["141", str(desce), "364", "62"])
+                self.assertEqual(titulo.get("y"), str(15 + desce))
+                self.assertEqual(titulo.find("Text").get("String"), "Negociar GOLD")
+                self.assertIsNone(titulo.find("Text").get("Color"))
+                self.assertEqual(raiz.find("STILLIMAGEBUTTON").attrib,
+                                 dict(Name="Btn_Close", x="612", y="26", Command="IDCANCEL"))
+
+    def test_janela_estreita_e_moldura_fora_do_centro(self):
+        for largura, moldura in ((320, (0, 319)), (400, (0, 355)), (310, (0, 336)), (289, (0, 289))):
+            with self.subTest(largura):
+                faixa, titulo, _ = self.partes("fireworks", self.xml("fireworks", largura=largura, moldura=moldura))
+                x, w = int(faixa.get("x")), int(faixa.get("Width"))
+                self.assertGreaterEqual(x, 0)
+                self.assertLessEqual(x + w, largura)
+                self.assertLessEqual(abs(2 * x + w - (2 * moldura[0] + moldura[1])), 1)
+                self.assertEqual(int(titulo.get("x")), x + titulos.MARGEM_CABECALHO)
+
+    def test_titulo_antes_da_faixa(self):
+        self.partes("elf_xidian", self.xml("elf_xidian", antes=True))
+
+    def test_xml_desbalanceado_do_servidor(self):
+        xml = self.xml("aircraft", resto="<Resource>")
+        novo, _ = titulos.ajustar_cabecalho("aircraft", xml)
+        self.assertIn('String="Aceleração"', novo)
+        self.assertTrue(novo.endswith("<Resource></DIALOG>"))
+
+    def test_traducao_por_janela(self):
+        for janela, (_rotulo, origem, portugues) in titulos.CABECALHOS.items():
+            if origem:
+                with self.subTest(janela):
+                    texto = self.partes(janela, self.xml(janela))[1].find("Text").get("String")
+                    self.assertEqual(texto, portugues)
+        self.assertEqual(titulos.CABECALHOS["wedding"][1:], ("Регистрация", "Registro de casamento"))
+        self.assertEqual(titulos.TITULOS_PT["Регистрация"], "Inscrição")
+
+    def test_titulo_novo_do_servidor_fica(self):
+        _faixa, titulo, _ = self.partes("wedding", self.xml("wedding", texto="Новый текст"))
+        self.assertEqual(titulo.find("Text").get("String"), "Новый текст")
+
+    def test_fonte_do_cliente(self):
+        novo, _ = titulos.ajustar_cabecalho("goldtrade", self.xml("goldtrade"), {"AAA": "BBB"})
+        self.assertIn('FontName="BBB"', novo)
+
+    def test_para_com_o_nome_da_janela(self):
+        certo = self.xml("goldtrade")
+        for ruim in (certo.replace("标题栏（长）", "outra"), certo.replace('Name="Title"', 'Name="Outro"'),
+                     certo.replace("<STILL", certo[certo.index("<IMAGEP"):certo.index("<LABEL")] + "<STILL", 1)):
+            with self.assertRaisesRegex(titulos.ErroCabecalho, "goldtrade"):
+                titulos.ajustar_cabecalho("goldtrade", ruim)
+
+    def test_para_se_faltar_janela_no_pacote(self):
+        class Vazio:
+            def names(self):
+                return []
+        with self.assertRaisesRegex(titulos.ErroCabecalho, "goldtrade"):
+            titulos.aplicar(Vazio(), {"personalizacoes": {"janelas": []}})
+
+
 if __name__ == "__main__":
     unittest.main()
