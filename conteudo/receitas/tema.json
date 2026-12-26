@@ -469,7 +469,7 @@
       ]
     }
   },
-  "versao_atual": "v1.3.0-beta2",
+  "versao_atual": "v1.3.0",
   "provedor": {
     "prioridade": [
       "openai",
