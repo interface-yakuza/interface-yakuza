@@ -59,6 +59,7 @@ import mapas as MP
 import servidor as SV
 import elementos as EL
 import cores_cla as CC
+import traducoes as TD
 import transplante as TP
 import placa
 import projeto as PJ  # noqa: E402
@@ -351,6 +352,9 @@ def cmd_publicar(args):
         if not os.path.isfile(p):
             sys.exit(f"Falta {p}. Rode 'empacotar' antes. Nada foi publicado.")
         validar_pck(p)
+    impedimentos = TD.impedimentos(SAIDA)
+    if impedimentos:
+        sys.exit("Traduções das janelas:\n  " + "\n  ".join(impedimentos[:40]) + "\nNada foi publicado.")
     try:
         el_info = EL.ler_info_saida(SAIDA)
         if el_info["assinatura"] != assinatura_elementos():
@@ -1050,6 +1054,12 @@ class Montagem:
             import prompt_grupo
             prompt_grupo.aplicar_confirmacoes(self.inter, self.surf, TEMA["personalizacoes"]["botao_padrao"])
             prompt_grupo.aplicar_grupo(self.inter, self.surf)
+            if self.srv_if:  # depois dos títulos, que ainda procuram alguns textos do servidor
+                try:
+                    n = TD.aplicar(self.inter, self.srv_if, TD.ler())
+                except TD.ErroTraducao as ex:
+                    sys.exit(f"ERRO: {ex}.")
+                print(f"  textos do registro de traduções: {n}")
             import camada_padrao
             self.base_visual = camada_padrao.aplicar(sys.modules[__name__], self.inter, self.surf, self.base)
         print(f"  tema: {usados} slots, {len(novos_if)} layouts ajustados")
@@ -1133,17 +1143,6 @@ class Montagem:
                     self.inter.definir(nome, bom + novo.encode(enc))
                     quantos += n
             print(f"  textos traduzidos: {quantos}")
-        # rótulos e dicas de uma janela só; se o servidor mudar o texto, vale o dele
-        for janela, textos in (cfg.get("traducao_janelas") or {}).items() if self.camada >= 2 else ():
-            nome = f"interfaces\\{janela}.xml"
-            texto, enc, bom = decodificar_xml(self.inter.read_name(nome))
-            novo = texto
-            for original, portugues in textos.items():
-                if f'String="{original}"' not in novo:
-                    print(f"  aviso: {janela}: o texto {original!r} mudou no servidor; ficou o dele")
-                novo = novo.replace(f'String="{original}"', f'String="{portugues}"')
-            if novo != texto:
-                self.inter.definir(nome, bom + novo.encode(enc))
         with open(os.path.join(SAIDA, "transplante.json"), "w", encoding="utf-8") as f:
             json.dump(relatorio, f, ensure_ascii=False, indent=1)
         print(f"  desenho do tema em {len(ativas)} janela(s); o que revisar: saida\\tema\\transplante.json")
@@ -1508,6 +1507,11 @@ def empacotar(origem=None, montagem=None, camada=None):
             m.camada_servidor()
         m.sobras()
         previa = m.tema()
+        if m.srv:
+            import textos_imagem
+            registro = TD.ler()
+            n = textos_imagem.aplicar(m.surf, m.srv, registro, abrir_imagem, gravar_tga)
+            print(f"  imagens com texto: {n} em português e {TD.aplicar_imagens(m.surf, m.srv, registro)} como no servidor")
         m.gravar()
         m.rel["gfx"] = montar_gfx()
         m.relatorio_json()
@@ -1516,12 +1520,134 @@ def empacotar(origem=None, montagem=None, camada=None):
             p = SV.previa_icones(m.icones, os.path.join(SAIDA, "previa_icones_novos.png"))
             if p:
                 print(f"  prévia: {p}")
+        if m.camada and m.camada >= 2 and m.srv_if:
+            inventario_traducoes(m.srv_if, m.origem, m.srv)
         if m.carimbos:
             conferir_origem_intacta(m.carimbos)
     finally:
         m.fechar()
     print(f"Pacotes prontos em {SAIDA}")
     return m.rel
+
+
+PASTA_DECIDIR = os.path.join(TD.PASTA_PAGINA, "decidir")  # página gerada só enquanto há decisão em aberto
+
+
+def inventario_traducoes(servidor, origem, surf_servidor):
+    """Refaz o inventário de traduções a partir dos pacotes montados e mostra o que falta decidir ou registrar."""
+    print("Inventário de traduções...", flush=True)
+    registro = TD.ler()
+    try:
+        with Pck(os.path.join(SAIDA, "interfaces.pck")) as inter, Pck(os.path.join(SAIDA, "surfaces.pck")) as surf:
+            r = TD.atualizar(servidor, registro, inter, surf, SAIDA, TEMA.get("versao_atual") or "", origem,
+                             surf_servidor=surf_servidor)
+            if TD.por_situacao(r, *TD.ABERTAS):
+                print(f"  escolha em {pagina_de_decisao(r, registro, inter, surf, surf_servidor)}")
+            else:
+                shutil.rmtree(PASTA_DECIDIR, ignore_errors=True)
+            import previa_janela
+            apertados = previa_janela.conferir_encaixe(inter, registro)
+    except TD.ErroTraducao as ex:
+        sys.exit(f"ERRO: {ex}.")
+    TD.mostrar(r)
+    for x in apertados:
+        print(f"  aviso: tradução que não encaixa: {x}")
+    print(f"  {len(r['linhas'])} textos em {os.path.join(TD.PASTA_PAGINA, 'inventario', 'index.html')} e docs\\TRADUCOES.md")
+    return r
+
+
+def relatorio_de_mudancas(desde, destino_md=None):
+    """Página e texto com tudo o que mudou da versão publicada 'desde' até a montagem de saida\\tema."""
+    import previa_janela
+    pasta = os.path.join(PJ.RAIZ, "distribuicao", "publica", desde)
+    for n in ("interfaces.pck", "surfaces.pck"):
+        if not os.path.isfile(os.path.join(pasta, n)):
+            sys.exit(f"Falta o {n} da {desde} em {pasta}. Nada foi gravado.")
+    registro = TD.ler()
+    with Pck(os.path.join(pasta, "interfaces.pck")) as a, Pck(os.path.join(SAIDA, "interfaces.pck")) as b, \
+            Pck(os.path.join(pasta, "surfaces.pck")) as sa, Pck(os.path.join(SAIDA, "surfaces.pck")) as sb:
+        # a versão publica o minimapa compacto; a montagem tem o grande, guardado ao lado
+        a, sa = SV.Mescla(a), SV.Mescla(sa)
+        for m, arquivo in ((a, TEMA["minimapa_tamanhos"]["arquivo"]), (sa, TEMA["direcoes_minimapa"]["arquivo"])):
+            p = os.path.join(pasta, "minimapa_grande", arquivo.split("\\")[-1])
+            if os.path.isfile(p):
+                with open(p, "rb") as f:
+                    m.definir(arquivo, f.read())
+        r = TD.mudancas(a, b, sa, sb, registro)
+        previa_janela.marcar_riscos(r["linhas"], b, a, sb, sa)
+        programa = os.path.join(caminho("elements_oficial"), "ElementClient.exe")
+        if os.path.isfile(programa):
+            with open(programa, "rb") as f:
+                r["faltam"] = TD.sem_traducao(b, f.read())
+        else:
+            print(f"  sem {programa}: a lista do que falta traduzir não foi feita")
+        p = previa_janela.gravar_pagina(r, registro, b, sb, os.path.join(TD.PASTA_PAGINA, "relatorio"),
+                                        TEMA.get("versao_atual") or "", surf_servidor=sa, antes=a, desde=desde)
+    print(f"{len(r['linhas'])} mudanças de texto e {len(r['outros'])} outros arquivos desde a {desde}: {p}")
+    riscos = [x["risco"] for x in r["linhas"] if x["risco"]]
+    print(f"  podem quebrar o layout: {riscos.count('alto')} com risco alto e {riscos.count('atenção')} justos")
+    if r.get("faltam"):
+        print(f"  ainda sem tradução: {sum(len(x['textos']) for x in r['faltam'])} textos em {len(r['faltam'])} janelas")
+    if destino_md:
+        with open(destino_md, "w", encoding="utf-8", newline="\n") as f:
+            f.write(TD.relatorio(r, registro, desde, "a montagem atual"))
+        print(f"  em texto: {destino_md}")
+
+
+def pagina_de_decisao(r, registro, inter, surf, surf_servidor):
+    import previa_janela
+    abertas = {"linhas": TD.por_situacao(r, *TD.ABERTAS), "novos": r["novos"]}
+    return previa_janela.gravar_pagina(abertas, registro, inter, surf, PASTA_DECIDIR,
+                                       TEMA.get("versao_atual") or "", decisao=True, surf_servidor=surf_servidor)
+
+
+def cmd_traducoes(args):
+    """conferir (só lê; código 10 com decisão em aberto, 1 com outro problema), registrar, decidir, inventario e relatorio."""
+    if args.acao == "relatorio":
+        relatorio_de_mudancas(args.desde or TEMA["versao_atual"], args.arquivo)
+        return
+    origem = os.path.abspath(args.origem or caminho("elements_oficial"))
+    for n in ("interfaces.pck", "surfaces.pck"):
+        if not os.path.isfile(os.path.join(origem, n)):
+            sys.exit(f"Falta o {n} do servidor em {origem}. Nada foi gravado.")
+    registro = TD.ler()
+    codigo = 0
+    try:
+        with Pck(os.path.join(origem, "interfaces.pck")) as srv, Pck(os.path.join(SAIDA, "interfaces.pck")) as inter, \
+                Pck(os.path.join(SAIDA, "surfaces.pck")) as surf, Pck(os.path.join(origem, "surfaces.pck")) as srv_surf:
+            if args.acao == "conferir":
+                r = TD.comparar(srv, registro, inter, srv_surf)
+                print(f"{len(r['linhas'])} textos conferidos com o servidor em {origem}")
+                TD.mostrar(r)
+                abertas = TD.por_situacao(r, *TD.ABERTAS)
+                if abertas:
+                    print(f"  escolha em {pagina_de_decisao(r, registro, inter, surf, srv_surf)}")
+                else:
+                    shutil.rmtree(PASTA_DECIDIR, ignore_errors=True)
+                outros = TD.impedimentos(SAIDA, registro) if not abertas else []
+                for x in outros:
+                    print(f"  {x}")
+                codigo = 10 if abertas else 1 if outros or TD.por_situacao(r, "fora", "faltando") else 0
+                if not codigo:
+                    print("  nenhuma tradução afetada e inventário em dia")
+            else:
+                if args.acao == "registrar":
+                    print(f"{TD.registrar(registro, srv, inter, Desenho(PJ.DESENHO))} texto(s) levados ao registro")
+                elif args.acao == "decidir":
+                    if args.arquivo:
+                        with open(args.arquivo, encoding="utf-8-sig") as f:
+                            escolhas = TD.ler_escolhas(f.read())
+                    else:
+                        escolhas = [tuple(args.escolha)] if len(args.escolha) == 4 else []
+                    if not escolhas:
+                        sys.exit("Diga JANELA CONTROLE TIPO ESCOLHA (manter, servidor, retirar ou \"texto: ...\") ou use "
+                                 "--arquivo com as respostas copiadas da página. Nada foi gravado.")
+                    print(f"{TD.decidir(registro, srv, escolhas, srv_surf)} decisão(ões) gravada(s); rode o empacotar para levá-las ao tema")
+                TD.gravar(registro)
+                inventario_traducoes(srv, origem, srv_surf)
+    except TD.ErroTraducao as ex:
+        sys.exit(f"ERRO: {ex}.")
+    sys.exit(codigo)
 
 
 def empacotar_rapido(slot_ids):
@@ -2246,6 +2372,13 @@ def main():
                     help="modo rápido: troca só os arquivos destes slots no saida/surfaces.pck já montado")
     ep.add_argument("--camada", type=int, help="personalizações de janelas até esta camada (padrão: tema.json)")
     ep.set_defaults(f=cmd_empacotar)
+    tr = sub.add_parser("traducoes", help="registro e inventário dos textos traduzidos das janelas")
+    tr.add_argument("acao", choices=["conferir", "registrar", "decidir", "inventario", "relatorio"])
+    tr.add_argument("escolha", nargs="*", help="decidir: JANELA CONTROLE TIPO manter|servidor|retirar|\"texto: ...\"")
+    tr.add_argument("--origem", help="instalação original do servidor (padrão: caminhos.elements_oficial)")
+    tr.add_argument("--arquivo", help="decidir: respostas copiadas da página; relatorio: onde gravar também em texto")
+    tr.add_argument("--desde", help="relatorio: versão publicada com que comparar (padrão: a atual)")
+    tr.set_defaults(f=cmd_traducoes)
     c = sub.add_parser("calibrar")
     c.add_argument("--com-cupom", action="store_true", help="desenha também a faixa atual do cupom")
     c.set_defaults(f=cmd_calibrar)

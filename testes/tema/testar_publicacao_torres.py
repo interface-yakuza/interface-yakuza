@@ -57,7 +57,7 @@ def main():
         espelhar(reais["distribuicao"], dist)
         espelhar(reais["distribuicao_extras"], priv)
         os.makedirs(saida)
-        for n in TY.PACOTES_TEMA + ("gfx.json", "sincronizacao.json"):
+        for n in TY.PACOTES_TEMA + ("gfx.json", "sincronizacao.json", "traducoes.json"):
             os.link(os.path.join(TY.SAIDA, n), os.path.join(saida, n))
         os.makedirs(jogo)
         r = TR.ler_receita()

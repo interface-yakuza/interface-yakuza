@@ -17,6 +17,8 @@ import json
 import os
 import sys
 import projeto as PJ  # noqa: E402
+import traducoes as TD
+from pck import Pck
 
 MOTOR = PJ.MOTOR
 CONTEUDO = os.path.join(PJ.SAIDA_INSTALADOR, "conteudo")
@@ -95,7 +97,8 @@ def carimbos(origem, nomes):
             for n in nomes if os.path.isfile(os.path.join(origem, n))}
 
 
-def verificar(origem, TY, conteudo_dir=CONTEUDO, aviso_base=30, base_md5=None, efeitos=None, referencia=REFERENCIA):
+def verificar(origem, TY, conteudo_dir=CONTEUDO, aviso_base=30, base_md5=None, efeitos=None, referencia=REFERENCIA,
+              traducoes=None):
     """dict com veredito, motivos [(veredito, texto)], versão, por pacote e avisos. ErroVerificacao sem veredito."""
     C, CT = _motor()
     if not origem or not os.path.isdir(origem):
@@ -187,6 +190,19 @@ def verificar(origem, TY, conteudo_dir=CONTEUDO, aviso_base=30, base_md5=None, e
         if dif_if:
             motivos.append(("revisao_manual", f"interfaces.pck do servidor mudou: {', '.join(dif_if[:30])}"
                                               + (f" (e mais {len(dif_if) - 30})" if len(dif_if) > 30 else "")))
+        trad = None
+        reg = TD.ler() if traducoes is None else traducoes
+        with Pck(os.path.join(origem, "surfaces.pck")) as p:
+            imagens = TD.por_situacao({"linhas": TD.comparar_imagens(p, reg)}, *TD.ABERTAS)
+        if dif_if or imagens:  # quais traduções o servidor mudou; a decisão é do usuário
+            with Pck(os.path.join(origem, "interfaces.pck")) as p:
+                trad = TD.comparar(p, reg)
+            trad["linhas"] += imagens
+            abertas = TD.por_situacao(trad, *TD.ABERTAS)
+            trad = {"abertas": abertas, "novos": trad["novos"]}
+            if abertas:
+                motivos.append(("revisao_manual", f"{len(abertas)} tradução(ões) mudaram no servidor; veja e decida "
+                                                  "com: python -m codigo.tema.tema_yakuza traducoes conferir"))
         padroes = [p.lower() for p in getattr(TY, "TEMA", {}).get("servidor", {}).get("interfaces_do_servidor", [])]
         de_fora = sorted(k for k in set(atual_if) - set(anterior_if)
                          if k.endswith(".xml") and not any(fnmatch.fnmatchcase(k, p.replace("[", "[[]")) for p in padroes))
@@ -220,7 +236,7 @@ def verificar(origem, TY, conteudo_dir=CONTEUDO, aviso_base=30, base_md5=None, e
             "interfaces": {"novas": [k for k in dif_if if k not in anterior_if],
                            "removidas": [k for k in dif_if if k not in atual_if],
                            "alteradas": [k for k in dif_if if k in atual_if and k in anterior_if]},
-            "avisos": avisos, "base_mudadas": base_mudadas[:500]}
+            "traducoes": trad, "avisos": avisos, "base_mudadas": base_mudadas[:500]}
 
 
 def gravar(resultado, destino=os.path.join(SAIDA, "verificacao.json")):
@@ -237,3 +253,10 @@ def mostrar(r):
         print(f"  aviso: {a}")
     for mtv in r["motivos"]:
         print(f"  [{mtv['veredito']}] {mtv['texto']}")
+    trad = r.get("traducoes")
+    if trad:
+        if trad["abertas"]:
+            TD.mostrar({"linhas": trad["abertas"], "novos": trad["novos"]})
+        else:
+            print("  nenhuma tradução foi afetada pela mudança das janelas")
+            TD.mostrar({"linhas": [], "novos": trad["novos"]})

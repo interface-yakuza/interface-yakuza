@@ -67,6 +67,7 @@ def main():
             return d
 
         def rodar(origem, tema=None, **k):
+            k.setdefault("traducoes", {"nomes": {}, "conhecidos": {}, "textos": []})
             return VF.verificar(origem, tema or TemaFalso(meta), conteudo_dir=ct, base_md5=md5, efeitos=efeitos,
                                 referencia=ref, **k)
 
@@ -107,6 +108,30 @@ def main():
         ok(r["interfaces"] == {"novas": ["interfaces\\janela_nova.xml"], "removidas": ["interfaces\\pasta\\arq002.dat"],
                                "alteradas": ["interfaces\\pasta\\arq003.dat"]},
            "relatório separa inclusões, remoções e mudanças no interfaces.pck")
+
+        def janela(texto, extra=""):
+            return (f'<DIALOG Name="W" Width="9" Height="9"><LABEL Name="L"><Text String="{texto}"/></LABEL>{extra}'
+                    "</DIALOG>").encode("utf-16")
+
+        def com_janela(nome, dados):
+            d = copia(nome)
+            itens = TM.entradas(os.path.join(d, "interfaces.pck"))
+            itens["interfaces\\troca.xml"] = dados
+            TM.gravar_pck(os.path.join(d, "interfaces.pck"), itens)
+            return d
+        reg = {"nomes": {}, "conhecidos": {"troca": ["L|texto"]}, "textos": [
+            {"janela": "troca", "controle": "L", "tipo": "texto", "servidor": "Trade", "tema": "Troca", "origem": "registro"}]}
+        o = com_janela("texto_igual", janela("Trade"))
+        base = {"servidor": {**meta["servidor"], "resumo": {**resumo, "interfaces": VF.resumo_interfaces(o)}}}
+        r = rodar(com_janela("texto_novo", janela("Deal", '<LABEL Name="N"><Text String="New"/></LABEL>')), TemaFalso(base),
+                  traducoes=reg)
+        t = r["traducoes"]
+        ok(r["codigo"] == 30 and any("1 tradução(ões) mudaram" in m["texto"] for m in r["motivos"])
+           and [(x["servidor"], x["novo"], x["tema"]) for x in t["abertas"]] == [("Trade", "Deal", "Troca")]
+           and [x["novo"] for x in t["novos"]] == ["New"], "texto traduzido mudou: antigo, novo e tradução no relatório")
+        r = rodar(com_janela("texto_mesmo", janela("Trade", "<!-- outra coisa -->")), TemaFalso(base), traducoes=reg)
+        ok(r["traducoes"] == {"abertas": [], "novos": []} and not any("tradução(ões)" in m["texto"] for m in r["motivos"]),
+           "janela mudou sem tocar na tradução: nenhuma afetada")
 
         class TemaComJanelas(TemaFalso):
             TEMA = {"servidor": {"interfaces_do_servidor": ["interfaces\\tc126_*.xml"]}}

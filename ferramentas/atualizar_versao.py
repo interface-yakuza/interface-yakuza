@@ -30,7 +30,7 @@ import codigo  # noqa: E402,F401
 import projeto as PJ  # noqa: E402
 PY = sys.executable
 SUITES = [
-    "tema.testar_receitas_extras", "tema.testar_verificador", "tema.testar_layouts", "tema.testar_mapas",
+    "tema.testar_receitas_extras", "tema.testar_verificador", "tema.testar_layouts", "tema.testar_traducoes", "tema.testar_mapas",
     "tema.testar_minimapas", "tema.testar_skins_publicas", "tema.testar_torres",
     "instalador.testar_ed25519", "instalador.testar_extensoes", "instalador.testar_motor", "instalador.testar_opcoes",
     "instalador.testar_extras", "instalador.testar_instalador", "instalador.testar_pacotes_reais",

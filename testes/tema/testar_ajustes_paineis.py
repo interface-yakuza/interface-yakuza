@@ -21,6 +21,34 @@ class Paineis(unittest.TestCase):
         janela = ET.fromstring(tema.decodificar_xml(xml)[0])
         return int(janela.get("Width")), {c.get("Name"): c for c in janela}
 
+    def sem_sobreposicao(self, controles, criados, largura, altura):
+        """criados: retângulos dos botões que o programa do jogo cria. Nenhum botão ou campo pode se cruzar nem sair da janela."""
+        r = lambda c: tuple(int(c.get(k)) for k in ("x", "y", "Width", "Height"))  # noqa: E731
+        caixas = {n: r(controles[n]) for n in controles if n and n.startswith(("Btn_", "Txt_Message", "Edi_Bg2", "Txt_Name", "Txt_GroupMsg"))
+                  and not n.startswith(("Btn_Sort", "Btn_Refresh", "Btn_Close")) and int(controles[n].get("x") or 0) >= 0
+                  and int(controles[n].get("Width") or 0) > 0}
+        caixas.update(criados)
+        for a, (x, y, w, h) in caixas.items():
+            self.assertTrue(x >= 0 and x + w <= largura and y >= 0 and y + h <= altura, a)
+            for b, (x2, y2, w2, h2) in caixas.items():
+                if a < b and {a, b} != {"Edi_Bg2", "Txt_Message"}:
+                    self.assertFalse(x < x2 + w2 and x2 < x + w and y + 1 < y2 + h2 and y2 + 1 < y + h, (a, b))
+
+    def test_botoes_criados_pelo_jogo(self):
+        """Mapa de treino e Desafiar clã saem de Btn_FindPlayer (e da altura de Diplomacia); Remontar, de Btn_Disband."""
+        n = lambda c, k: int(c.get(k))  # noqa: E731
+        largura, c = self.painel("guildmanage")
+        buscar, dipl = c["Btn_FindPlayer"], c["Btn_Diplomacy"]
+        self.assertEqual((n(buscar, "x"), n(buscar, "Width")), (n(dipl, "x"), n(dipl, "Width")))
+        x, h = n(buscar, "x") - 91, n(buscar, "Height")
+        self.assertLessEqual(n(c["Txt_Message"], "x") + n(c["Txt_Message"], "Width") + 4, x)
+        self.sem_sobreposicao(c, {"treino": (x, n(dipl, "y"), 84, h), "desafio": (x, n(buscar, "y"), 84, h)}, largura - 28, 440)
+        self.assertEqual([c[k].find("Text").get("String") for k in ("Btn_GuildKick", "Btn_GuildQuit")], ["Expulsar", "Sair do Clã"])
+        largura, c = self.painel("arrangeteamsip")
+        x, y, h = n(c["Btn_Disband"], "x") - 65, n(c["Btn_Disband"], "y"), n(c["Btn_Disband"], "Height")
+        self.sem_sobreposicao({k: v for k, v in c.items() if k != "Edi_Bg2"}, {"remontar": (x, y, 62, h)}, largura, 450)
+        self.assertEqual((n(c["Btn_Invite"], "x"), n(c["Btn_Invite"], "Width")), (x, 62))
+
     def test_aprendizado_no_npc(self):
         largura, c = self.painel("teach")
         self.assertEqual(c["背景"].find("Resource/FrameImage").get("FileName"), r"tc126\builds\fundo.tga")

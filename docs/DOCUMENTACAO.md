@@ -92,6 +92,10 @@ Desde 19/12/2026 o `interfaces.pck` parte do **do servidor**, e o tema entra por
   indica a largura em pixels da região externa onde muda a cor dos filetes. O centro e o alfa são preservados.
 - A janela Equipe usa a arte personalizável `t_fundo.tga`. A lista termina antes de Remontar, que o cliente
   desenha à esquerda de Desfazer. Aplicar fica sob as opções de saque.
+- O `ElementClient.exe` cria botões que não estão em nenhum XML e os posiciona por um controle nosso: Remontar fica em
+  `Btn_Disband.x - 65` (62 de largura, mesma linha); Mapa de treino e Desafiar clã, em `Btn_FindPlayer.x - 91` (84 de largura). O segundo
+  fica na linha de Buscar Jogador e o primeiro, na de `Btn_Diplomacy` se os dois tiverem o mesmo `x` (até 4 px), ou 24 px acima. O cliente
+  também estreita `Txt_Message` até 4 px antes deles, mas não a moldura `Edi_Bg2`. `testar_ajustes_paineis` confere tudo isso.
 
 **Peças vermelhas e tradução.** `personalizacoes.imagens_do_estilo` (pares `[expressão, imagem]`) troca moldura, faixa de
 título, enfeites e botão de fechar do servidor em toda janela que não seja uma entrada validada (sem `area`).
@@ -99,8 +103,8 @@ título, enfeites e botão de fechar do servidor em toda janela que não seja um
 apenas nas imagens comuns de botão ativo. Abas, ícones e imagens de desabilitado permanecem próprios.
 Depois de empacotar, rode `python -m testes.tema.testar_janelas` para conferir a geometria, comandos e imagens nos pacotes.
 `personalizacoes.traducao` (`janelas`: expressão do nome; `textos`: original → português) troca só `<Text String>`
-inteiro, hoje nas janelas de skills e de ações. `personalizacoes.traducao_janelas` faz o mesmo para uma janela, inclusive nas
-dicas (Criador de Builds: "Genie" → "Daimon"); o que o executável escreve com a janela aberta não muda.
+inteiro, hoje nas janelas de skills e de ações. As demais traduções ficam no registro
+(seção 2.4); o que o executável escreve com a janela aberta não muda.
 
 ### 2.2 Revisão de títulos e botões após trocar a arte
 
@@ -124,6 +128,49 @@ centraliza pela moldura visível da janela, grava a altura 62 e põe o título s
 (`MARGEM_CABECALHO`), longe dos botões fechar e ajuda. A lista guarda, por janela, o rótulo do título, o texto de origem e
 o português. Se o servidor mudar o texto, vale o dele. Se faltar a janela, a faixa conhecida ou o título, a montagem para
 com o nome da janela. Alguns títulos o jogo preenche ao abrir a janela; esses não dependem do pacote.
+
+### 2.4 Traduções das janelas: registro, inventário e mudança no servidor
+
+`conteudo/traducoes/janelas.json` tem todo texto de janela que o tema mostra diferente do servidor: janela, controle,
+texto do servidor (antes), texto do tema (depois) e a origem. Os de `origem: registro` são aplicados dali, no fim da
+montagem (`codigo/tema/janelas/traducoes.py`); os de `receita` e `desenho` são aplicados onde sempre foram e só ficam
+registrados. `ajuste` muda a posição ou a largura do controle quando o texto em português precisa de espaço.
+
+Toda montagem completa refaz o inventário: a página `saida/traducoes/inventario/index.html` (prévia de antes e depois) e o
+`docs/TRADUCOES.md`. Ela também confere se alguma tradução do registro sai da janela ou do botão, passa da altura ou encosta
+no vizinho. O `publicar` para com o inventário desatualizado, com decisão em aberto ou com texto fora do registro.
+
+A página separa por tipo: botão, dica, título, texto, mensagem, imagem e lista. `imagens` no registro tem os textos que ficam
+dentro de arquivos do `surfaces.pck` (canais do chat, avisos de combate, letras do minimapa, mapas) e a lista de nomes do
+leilão. O que está escrito neles é lido à mão; o programa percebe quando o arquivo do servidor muda, não o que ele diz.
+Imagem nova traduzida no tema precisa entrar nessa lista à mão.
+
+**Servidor em português.** Onde o servidor já tem um texto em português diferente do nosso, a página mostra "servidor já em
+português" e deixa escolher. Se ele traduzir um texto depois, a conferência avisa com "o servidor traduziu este texto". O idioma
+é um palpite por palavras: só destaca, nunca decide, e todo texto mudado aparece mesmo sem ser reconhecido. Se o servidor adotar
+exatamente o nosso texto, não há o que decidir. Escolhido "manter", o aviso só volta quando o servidor mudar de novo.
+
+**Regra (27/12/2026):** texto oficial em português vale sobre o do tema, desde que caiba na janela. O que não cabe fica com o
+nosso e a `observacao` diz por quê. `ajuste` também vale para o oficial, e `outros` nele move os controles vizinhos.
+
+**Textos em imagens.** A entrada de `imagens` com `escrita` é desenhada na montagem (`codigo/tema/janelas/textos_imagem.py`).
+A lista do leilão (`auctionid.txt`) é a do servidor, inteira, com os nomes em português que o tema já tinha.
+
+**Relatório de fim de change:** `traducoes relatorio --desde v1.3.0 [--arquivo X.md]` compara a versão publicada com a montagem e
+grava `saida/traducoes/relatorio/index.html`. O relatório e o inventário marcam o que pode quebrar o layout: "alto" já não cabe
+na medida; "atenção" cabe justo e passa se a letra do jogo for até 15% mais larga.
+
+Quando o servidor mudar as janelas:
+1. Atualize a pasta original do jogo (sem o tema instalado nela; se tiver, a conferência para e avisa).
+2. Rode `python -m codigo.tema.tema_yakuza traducoes conferir --origem PASTA` (o `verificar-servidor` mostra o mesmo).
+   Código 0: nada a decidir; 10: há textos que mudaram ou sumiram; 1: outro problema.
+3. Abra `saida/traducoes/decidir/index.html`, escolha manter, usar o do servidor ou escrever outro, e copie as respostas.
+4. `traducoes decidir --arquivo respostas.txt` (ou `traducoes decidir JANELA CONTROLE TIPO manter|servidor|retirar|"texto: ..."`)
+   e monte de novo. O texto anterior fica no `historico`, e a pergunta só volta se o servidor mudar outra vez.
+
+Tradução nova: acrescente a linha no registro com `origem: registro` e monte. Mudou um texto na receita ou no desenho: monte e
+rode `traducoes registrar`. `traducoes inventario` refaz só a página e o documento. O aviso não é automático: depende de rodar
+a conferência ou a montagem.
 
 ## 3. Comandos
 
@@ -1376,6 +1423,9 @@ O relatório em `saida\tema\verificacao.json` lista todos os motivos. Prevalece 
 `versao.json` → `servidor.resumo` o SHA-256 de cada entrada do `interfaces.pck` e dos efeitos do grupo `servidor`;
 versões sem esse resumo (até a v1.2.0) usam o servidor da primeira verificação como referência
 (`saida\tema\verificacao_referencia.json`). Testes em `testar_verificador.py`.
+
+Com o `interfaces.pck` mudado, o relatório também mostra os textos traduzidos que mudaram ou sumiram: antigo, novo e tradução.
+Como decidir: seção 2.4.
 
 `atualizar_versao.bat` (raiz) roda o verificador e, só no veredito 20: empacota com a origem Default, publica a
 próxima versão localmente (com o `extras\tema.py`, se a pasta `extras\` existir), monta o instalador, gera a extensão
