@@ -1,18 +1,18 @@
 {
-  "versao": "v1.3.0",
+  "versao": "v1.3.1",
   "downloads": {
     "surfaces.pck": [
       {
         "servico": "GitHub",
-        "url": "https://github.com/interface-yakuza/interface-yakuza/releases/download/v1.3.0/surfaces.pck",
-        "sha256": "8156a1b2507a3a03c1354b286cc16065a3b8b03a0b977a0a9aa70a127d1ae32f"
+        "url": "https://github.com/interface-yakuza/interface-yakuza/releases/download/v1.3.1/surfaces.pck",
+        "sha256": "2d3a5de2dad22993e4b542d247e41ea017762fc7c68c4a1b27a5e866da148f92"
       }
     ],
     "interfaces.pck": [
       {
         "servico": "GitHub",
-        "url": "https://github.com/interface-yakuza/interface-yakuza/releases/download/v1.3.0/interfaces.pck",
-        "sha256": "a75e97a33754416874dc0676f945aa0b240ddfc5fc5149abd6a33ab9b1ab55ac"
+        "url": "https://github.com/interface-yakuza/interface-yakuza/releases/download/v1.3.1/interfaces.pck",
+        "sha256": "8d7c4ed9cf059b4234fb340ff3f151f35001ed517ad2fb3da5f7d28efa1d835d"
       }
     ],
     "gfx.pck": [
@@ -31,11 +31,13 @@
     ]
   },
   "instalador": {
-    "versao": "v1.3.0",
+    "versao": "v1.3.1",
     "novidades": [
-      "Cabeçalho vermelho e título em português em mais 46 janelas, como Negociar GOLD",
-      "Remontar grupo responde ao clique direto, e o aviso de carta volta a aparecer nos minimapas original e compacto",
-      "Quadro do personagem: porcentagem de experiência ao lado do nível e a espada de PvP ativo ao lado da engrenagem"
+      "Mais janelas em português: Personagem, Amigos, Troca, Mascotes, Aparência e outras, com o texto oficial quando existe",
+      "Equipe e Clã: botões realinhados, inclusive Mapa de treino e Desafiar clã",
+      "Configurador: \"Atualizar agora\" e \"Reparar agora\" dentro do próprio aviso; Reparar e Desfazer tudo no rodapé",
+      "Reparar também encontra e refaz arquivos da interface danificados, não só os trocados pelo launcher",
+      "Desfazer tudo também devolve a resolução trocada pelo Configurador e explica até onde volta"
     ],
     "recursos": {
       "porque": {
@@ -321,8 +323,8 @@
     "links": [
       {
         "servico": "GitHub",
-        "url": "https://github.com/interface-yakuza/interface-yakuza/releases/download/v1.3.0/Instalador-Yakuza-v1.3.0.exe",
-        "sha256": "764af8ed08a692c56d7e4ef18929f19c66e6e3d05b4c93d8ccaf01657a0531d4"
+        "url": "https://github.com/interface-yakuza/interface-yakuza/releases/download/v1.3.1/Instalador-Yakuza-v1.3.1.exe",
+        "sha256": "cb1d3f400c0e4ea9ce0b41d013be9d98ad2b4223aa9eaa04cdaeaa3e9297c5b3"
       }
     ],
     "skins_grupos": {
@@ -404,6 +406,10 @@
     }
   ],
   "changelog": [
+    {
+      "versao": "v1.3.1",
+      "texto": "Mais janelas em português: Personagem, Amigos, Troca, Mascotes, Aparência e outras, com o texto oficial quando existe. Equipe e Clã: botões realinhados, inclusive Mapa de treino e Desafiar clã. Configurador: \"Atualizar agora\" e \"Reparar agora\" dentro do próprio aviso; Reparar e Desfazer tudo no rodapé. Reparar também encontra e refaz arquivos da interface danificados, não só os trocados pelo launcher. Desfazer tudo também devolve a resolução trocada pelo Configurador e explica até onde volta. Nos arquivos avulsos mudaram o interfaces.pck e o surfaces.pck."
+    },
     {
       "versao": "v1.3.0",
       "texto": "Cabeçalho vermelho e título em português em mais 46 janelas, como Negociar GOLD. Remontar grupo responde ao clique direto, e o aviso de carta volta a aparecer nos minimapas original e compacto. No quadro do personagem, a porcentagem de experiência fica ao lado do nível e a espada de PvP ativo, ao lado da engrenagem. Nos arquivos avulsos mudaram o interfaces.pck e o surfaces.pck."
