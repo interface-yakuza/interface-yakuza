@@ -58,5 +58,8 @@ def ligar(dados):
     return definir(dados, {c: "true" for c, v in ler(dados).items() if (v or "").lower() != "true"})
 
 
+CONTINUAM = ("As proteções do launcher já estavam ligadas antes da instalação e continuam ligadas. Para voltar ao original do "
+             "servidor, abra o config.ini na pasta do launcher, mude para false as linhas " + " e ".join(CHAVES)
+             + " e atualize o jogo pelo launcher.")
 INSTRUCAO = ("O config.ini do launcher não foi encontrado. Abra o config.ini na pasta do launcher e deixe estas linhas: "
              + " e ".join(f"{c}=true" for c in CHAVES) + ".")

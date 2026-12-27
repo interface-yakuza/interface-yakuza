@@ -534,7 +534,7 @@ namespace ConfiguradorYakuza
             txtResumoYokebones = (TextBlock)((StackPanel)y.Children[1]).Children[0];
             PnlOpcoesAtuais.Children.Add(y);
             BtnReparar.Content = outra ? "Atualizar" : "Reparar";
-            BtnReparar.ToolTip = outra ? "Leva a versão deste programa ao jogo, com as suas opções." : "Reaplica o que o launcher trocou, com as suas opções.";
+            BtnReparar.ToolTip = outra ? "Leva a versão deste programa ao jogo, com as suas opções." : "Confere os arquivos da interface e refaz os trocados ou danificados, com as suas opções.";
             CarregarOpcoes(o);
             Mostrar(PagPainel);
             if (AbaResumo.IsChecked == true) _ = MostrarAba(false); else AbaResumo.IsChecked = true;
@@ -668,12 +668,17 @@ namespace ConfiguradorYakuza
             if (!string.IsNullOrEmpty(situacao.Texto("tela_do_jogo")) || situacao.Verdadeiro("tela_mudou"))
                 o["tela"] = situacao.Texto("tela_do_jogo");
             bool outra = Desatualizado();
-            await Executar(outra ? "Atualizando" : "Reparando", "aplicar", Motor.Json(o), outra ? "Interface atualizada" : "Interface reparada");
+            await Executar(outra ? "Atualizando" : "Reparando", outra ? "aplicar" : "reparar", Motor.Json(o), outra ? "Interface atualizada" : "Interface reparada");
         }
+
+        const string TextoDesfazer = "Desfazer tudo o que o Configurador mudou neste jogo?\n\n"
+            + "Os arquivos e a resolução voltam ao que eram antes da instalação pelo Configurador. Modificações instaladas antes "
+            + "disso continuam no jogo, e as aparências do Yokebones também.\n\n"
+            + "Para voltar ao original do servidor, atualize o jogo pelo launcher depois de desfazer.";
 
         async void BtnDesfazer_Click(object sender, RoutedEventArgs e)
         {
-            if (MessageBox.Show(this, "Devolver os arquivos do jogo ao que eram antes da instalação?", Title, MessageBoxButton.YesNo,
+            if (MessageBox.Show(this, TextoDesfazer, Title, MessageBoxButton.YesNo,
                                 MessageBoxImage.Question, MessageBoxResult.No) != MessageBoxResult.Yes) return;
             await Executar("Desfazendo", "desfazer", null, "Jogo devolvido ao que era antes");
         }

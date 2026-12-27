@@ -4,9 +4,11 @@
     python testar_opcoes.py --reais    também com cópias dos arquivos reais do servidor (cerca de 2,3 GB)
 """
 import hashlib
+import json
 import os
 import shutil
 import struct
+import subprocess
 import sys
 import tempfile
 
@@ -20,6 +22,8 @@ import gerar_conteudo as G  # noqa: E402
 import launcher as L  # noqa: E402
 import montar as MT  # noqa: E402
 import nucleo as N  # noqa: E402
+import projeto as PJ  # noqa: E402
+import resolucao as RS  # noqa: E402
 
 falhas = []
 BESTAS = [14891, 14887, 14892]
@@ -587,11 +591,183 @@ def t_reais():
         shutil.rmtree(raiz, ignore_errors=True)
 
 
+def t_reparar_e_desfazer(c):
+    print("Reparar confere o conteúdo; Desfazer tudo volta ao que era antes do Configurador")
+    op = {"minimapa": "grande", "trees": True, "aneis": 2, "bestas": BESTAS, "grupo": "katanas"}
+    pacotes = ("surfaces.pck", "interfaces.pck", "gfx.pck", "trees.pck", "shaders.pck")
+    solto = "gfx\\textures\\yakuza_alcance\\fino.tga"
+
+    def estragar(j, pacote, nome):
+        with open(os.path.join(j, pacote), "r+b") as f:
+            t = C.Tabela(f)
+            pos = t.campos(t.entradas[t.indice[nome]])[0] + 20
+            f.seek(pos)
+            b = f.read(8)
+            f.seek(pos)
+            f.write(bytes(255 - x for x in b))
+
+    def cauda(j, pacote, n):
+        """n > 0: sobra no fim; n < 0: falta no fim."""
+        p = os.path.join(j, pacote)
+        with open(p, "r+b") as f:
+            f.seek(0, 2)
+            f.write(b"\1" * n) if n > 0 else f.truncate(f.tell() + n)
+
+    def sem_marca(j):
+        est = c.motor(j).est
+        d = est.ler()
+        for r in d["pacotes"].values():
+            if r["tipo"] == "camadas":
+                r["original"].pop("marca", None)
+        E.gravar_json(est.arq, d)
+
+    def registro_antigo_e_sobra(j):
+        sem_marca(j)
+        cauda(j, "interfaces.pck", 4)
+
+    def alterar_solto(j):
+        with open(os.path.join(j, solto), "ab") as f:
+            f.write(b"x")
+    casos = [
+        ("dado trocado no meio do surfaces.pck", lambda j: estragar(j, "surfaces.pck", "surfaces\\pasta\\arq005.dat"), ["surfaces.pck"]),
+        ("dado trocado no shaders.pck", lambda j: estragar(j, "shaders.pck", sorted(entradas_da_camada(c, j, "shaders.pck"))[0]), ["shaders.pck"]),
+        ("sobra no fim do interfaces.pck", lambda j: cauda(j, "interfaces.pck", 4), ["interfaces.pck"]),
+        ("falta no fim do trees.pck", lambda j: cauda(j, "trees.pck", -50), ["trees.pck"]),
+        ("sobra no fim, registro da v1.3.0", registro_antigo_e_sobra, ["interfaces.pck"]),
+        ("arquivo dos anéis alterado", alterar_solto, [solto]),
+        ("arquivo dos anéis apagado", lambda j: os.remove(os.path.join(j, solto)), [solto])]
+    for nome, dano, alt in casos:
+        j = c.jogo()
+        f0 = foto(j)
+        c.motor(j).aplicar(op)
+        bom = conteudos(foto(j))
+        dano(j)
+        r = c.motor(j).aplicar(reparar=True)
+        ok(r["alterados"] == alt and conteudos(foto(j)) == bom, f"{nome}: Reparar refaz só ele")
+        r = c.motor(j).desfazer()
+        ok(foto(j) == f0 and not r["nao_alterados"], f"{nome}: depois, Desfazer volta byte a byte")
+        if alt[0].endswith(".pck"):
+            c.motor(j).aplicar(op)
+            dano(j)
+            c.motor(j).desfazer()
+            ok(foto(j) == f0, f"{nome}: Desfazer direto, sem reparar, também volta")
+    j = c.jogo()
+    c.motor(j).aplicar(op)
+    f1 = foto(j)
+    ok(c.motor(j).aplicar(reparar=True)["alterados"] == [] and foto(j) == f1, "nada danificado: Reparar não regrava nada")
+    # arquivo dos anéis que já existia antes: é ele que volta, não o alterado depois
+    j = c.jogo()
+    os.makedirs(os.path.dirname(os.path.join(j, solto)))
+    with open(os.path.join(j, solto), "wb") as f:
+        f.write(b"de antes")
+    f0 = conteudos(foto(j))
+    c.motor(j).aplicar(op)
+    alterar_solto(j)
+    c.motor(j).aplicar(reparar=True)
+    c.motor(j).desfazer()
+    ok(conteudos(foto(j)) == f0, "arquivo dos anéis que já existia volta ao de antes do Configurador")
+    # pacote que abre, mas é outro (o launcher atualizou): a parte dele fica
+    j = c.jogo()
+    c.motor(j).aplicar(op)
+    C.acrescentar(os.path.join(j, "trees.pck"), CT.camada_de_arquivos("srv", {"trees\\do_servidor.dat": b"novo" * 50}).itens)
+    c.motor(j).aplicar(reparar=True)
+    c.motor(j).desfazer()
+    ok("trees\\do_servidor.dat" in TM.entradas(os.path.join(j, "trees.pck")), "pacote atualizado pelo launcher: a atualização não é descartada")
+    ok(all(TM.pck.Pck(os.path.join(j, n)).close() is None for n in pacotes), "todos os pacotes abrem no fim")
+
+
+def entradas_da_camada(c, j, pacote):
+    """Nomes que a instalação trocou ou acrescentou no pacote."""
+    a, b = TM.entradas(os.path.join(c.srv, pacote)), TM.entradas(os.path.join(j, pacote))
+    return [n for n in b if a.get(n) != b[n]]
+
+
+def t_desfazer_resolucao(c):
+    print("Desfazer tudo devolve a resolução trocada pelo Configurador")
+    ini0 = b"[Video]\r\nRenderWid = 1920\r\nRenderHei = 1080\r\nFullScreen = 0\r\nScaleUI = 0\r\n[Audio]\r\nSoundVol = 3\r\n"
+
+    def cena(protegido=False):
+        j = c.jogo(config=TM.CONFIG + b"NO_UPDATE_INTERFACES_PCK_PW126=true\r\nNO_UPDATE_SURFACES_PCK_PW126=true\r\n") if protegido else c.jogo()
+        os.makedirs(os.path.join(j, "userdata"))
+        with open(RS.caminho(j), "wb") as f:
+            f.write(ini0)
+        f0 = conteudos(foto(j))
+        c.motor(j).aplicar({"minimapa": "grande"})
+        return j, f0
+
+    def trocar(j, l, a, cheia=False, escala=None):
+        antes = RS.valores(j)
+        RS.gravar(j, l, a, cheia, lista=[], escala=escala)
+        RS.anotar(c.motor(j).est, antes, RS.valores(j))
+    j, f0 = cena()
+    trocar(j, 1280, 720, True, True)
+    trocar(j, 1600, 900)
+    c.motor(j).aplicar({"minimapa": "compacto"})
+    r = c.motor(j).desfazer()
+    ok(conteudos(foto(j)) == f0 and not r["avisos"], "duas trocas: volta à de antes da primeira, sem deixar a cópia .yakuza")
+    ok(not os.listdir(c.motor(j).est.originais), "nem o registro")
+    j, f0 = cena()
+    trocar(j, 1280, 720)
+    with open(RS.caminho(j), "wb") as f:
+        f.write(ini0.replace(b"1920", b"2560").replace(b"SoundVol = 3", b"SoundVol = 9"))
+    antes = ler(j, "userdata\\SystemSettings.ini")
+    r = c.motor(j).desfazer()
+    ok(ler(j, "userdata\\SystemSettings.ini") == antes and RS.MUDOU_DEPOIS in r["avisos"], "mudada depois no jogo: fica a do jogador, com aviso")
+    j, f0 = cena()
+    trocar(j, 1280, 720)
+    with open(RS.caminho(j), "ab") as f:
+        f.write(b"Extra = 1\r\n")
+    c.motor(j).desfazer()
+    ok(ler(j, "userdata\\SystemSettings.ini") == ini0 + b"Extra = 1\r\n", "o resto do arquivo fica como o jogo deixou")
+    j, f0 = cena()
+    trocar(j, 1280, 720)
+    os.remove(RS.caminho(j))
+    r = c.motor(j).desfazer()
+    ok(r["ok"] and any("resolução" in a for a in r["avisos"]) and not c.motor(j).est.ler(), "sem o arquivo do jogo: desfaz o resto e avisa")
+    j, f0 = cena()
+    trocar(j, 1280, 720)
+    trocar(j, 1920, 1080)
+    ok(not RS.tem_registro(c.motor(j).est), "voltou ao que era: nada a desfazer")
+    # interrompido depois de gravar a resolução: tudo volta, e a repetição termina
+    j, f0 = cena()
+    trocar(j, 1280, 720)
+    meio = foto(j)
+
+    def para(p):
+        if p == "antes:confirmar":
+            raise N.Interrupcao()
+    try:
+        c.motor(j, gancho=para).desfazer()
+    except N.Interrupcao:
+        pass
+    m = c.motor(j)
+    ok(m.recuperar() == "revertida" and foto(j) == meio and RS.tem_registro(m.est), "interrompido: volta ao estado de antes de desfazer")
+    m.desfazer()
+    ok(conteudos(foto(j)) == f0, "e desfazer de novo termina")
+    j, f0 = cena(protegido=True)
+    r = c.motor(j).desfazer()
+    ok(L.CONTINUAM in r["avisos"] and conteudos(foto(j)) == f0, "proteções ligadas antes: continuam, com a explicação")
+    # pela linha de comando, como o Configurador faz
+    j, f0 = cena()
+    est = os.path.join(c.raiz, "estado")
+
+    def cli(*a):
+        r = subprocess.run([sys.executable, os.path.join(PJ.MOTOR, "motor.py"), *a, "--jogo", j, "--conteudo", c.ct["v1"].pasta,
+                            "--estado", est], capture_output=True)
+        return json.loads(r.stdout.decode("utf-8").splitlines()[-1])
+    ok(cli("gravar-resolucao", "--largura", "1280", "--altura", "720", "--tela-cheia", "0")["ok"] and RS.tem_registro(c.motor(j).est),
+       "gravar-resolucao anota o que havia")
+    r = cli("reparar", "--opcoes", '{"minimapa": "original"}')
+    ok(r["ok"] and r["opcoes"]["minimapa"] == "original", "reparar aceita as opções da tela")
+    ok(cli("desfazer")["ok"] and conteudos(foto(j)) == f0, "desfazer pela linha de comando devolve arquivos e resolução")
+
+
 def main():
     raiz = tempfile.mkdtemp(prefix="yakuza_opcoes_")
     try:
         c = Cena(raiz)
-        for t in (t_opcoes, t_visual, t_ordens, t_servidor, t_launcher, t_pre, t_interrupcao, t_montagem):
+        for t in (t_opcoes, t_visual, t_ordens, t_servidor, t_launcher, t_pre, t_interrupcao, t_reparar_e_desfazer,
+                  t_desfazer_resolucao, t_montagem):
             t(c)
     finally:
         shutil.rmtree(raiz, ignore_errors=True)

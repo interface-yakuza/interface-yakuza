@@ -4,7 +4,7 @@ O arquivo é ASCII, CRLF, "chave = valor" (decisão de projeto). Só mudam os va
 RenderWid, RenderHei e FullScreen dentro de [Video], e ScaleUI (a caixa "Tamanho" do jogo: escala a interface inteira
 pela resolução, min(largura/1024, altura/768) entre 0,78 e 1,5) quando pedido; o resto fica byte a byte. Antes de
 gravar, o arquivo atual vai para SystemSettings.ini.yakuza (o .backup do jogo não é tocado); "voltar" devolve essas
-chaves aos valores dele.
+chaves aos valores dele. Os valores de antes da primeira troca ficam no estado do programa (REGISTRO), para o Desfazer tudo.
 Em janela o jogo guarda o tamanho da área útil da janela, não um modo de vídeo.
 """
 import ctypes
@@ -18,6 +18,8 @@ import radar as R
 
 CHAVES = ("RenderWid", "RenderHei", "FullScreen")
 ESCALA = "ScaleUI"
+REGISTRO = "resolucao.json"  # na pasta originais do estado: {"antes": valores, "gravado": valores}
+MUDOU_DEPOIS = "A resolução foi mudada no jogo depois da última troca pelo Configurador; ela não foi alterada."
 LIMITES = {"largura": (640, 7680), "altura": (480, 4320)}
 COMUNS = ((1280, 720), (1366, 768), (1600, 900), (1920, 1080), (2560, 1080), (2560, 1440), (3440, 1440), (3840, 2160))
 BARRA_TITULO = 32  # barra de título: no monitor de 1032 px úteis o jogo gravou 1000
@@ -64,6 +66,11 @@ def ler_valores(dados):
     v = {k: int(txt[a:b] or 0) for k, (a, b) in pos.items()}
     return {"largura": v["RenderWid"], "altura": v["RenderHei"], "tela_cheia": bool(v["FullScreen"]),
             "escala_ligada": bool(v[ESCALA]) if ESCALA in v else None}
+
+
+def valores(jogo):
+    """ler_valores() do arquivo do jogo; None se ele não existir."""
+    return ler_valores(_ler_bytes(jogo)) if os.path.isfile(caminho(jogo)) else None
 
 
 def fator(largura, altura):
@@ -141,6 +148,40 @@ def voltar(jogo, lista=None):
     r = gravar(jogo, v["largura"], v["altura"], v["tela_cheia"], lista, guardar=False, escala=v["escala_ligada"])
     os.remove(backup(jogo))
     return dict(r, pode_voltar=False)
+
+
+def _arq_registro(est):
+    return os.path.join(est.originais, REGISTRO)
+
+
+def tem_registro(est):
+    return os.path.isfile(_arq_registro(est))
+
+
+def anotar(est, antes, gravado):
+    """Depois de uma troca pelo Configurador: guarda os valores de antes da primeira e os últimos gravados.
+
+    Se o jogador mudou a resolução no jogo entre as duas trocas, "antes" passa a ser a escolha dele."""
+    p = _arq_registro(est)
+    if tem_registro(est):
+        r = E.ler_json(p)
+        if r["gravado"] == antes:
+            antes = r["antes"]
+    if antes == gravado:  # voltou ao que era: nada a desfazer
+        if tem_registro(est):
+            os.remove(p)
+        return
+    os.makedirs(est.originais, exist_ok=True)
+    E.gravar_json(p, {"antes": antes, "gravado": gravado})
+
+
+def ao_desfazer(est, jogo):
+    """Bytes do SystemSettings.ini com os valores de antes, ou None se a resolução já não é a que o Configurador gravou."""
+    r, dados = E.ler_json(_arq_registro(est)), _ler_bytes(jogo)
+    if ler_valores(dados) != r["gravado"]:
+        return None
+    v = r["antes"]
+    return trocar(dados, v["largura"], v["altura"], v["tela_cheia"], v["escala_ligada"])
 
 
 def _monitor(modos, tela, area, principal, numero):

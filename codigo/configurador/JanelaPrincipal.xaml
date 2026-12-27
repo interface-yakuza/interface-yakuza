@@ -178,7 +178,7 @@
               <Button x:Name="BtnOutraPasta" Content="Outra pasta do jogo" Style="{StaticResource Secundario}" Margin="0,0,10,8" Click="BtnOutraPasta_Click"/>
               <Button x:Name="BtnReparar" Content="Reparar" Style="{StaticResource Secundario}" Margin="0,0,10,8" Click="BtnReparar_Click"/>
               <Button x:Name="BtnDesfazer" Content="Desfazer tudo" Style="{StaticResource Secundario}" Margin="0,0,10,8" Click="BtnDesfazer_Click"
-                      ToolTip="Devolve os arquivos do jogo ao que eram antes da instalação."/>
+                      ToolTip="Volta aos arquivos de antes da instalação pelo Configurador. Não desfaz modificações instaladas antes."/>
             </WrapPanel>
           </DockPanel>
           <DockPanel x:Name="PnlRodapeInst" Visibility="Collapsed" Margin="0,14,0,0">

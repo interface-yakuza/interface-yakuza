@@ -3,6 +3,7 @@
     python motor.py --jogo PASTA [--conteudo PASTA] [--estado PASTA] COMANDO [--opcoes JSON] [--aceitar]
 
 Comandos: info, situacao, conferir, aplicar, reparar, desfazer, recuperar
+          (reparar = aplicar, conferindo também o conteúdo do que foi gravado nos pacotes)
 Aparências: aparencias; ler-aparencia --arquivo ARQ; exportar-aparencia --pasta 31 --nome N --destino ARQ;
             importar-aparencia --arquivo ARQ [--pasta 31] [--nome N] [--substituir] [--aceitar];
             excluir-aparencia --pasta 31 --nome N
@@ -30,6 +31,7 @@ import aparencias as AP  # noqa: E402
 import atualizacao as AT  # noqa: E402
 import conteudo as CT  # noqa: E402
 import dados_jogo as D  # noqa: E402
+import estado as E  # noqa: E402
 import extensoes as X  # noqa: E402
 import nucleo as N  # noqa: E402
 import resolucao as RS  # noqa: E402
@@ -144,6 +146,7 @@ def main(argv=None):
             if a.comando == "resolucao":
                 r = dict(RS.ler(a.jogo), modos=RS.modos_do_monitor())
             else:
+                antes = RS.valores(a.jogo)
                 if a.comando == "gravar-resolucao":
                     if None in (a.largura, a.altura, a.tela_cheia):
                         raise ErroMotor("resolucao_invalida", "Informe a largura, a altura e o modo.")
@@ -151,6 +154,8 @@ def main(argv=None):
                                   escala=None if a.escala is None else bool(a.escala))
                 else:
                     r = RS.voltar(a.jogo)
+                if r["mudou"]:
+                    RS.anotar(E.Estado(a.jogo, a.estado), antes, RS.valores(a.jogo))
                 st = N.Motor(a.jogo, None, a.estado).situacao()
                 r["refazer_radar"] = bool(st.get("tela_mudou"))
                 r["tela_do_jogo"] = st.get("tela_do_jogo")
@@ -211,7 +216,7 @@ def main(argv=None):
             elif a.comando == "aplicar":
                 r = m.aplicar(opc, a.aceitar)
             elif a.comando == "reparar":
-                r = m.aplicar(None, a.aceitar)
+                r = m.aplicar(opc, a.aceitar, reparar=True)
             elif a.comando == "desfazer":
                 r = m.desfazer()
             else:

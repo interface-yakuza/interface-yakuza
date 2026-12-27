@@ -126,7 +126,7 @@ begin
     R := IDYES
   else
     R := MsgBox('Devolver os arquivos do jogo ao que eram antes da instalação?' + #13#10#13#10
-                + 'Sim: desfaz a interface e remove o programa.' + #13#10
+                + 'Sim: desfaz o que o Configurador mudou e remove o programa. Modificações instaladas antes continuam no jogo.' + #13#10
                 + 'Não: remove só o programa; a interface continua no jogo.', mbConfirmation, MB_YESNOCANCEL);
   if R = IDCANCEL then
   begin

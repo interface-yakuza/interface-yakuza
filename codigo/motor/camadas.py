@@ -105,13 +105,18 @@ def ler_entrada(f, tabela, nome):
     return d
 
 
-def impressao(path, pos_tabela):
-    """sha256 do cabeçalho + tabela e rodapé. Identifica o estado do pacote sem ler os dados."""
+def impressao(path, pos_tabela, fim=None):
+    """sha256 do cabeçalho + tabela e rodapé. Identifica o estado do pacote sem ler os dados.
+
+    fim: calcula como se o arquivo terminasse ali (para reconhecer um pacote com sobra no fim)."""
     with open(path, "rb") as f:
-        h = hashlib.sha256(f.read(12))
+        cab = f.read(12)
+        if fim is not None:
+            cab = cab[:4] + struct.pack("<I", fim) + cab[8:]
+        h = hashlib.sha256(cab)
         f.seek(pos_tabela)
         while True:
-            b = f.read(1 << 20)
+            b = f.read(1 << 20 if fim is None else max(0, min(1 << 20, fim - f.tell())))
             if not b:
                 return h.hexdigest()
             h.update(b)

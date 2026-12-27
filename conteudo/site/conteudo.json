@@ -253,7 +253,7 @@
         {
           "id": "resumo",
           "titulo": "Mudar, reparar e desfazer",
-          "texto": "Tudo o que está instalado, num lugar só. Troque as opções, use <strong>Reparar</strong> quando o launcher trocar um arquivo e <strong>Desfazer</strong> para voltar o jogo ao que era antes.",
+          "texto": "Tudo o que está instalado, num lugar só. Troque as opções, use <strong>Reparar</strong> quando o launcher trocar um arquivo e <strong>Desfazer tudo</strong> para voltar aos arquivos de antes da instalação pelo Configurador.",
           "comparar": [
             {
               "rotulo": "Proteção no launcher",
@@ -311,7 +311,11 @@
       },
       {
         "pergunta": "Posso usar o instalador por cima dos arquivos avulsos?",
-        "resposta": "Pode. Ele reconhece a interface instalada com os arquivos avulsos. Ao desfazer, o jogo volta a ela; para o original do servidor, use o reparo do launcher."
+        "resposta": "Pode. Ele reconhece a interface instalada com os arquivos avulsos. O <strong>Desfazer tudo</strong> volta a ela, não ao original do servidor."
+      },
+      {
+        "pergunta": "O Desfazer tudo volta ao jogo original do servidor?",
+        "resposta": "Ele volta aos arquivos de antes da instalação pelo Configurador e não desfaz modificações instaladas antes. Para voltar ao original do servidor, use <strong>Desfazer tudo</strong>, feche o Configurador, deixe em <code>false</code> as linhas <code>NO_UPDATE_INTERFACES_PCK_PW126</code> e <code>NO_UPDATE_SURFACES_PCK_PW126</code> do <code>config.ini</code>, se existirem, e atualize o jogo pelo launcher."
       }
     ],
     "links": [
@@ -368,11 +372,11 @@
     },
     {
       "pergunta": "Como volto para a interface original?",
-      "resposta": "Feche o jogo e o launcher. Pelo instalador, use <strong>Desfazer</strong> no Configurador. Com os arquivos avulsos, copie de volta os arquivos do backup e troque as linhas de proteção do <code>config.ini</code> para <code>false</code>."
+      "resposta": "Feche o jogo e o launcher. Pelo instalador, use <strong>Desfazer tudo</strong> no Configurador: ele volta aos arquivos de antes da instalação. Com os arquivos avulsos, copie de volta os arquivos do backup e troque as linhas de proteção do <code>config.ini</code> para <code>false</code>."
     },
     {
       "pergunta": "O jogo atualizou e as janelas ficaram estranhas. E agora?",
-      "resposta": "Os arquivos foram feitos para os do servidor na data de sincronização informada na seção de download. Volte para os arquivos originais (ou use <strong>Desfazer</strong> no Configurador), atualize pelo launcher e espere uma versão nova da interface."
+      "resposta": "Os arquivos foram feitos para os do servidor na data de sincronização informada na seção de download. Volte para os arquivos originais (ou use <strong>Desfazer tudo</strong> no Configurador), atualize pelo launcher e espere uma versão nova da interface."
     },
     {
       "pergunta": "O download parou no meio. O que faço?",

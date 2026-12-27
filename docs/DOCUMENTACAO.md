@@ -1024,7 +1024,18 @@ Para montar: Inno Setup 6, .NET SDK 10 e o Python embutido em `ferramentas\` (ve
   registro fixo `conteudo\receitas\interfaces_conhecidas.json` (versões cujos pacotes já saíram do disco, desde a `v0.1.0`) somado às
   pastas da `distribuicao`; na mesma assinatura, o registro vence. Antes de tirar versões do disco, rode
   `gerar_conteudo.atualizar_registro_interfaces("distribuicao")` e não apague entradas do registro.
-- **Launcher (`launcher.py`):** liga as duas proteções do `config.ini` e devolve os valores ao desfazer.
+- **Launcher (`launcher.py`):** liga as duas proteções do `config.ini` e devolve os valores ao desfazer. Se já estavam ligadas
+  antes, continuam ligadas, e o resultado do Desfazer explica como desligá-las para o launcher repor os originais.
+- **Desfazer tudo:** volta ao que havia antes da instalação pelo Configurador (pacotes, arquivos soltos, `elements.data`,
+  `config.ini` e resolução), **não ao original do servidor**: modificação instalada antes, inclusive os avulsos da própria
+  interface, continua (decisão do usuário, 27/12/2026). Avulso copiado por cima **depois** da instalação passa a ser o "antes",
+  porque o arquivo anterior já não existe. As aparências do Yokebones são do jogador e ficam.
+- **Reparar:** o comando `reparar` é o `aplicar` que também confere o conteúdo (SHA-1) de cada entrada gravada por nós; se algo
+  não bate, descarta as camadas do pacote e grava de novo. `situacao` continua conferindo só tamanho e tabela, para a tela abrir
+  rápido. Um pacote que não abre mais (sobra ou falta no fim) é recuperado quando a `marca` do original confere (guardada desde a
+  v1.3.1; em registro anterior, só o caso de sobra). Pacote que abre e não é o nosso foi trocado pelo launcher: a parte dele
+  nunca é descartada. Dano na parte do servidor não é visto: só o launcher tem esses arquivos. Nos arquivos soltos de
+  `yakuza_alcance`, o "antes" é sempre o do registro, mesmo que alguém os altere.
 
 ### 14.3 Minimapa
 
@@ -1150,6 +1161,9 @@ classe vem só da pasta: 1º dígito 0 Guerreiro, 1 Mago, 2 Espiritualista, 3 Fe
 `RenderHei`, `FullScreen` e, se pedido, `ScaleUI` dentro de `[Video]`; o resto fica byte a byte (outros clientes acrescentam
 seções). A chave que falta nunca é criada. O anterior vai para `SystemSettings.ini.yakuza` (o `.backup` do jogo não é tocado);
 "voltar" devolve essas chaves e apaga a cópia.
+- Desfazer tudo: os valores de antes da **primeira** troca e os últimos gravados ficam em `originais\resolucao.json`, no estado do
+  programa (a cópia `.yakuza` é só a da última troca). Eles voltam se a resolução ainda for a que o Configurador gravou; se o
+  jogador a mudou no jogo depois, fica a dele, com aviso. Troca feita antes da v1.3.1 não tem registro e não é desfeita.
 - Em janela o jogo grava a área útil da janela (2560×1000 num monitor de 2560×1080 com barra de tarefas), não um modo de
   vídeo: a janela oferece o que cabe na área livre do monitor menos 32 px da barra de título; a tela cheia, só os modos que o
   monitor lista (a partir de 1024×720).
