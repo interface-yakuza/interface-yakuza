@@ -89,6 +89,8 @@ def conferir(e):
     ok(e["recem_atualizado"]["reparar"] == "Atualizar", "com versão pendente, o botão do rodapé é Atualizar")
     for n in [n for n in e if "pendente" in n]:
         ok(not e[n]["reparar"] and not e[n]["desfazer"], f"{n}: os dois somem")
+    cortados = {n: x["cortados"] for n, x in e.items() if x["cortados"]}
+    ok(not cortados and "minima_aba_resolucao" in e, f"nenhum texto de opção cortado, em todas as abas, na largura padrão e na mínima {cortados or ''}")
     ok(e["instalando"]["passos"] and not e["instalando"]["reparar"] and not e["instalando"]["desfazer"], "na instalação, só os passos")
     ok(all(x["rodape_inteiro"] for x in e.values()), "botões inteiros e sem se cobrir, inclusive na largura mínima "
        + str([n for n, x in e.items() if not x["rodape_inteiro"]] or ""))

@@ -32,6 +32,19 @@ namespace ConfiguradorYakuza
             if (Visivel(b)) b.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent, b));
         }
 
+        /// <summary>Textos das opções (RadioButton e CheckBox) que passam da largura da própria opção.</summary>
+        string[] TextosCortados() => FindVisualChildren<ToggleButton>(PagPainel).Where(b => (b is RadioButton || b is CheckBox) && Visivel(b))
+            .SelectMany(b => FindVisualChildren<TextBlock>(b).Where(t => Visivel(t) && Cortado(t, b))).Select(t => t.Text).ToArray();
+
+        /// <summary>O texto sai da opção, ou alguma parte entre os dois (o recuo da borda conta) o recorta.</summary>
+        static bool Cortado(TextBlock t, FrameworkElement opcao)
+        {
+            if (t.TransformToAncestor(opcao).TransformBounds(new Rect(t.RenderSize)).Right > opcao.ActualWidth + 0.5) return true;
+            for (DependencyObject x = t; x != null && x != opcao; x = VisualTreeHelper.GetParent(x))
+                if (x is FrameworkElement f && LayoutInformation.GetLayoutClip(f) != null) return true;
+            return false;
+        }
+
         async Task Estado(string nome, params int[] escalas)
         {
             await Quieto();
@@ -50,7 +63,7 @@ namespace ConfiguradorYakuza
                 { "avisos_botoes", bs.Select(b => b.Content as string).ToArray() },
                 { "outros_avisos", PnlAvisos.Children.Count }, { "acoes", acoes.ToArray() },
                 { "reparar", Rotulo(BtnReparar) }, { "desfazer", Rotulo(BtnDesfazer) }, { "reaplicar", Rotulo(BtnReaplicar) },
-                { "barra", Visivel(BrdMudancas) }, { "passos", Visivel(PnlRodapeInst) },
+                { "cortados", TextosCortados() }, { "barra", Visivel(BrdMudancas) }, { "passos", Visivel(PnlRodapeInst) },
                 { "rodape_inteiro", caixas.All(c => area.Contains(c)) && !caixas.Any(c => caixas.Any(o => o != c && Rect.Intersect(o, c) is Rect i
                                     && !i.IsEmpty && i.Width > 0.5 && i.Height > 0.5)) } });
             foreach (int esc in escalas)
@@ -131,6 +144,12 @@ namespace ConfiguradorYakuza
             Width = MinWidth; Height = MinHeight;
             Situacao(vi, true, true); await Estado("minima_faixa", 100, 150);
             Situacao(vn, false, false, tudo); await Estado("minima_reparo", 100, 150);
+            Situacao(vn, false, false);
+            RbAtualizarNao.BringIntoView(); await Estado("minima_atualizacoes", 100);
+            foreach (var a in new[] { AbaInterface, AbaEfeitos, AbaSkins, AbaResolucao, AbaYokebones, AbaTesouro })
+            {
+                a.IsChecked = true; await Estado("minima_aba_" + a.Name.Substring(3).ToLowerInvariant());
+            }
             Atualizada = new ResultadoAtualizacao { Ok = true, Versao = vn };
             situacao.Dados["instalado"] = false;
             AbrirPasta(); await Estado("pasta_sem_interface");
