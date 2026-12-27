@@ -282,7 +282,7 @@ namespace ConfiguradorYakuza
             var r = await Motor.Rodar("remover-extensao", null, null, false, null, false, "--id", id);
             if (!r.Ok) { await Mensagem("Não foi possível remover", r.Mensagem); return; }
             await RecarregarExtensoes();
-            if (ligada) BtnReparar_Click(this, new RoutedEventArgs());  // leva o jogo ao plano sem a extensão
+            if (ligada) AtualizarOuReparar();  // leva o jogo ao plano sem a extensão
         }
 
         /// <summary>Relê o conteúdo e a situação (com as extensões de agora) e remonta o painel.</summary>

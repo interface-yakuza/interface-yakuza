@@ -349,6 +349,9 @@ namespace ConfiguradorYakuza
             return agora.Keys.Where(k => !salvas.ContainsKey(k) || !Igual(agora[k], salvas[k])).ToList();
         }
 
+        bool pendente;          // há mudança escolhida e ainda não aplicada
+        bool interfaceTrocada;  // arte ou janelas substituídas no jogo: o Resumo mostra o "Aplicar vX"
+
         /// <summary>Atualiza a barra de mudanças e as marcas nas abas.</summary>
         void Mudou()
         {
@@ -378,8 +381,15 @@ namespace ConfiguradorYakuza
             bool barra = m.Count > 0 && AbaAtual() != "yokebones" && AbaAtual() != "resolucao" && AbaAtual() != "tesouro";
             BrdMudancas.Visibility = barra ? Visibility.Visible : Visibility.Collapsed;
             // Com edições pendentes, só a barra de mudanças deve aplicar as escolhas.
-            BtnReaplicar.Visibility = !instalando && BtnReparar.Visibility == Visibility.Collapsed && m.Count == 0
-                ? Visibility.Visible : Visibility.Collapsed;
+            Visibility Se(bool v) => v ? Visibility.Visible : Visibility.Collapsed;
+            BtnReaplicar.Visibility = Se(!instalando && interfaceTrocada && m.Count == 0);
+            BtnReparar.Visibility = Se(!interfaceTrocada && m.Count == 0);
+            BtnDesfazer.Visibility = Se(m.Count == 0);
+            if (pendente != m.Count > 0)
+            {
+                pendente = m.Count > 0;
+                MostrarVersao();
+            }
             PnlRodape.Visibility = barra || instalando ? Visibility.Collapsed : Visibility.Visible;
             PnlRodapeInst.Visibility = instalando ? Visibility.Visible : Visibility.Collapsed;
             TxtMudancas.Inlines.Clear();
@@ -493,8 +503,8 @@ namespace ConfiguradorYakuza
             bool outra = Desatualizado();
             var trocados = situacao.Lista("trocados");
             bool arte = trocados.Contains("surfaces.pck"), janelas = trocados.Contains("interfaces.pck");
-            bool alterada = arte || janelas;
-            string acao = outra ? "Atualizar" : "Reparar";
+            bool alterada = interfaceTrocada = arte || janelas;
+            if (Atualizada != null && Atualizada.Ok && !outra) Atualizada = null;  // o jogo já recebeu a versão do programa
             if (alterada)
             {
                 TxtPainelTitulo.Text = "Suas configurações salvas";
@@ -504,18 +514,7 @@ namespace ConfiguradorYakuza
                 PnlAvisos.Children.Add(Aviso($"{estado} Suas opções foram mantidas. Você pode aplicar a {vn} agora ou ajustar as opções nas abas."));
                 SvResumo.ScrollToTop();
             }
-            else
-            {
-                if (vi != vn) PnlAvisos.Children.Add(Aviso($"A versão {vi} está no jogo. Use Atualizar para instalar a {vn} com as suas opções."));
-                else if (outra) PnlAvisos.Children.Add(Aviso("Este programa traz arquivos mais novos que os do jogo. Use Atualizar para instalar com as suas opções."));
-                if (trocados.Count > 0)
-                    PnlAvisos.Children.Add(Aviso("Arquivos alterados: " + string.Join(", ", ParaTela(trocados)) + $". Use {acao} para reaplicar."));
-                if (situacao.Verdadeiro("tela_mudou")) PnlAvisos.Children.Add(Aviso($"A resolução do jogo mudou. Use {acao} para ajustar a interface."));
-                if (situacao.Dados.TryGetValue("launcher", out var l) && l is bool lb && !lb)
-                    PnlAvisos.Children.Add(Aviso($"As proteções do launcher estão desligadas. Use {acao} para religar."));
-            }
             BtnReaplicar.Content = $"Aplicar {vn}";
-            BtnReparar.Visibility = TxtAjudaReparar.Visibility = alterada ? Visibility.Collapsed : Visibility.Visible;
             PnlOpcoesAtuais.Children.Clear();
             PnlOpcoesAtuais.Children.Add(LinhaResumo(alterada ? "Última aplicação" : "Versão", new[] { vi }, null));
             var interfaceK = new List<string> { "minimapa" };
@@ -534,7 +533,8 @@ namespace ConfiguradorYakuza
             var y = LinhaResumo("Yokebones", new[] { "…" }, AbaYokebones, "abrir", ultima: true);
             txtResumoYokebones = (TextBlock)((StackPanel)y.Children[1]).Children[0];
             PnlOpcoesAtuais.Children.Add(y);
-            BtnReparar.Content = acao;
+            BtnReparar.Content = outra ? "Atualizar" : "Reparar";
+            BtnReparar.ToolTip = outra ? "Leva a versão deste programa ao jogo, com as suas opções." : "Reaplica o que o launcher trocou, com as suas opções.";
             CarregarOpcoes(o);
             Mostrar(PagPainel);
             if (AbaResumo.IsChecked == true) _ = MostrarAba(false); else AbaResumo.IsChecked = true;
@@ -593,8 +593,75 @@ namespace ConfiguradorYakuza
         bool Desatualizado() => situacao.Dados.ContainsKey("desatualizado")
             ? situacao.Verdadeiro("desatualizado") : situacao.Texto("versao") != info.Texto("versao");
 
-        async void BtnReparar_Click(object sender, RoutedEventArgs e)
+        // ------------------------------------------------------------ atualizar e reparar pelo aviso
+
+        const string PedidoPendente = "Aplique ou descarte as mudanças para ";
+
+        /// <summary>O jogo aberto no painel está com outra versão, e nada além do Atualizar resolve.</summary>
+        bool JogoPedeAtualizar() => PagPainel.Visibility == Visibility.Visible && !instalando && situacao != null
+            && situacao.Verdadeiro("instalado") && Desatualizado() && !interfaceTrocada;
+
+        bool PodeAtualizarPeloAviso() => JogoPedeAtualizar() && !pendente;
+
+        /// <summary>Logo depois da atualização do programa, a faixa do topo faz o pedido, e o Resumo não o repete.</summary>
+        bool FaixaPedeAtualizar() => nova == null && Atualizada != null && Atualizada.Ok && JogoPedeAtualizar();
+
+        string PedidoNaFaixa()
         {
+            string vi = situacao.Texto("versao");
+            string estado = vi != info.Texto("versao") ? $"O jogo ainda está com a {vi}." : "O jogo ainda está com arquivos mais antigos.";
+            return estado + " " + (pendente ? PedidoPendente + "atualizar o jogo."
+                                            : "Feche o jogo e clique em Atualizar agora. As suas escolhas são mantidas.");
+        }
+
+        List<string> MotivosDeReparo()
+        {
+            var m = new List<string>();
+            var trocados = situacao.Lista("trocados");
+            if (trocados.Count > 0) m.Add("Arquivos alterados: " + string.Join(", ", ParaTela(trocados)) + ".");
+            if (situacao.Verdadeiro("tela_mudou")) m.Add("A resolução do jogo mudou, e a interface precisa ser ajustada.");
+            if (situacao.Dados.TryGetValue("launcher", out var l) && l is bool lb && !lb) m.Add("As proteções do launcher estão desligadas.");
+            return m;
+        }
+
+        string avisoDoJogo;
+
+        /// <summary>No Resumo, o aviso de versão pendente e o de reparo. Só um deles tem botão. Refeito quando o conteúdo muda.</summary>
+        void MostrarAvisoDoJogo()
+        {
+            string versao = null, reparo = null, rotulo = null;
+            if (info != null && situacao != null && !instalando && !interfaceTrocada && situacao.Verdadeiro("instalado"))
+            {
+                string vi = situacao.Texto("versao"), vn = info.Texto("versao");
+                bool outra = Desatualizado();
+                if (outra && !FaixaPedeAtualizar())
+                    versao = (vi != vn ? $"O jogo está com a {vi}. " : "Este programa traz arquivos mais novos que os do jogo. ")
+                             + (pendente ? PedidoPendente + (vi != vn ? $"instalar a {vn}." : "atualizar o jogo.")
+                                : vi != vn ? $"Feche-o e clique em Atualizar agora para instalar a {vn} com as suas opções."
+                                : "Feche o jogo e clique em Atualizar agora para instalar com as suas opções.");
+                var motivos = MotivosDeReparo();
+                if (motivos.Count > 0)
+                    reparo = string.Join("\n", motivos) + "\n" + (outra ? "Atualizar o jogo também resolve isto."
+                             : pendente ? PedidoPendente + "reparar." : "Feche o jogo e clique em Reparar agora.");
+                if (!pendente) rotulo = outra ? "Atualizar agora" : "Reparar agora";
+            }
+            string chave = versao + "|" + reparo + "|" + rotulo;
+            if (chave == avisoDoJogo) return;
+            avisoDoJogo = chave;
+            PnlAvisoJogo.Children.Clear();
+            if (versao != null) PnlAvisoJogo.Children.Add(rotulo != null ? Aviso(versao, rotulo, AtualizarOuReparar) : Aviso(versao));
+            if (reparo != null) PnlAvisoJogo.Children.Add(rotulo == "Reparar agora" ? Aviso(reparo, rotulo, AtualizarOuReparar) : Aviso(reparo));
+        }
+
+        void BtnReparar_Click(object sender, RoutedEventArgs e) => AtualizarOuReparar();
+
+        /// <summary>Aplica a versão do programa com as opções que já estão no jogo.</summary>
+        async void AtualizarOuReparar()
+        {
+            if (ocupado) return;
+#if TESTE
+            if (acoes != null) { acoes.Add(Desatualizado() ? "atualizar" : "reparar"); return; }
+#endif
             var o = new Dictionary<string, object>();
             var padrao = info.Obj("opcoes");
             foreach (var k in OpcoesAtuais()) if (padrao.ContainsKey(k.Key)) o[k.Key] = k.Value;

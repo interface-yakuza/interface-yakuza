@@ -170,9 +170,16 @@
               <TextBlock x:Name="TxtMudancas" FontSize="13" VerticalAlignment="Center" TextWrapping="Wrap"/>
             </DockPanel>
           </Border>
-          <DockPanel x:Name="PnlRodape" LastChildFill="False" Margin="0,14,0,0">
-            <Button x:Name="BtnOutraPasta" DockPanel.Dock="Left" Content="Outra pasta do jogo" Style="{StaticResource Secundario}" Click="BtnOutraPasta_Click"/>
-            <Button DockPanel.Dock="Right" Content="Fechar" Style="{StaticResource Secundario}" Click="BtnFechar_Click"/>
+          <!-- na largura mínima, os botões da esquerda quebram em duas linhas -->
+          <DockPanel x:Name="PnlRodape" Margin="0,14,0,0">
+            <Button x:Name="BtnFecharPainel" DockPanel.Dock="Right" Content="Fechar" Style="{StaticResource Secundario}" VerticalAlignment="Top"
+                    Margin="10,0,0,0" Click="BtnFechar_Click"/>
+            <WrapPanel Margin="0,0,0,-8">
+              <Button x:Name="BtnOutraPasta" Content="Outra pasta do jogo" Style="{StaticResource Secundario}" Margin="0,0,10,8" Click="BtnOutraPasta_Click"/>
+              <Button x:Name="BtnReparar" Content="Reparar" Style="{StaticResource Secundario}" Margin="0,0,10,8" Click="BtnReparar_Click"/>
+              <Button x:Name="BtnDesfazer" Content="Desfazer tudo" Style="{StaticResource Secundario}" Margin="0,0,10,8" Click="BtnDesfazer_Click"
+                      ToolTip="Devolve os arquivos do jogo ao que eram antes da instalação."/>
+            </WrapPanel>
           </DockPanel>
           <DockPanel x:Name="PnlRodapeInst" Visibility="Collapsed" Margin="0,14,0,0">
             <Button x:Name="BtnPassoVoltar" DockPanel.Dock="Left" Content="Voltar" Style="{StaticResource Secundario}" Click="BtnPassoVoltar_Click"/>
@@ -184,6 +191,7 @@
           <!-- Aba Resumo -->
           <ScrollViewer x:Name="SvResumo" VerticalScrollBarVisibility="Auto">
             <StackPanel Margin="0,0,10,0">
+              <StackPanel x:Name="PnlAvisoJogo"/>
               <StackPanel x:Name="PnlAvisos"/>
               <Button x:Name="BtnReaplicar" Visibility="Collapsed" Style="{StaticResource Principal}"
                       HorizontalAlignment="Left" Margin="0,0,0,12" Click="BtnReparar_Click"/>
@@ -203,11 +211,6 @@
                   </DockPanel>
                 </StackPanel>
               </Border>
-              <WrapPanel Margin="0,16,0,0">
-                <Button x:Name="BtnReparar" Content="Reparar" Style="{StaticResource Secundario}" Margin="0,0,10,10" Click="BtnReparar_Click"/>
-                <Button x:Name="BtnDesfazer" Content="Desfazer tudo" Style="{StaticResource Secundario}" Margin="0,0,10,10" Click="BtnDesfazer_Click"/>
-              </WrapPanel>
-              <TextBlock x:Name="TxtAjudaReparar" Style="{StaticResource Nota}" Text="Reparar reaplica o que o launcher trocou. Desfazer devolve os arquivos do jogo ao que eram antes da instalação."/>
               <TextBlock Text="Atualizações" Style="{StaticResource Secao}" Margin="0,18,0,6"/>
               <StackPanel x:Name="PnlAtualizacao" AutomationProperties.Name="Atualizações">
                 <RadioButton x:Name="RbAtualizarAuto" GroupName="Atualizacao" Margin="0,0,0,6" Click="RbAtualizacao_Click">

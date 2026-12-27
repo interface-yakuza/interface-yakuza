@@ -20,8 +20,16 @@ namespace ConfiguradorYakuza
         Resultado conferencia;
         string voltarPara = "pasta";
 
+#if TESTE
+        public JanelaPrincipal(string imagens) : this(imagens, null) { }
+
+        JanelaPrincipal(string imagens, List<string> acoes)
+        {
+            this.acoes = acoes;
+#else
         public JanelaPrincipal(string imagens)
         {
+#endif
             InitializeComponent();
             this.imagens = imagens;
             if (imagens != null)
@@ -29,6 +37,9 @@ namespace ConfiguradorYakuza
                 WindowStartupLocation = WindowStartupLocation.Manual;
                 Left = -4000; Top = 0; ShowInTaskbar = false; ShowActivated = false;
             }
+#if TESTE
+            if (acoes != null) { Loaded += async (s, e) => await GravarAvisos(); return; }
+#endif
             Loaded += async (s, e) => { if (imagens == null) await Iniciar(); else await GravarImagens(); };
             Closing += (s, e) =>
             {
@@ -144,22 +155,39 @@ namespace ConfiguradorYakuza
             BtnVersaoNova.Visibility = Visibility.Collapsed;
         }
 
+        Action acaoVersao;
+
+        /// <summary>Rótulo e ação do botão da faixa, sempre juntos.</summary>
+        void BotaoVersao(string rotulo, Action acao)
+        {
+            BtnVersaoNova.Visibility = Visibility.Visible;
+            BtnVersaoNova.Content = rotulo;
+            acaoVersao = acao;
+        }
+
+        /// <summary>A faixa do topo e, com ela, o aviso do Resumo: só um dos dois pede para atualizar o jogo.</summary>
         void MostrarVersao()
+        {
+            MostrarFaixa();
+            MostrarAvisoDoJogo();
+        }
+
+        void MostrarFaixa()
         {
             bool mostra = (nova != null || Atualizada != null)
                           && (PagPasta.Visibility == Visibility.Visible || PagPainel.Visibility == Visibility.Visible);
             BrdVersao.Visibility = mostra ? Visibility.Visible : Visibility.Collapsed;
             if (!mostra) return;
             PnlNovidades.Children.Clear();
-            BtnVersaoNova.Visibility = Visibility.Visible;
-            BtnVersaoNova.Content = "Abrir a página";
+            BotaoVersao("Abrir a página", AbrirPagina);
             if (nova == null)
             {
                 if (Atualizada.Ok)
                 {
                     TxtVersaoNova.Text = $"Atualizado para a {Atualizada.Versao}";
-                    Nota("Use Atualizar no painel para levar a versão nova ao jogo, com o jogo fechado. As suas escolhas foram mantidas.");
-                    BtnVersaoNova.Visibility = Visibility.Collapsed;
+                    if (PodeAtualizarPeloAviso()) BotaoVersao("Atualizar agora", AtualizarOuReparar);
+                    else BtnVersaoNova.Visibility = Visibility.Collapsed;
+                    Nota(FaixaPedeAtualizar() ? PedidoNaFaixa() : "O jogo só muda quando você aplicar.");
                 }
                 else if (Atualizada.Conferencia)
                 {
@@ -190,7 +218,7 @@ namespace ConfiguradorYakuza
             else if (estadoAtualizacao == "pronta")
             {
                 Nota("Baixada e conferida. Reinicie o Configurador para instalar; o jogo só muda quando você aplicar.");
-                BtnVersaoNova.Content = "Reiniciar agora";
+                BotaoVersao("Reiniciar agora", Reiniciar);
             }
             else if (estadoAtualizacao == "falhou")
             {
@@ -198,13 +226,21 @@ namespace ConfiguradorYakuza
             }
         }
 
-        void BtnVersaoNova_Click(object sender, RoutedEventArgs e)
+        void BtnVersaoNova_Click(object sender, RoutedEventArgs e) => acaoVersao?.Invoke();
+
+        void Reiniciar()
         {
-            if (estadoAtualizacao == "pronta" && nova != null)
-            {
-                Atualizador.Reiniciar();
-                return;
-            }
+#if TESTE
+            if (acoes != null) { acoes.Add("reiniciar"); return; }
+#endif
+            Atualizador.Reiniciar();
+        }
+
+        void AbrirPagina()
+        {
+#if TESTE
+            if (acoes != null) { acoes.Add("pagina"); return; }
+#endif
             try
             {
                 System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(Versoes.Pagina) { UseShellExecute = true });
@@ -239,6 +275,27 @@ namespace ConfiguradorYakuza
             Padding = new Thickness(14, 10, 14, 10), Margin = new Thickness(0, 0, 0, 8),
             Child = new TextBlock { Text = texto, Foreground = Cor("Creme"), TextWrapping = TextWrapping.Wrap }
         };
+
+        /// <summary>O mesmo aviso, com um botão à direita.</summary>
+        Border Aviso(string texto, string rotulo, Action acao)
+        {
+            var b = Aviso(texto);
+            var t = (TextBlock)b.Child;
+            b.Child = null;
+            t.VerticalAlignment = VerticalAlignment.Center;
+            var bt = new Button { Content = rotulo, Style = (Style)FindResource("Principal"), Margin = new Thickness(16, 0, 0, 0),
+                                  VerticalAlignment = VerticalAlignment.Center };
+            System.Windows.Automation.AutomationProperties.SetAutomationId(bt, "BtnAtualizarAviso");
+            bt.Click += (s, e) => acao();
+            var g = new Grid();
+            g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+            g.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+            Grid.SetColumn(bt, 1);
+            g.Children.Add(t);
+            g.Children.Add(bt);
+            b.Child = g;
+            return b;
+        }
 
         async Task Iniciar()
         {

@@ -1510,6 +1510,13 @@ em que foram enviados. Desde a v1.2.0 a página só oferece o GitHub. O endereç
   ("Reiniciar agora" só antecipa): as sobras `.old`/`.descartado` de uma troca anterior são apagadas antes (se não der, a troca nem começa), journal, os antigos vão para `_atualizacao\anterior\` (o `.exe` em uso é renomeado
   para `.old`), o `.exe` por último. Falha no meio: tudo volta. Queda de energia no meio: a abertura seguinte desfaz pelo
   journal. Depois de trocar, o `DisplayVersion` da desinstalação é atualizado e o painel pede o Atualizar no jogo.
+- **Levar ao jogo pelo aviso:** com o jogo numa versão diferente da do programa, a faixa do topo (na abertura logo depois da
+  troca) ou o Resumo (nas seguintes) traz "Atualizar agora", nunca os dois. Os motivos de reparo (arquivos opcionais trocados,
+  resolução mudada, proteções do launcher desligadas) ficam num aviso só, com "Reparar agora"; com versão pendente, só o
+  Atualizar tem botão. Com mudança por aplicar, nenhum aparece. Todos chamam `AtualizarOuReparar()` (`Opcoes.cs`), como o
+  botão do rodapé. Reparar (ou Atualizar) e "Desfazer tudo" ficam no rodapé, em todas as abas.
+- `testar_avisos_painel.py [PASTA]` confere cada situação sem ocupar a tela (modo `--avisos` da compilação de teste) e grava as
+  imagens na pasta. O clique de verdade está no `testar_tela.ps1`.
 - Só as árvores do programa entram (`ConfiguradorYakuza.exe(.config)`, `motor\`, `python\`, `conteudo\`, `previa\`). A
   pasta do programa também guarda o estado do jogador (`jogos\`, `extensoes\`, `configurador.json`): nada disso é
   tocado.

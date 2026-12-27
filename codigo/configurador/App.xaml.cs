@@ -59,6 +59,13 @@ namespace ConfiguradorYakuza
                 _ = j.MedirAbas(e.Args[ab + 1], e.Args.Contains("--com-extensao"));
                 return;
             }
+            int av = Array.IndexOf(e.Args, "--avisos");  // --avisos PASTA: avisos e rodapé em cada situação, com imagens (testes)
+            if (av >= 0)
+            {
+                MainWindow = new JanelaPrincipal(e.Args[av + 1], true);
+                MainWindow.Show();
+                return;
+            }
             int l = Array.IndexOf(e.Args, "--relatorio");  // --relatorio SAIDA [--caixa sim|nao]
             if (l >= 0)
             {

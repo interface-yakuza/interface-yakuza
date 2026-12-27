@@ -581,7 +581,9 @@ namespace ConfiguradorYakuza
                 await CarregarResolucao();
                 if (sucesso == null) sucesso = $"Resolução de antes devolvida: {TxtResAtual.Text}, {TxtModoAtual.Text.ToLower()}.";
                 PnlResMsg.Children.Add(Linha("✔", "Verde", sucesso));
-                if (falhou != null) PnlResMsg.Children.Add(Aviso("Não consegui atualizar a interface para a resolução nova (" + falhou + "). Use Reparar na aba Interface."));
+                if (falhou != null) PnlResMsg.Children.Add(Aviso("Não consegui atualizar a interface para a resolução nova (" + falhou + "). Feche o jogo e use "
+                                                                     + (interfaceTrocada ? "Aplicar, no Resumo." : (Desatualizado() ? "Atualizar" : "Reparar") + ", no rodapé.")));
+                MostrarVersao();  // o motivo de reparo pode ter mudado com a troca
             }
             finally { ocupado = false; }
         }

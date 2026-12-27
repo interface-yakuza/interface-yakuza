@@ -30,7 +30,7 @@ $estado = Join-Path $env:TEMP ('yakuza_tela_' + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory $estado | Out-Null
 $env:YAKUZA_ESTADO = $estado
 [IO.File]::WriteAllText((Join-Path $estado 'configurador.json'), '{"avisar_versao": false}')  # o teste não acessa a internet
-$exe = Join-Path $PSScriptRoot '..\..\saida\instalador\pacote\ConfiguradorYakuza.exe'
+$exe = if ($env:YAKUZA_EXE_TELA) { $env:YAKUZA_EXE_TELA } else { Join-Path $PSScriptRoot '..\..\saida\instalador\pacote\ConfiguradorYakuza.exe' }  # outro pacote montado
 $antes = (Get-FileHash "$prova\surfaces.pck").Hash
 $outros = (Get-FileHash "$prova\shaders.pck", "$prova\data\elements.data").Hash -join ' '
 $p = Start-Process $exe -PassThru
@@ -89,8 +89,8 @@ try {
     Conferir ($tes -and -not $tes.Current.IsEnabled -and $tes.Current.HelpText -match 'depois de instalar') 'Caça ao Tesouro aparece apagada na instalação'
     Conferir ((Achar 'RadOriginal').GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Current.IsSelected) 'minimapa original por padrao'
     Conferir (-not (Achar 'fundo_habilidades_original')) 'sem fundo para a janela de habilidades atual'
-    $vis = 'fundo_equipe_original', 'fundo_inventario_original', 'fundo_personagem_original', 'fundo_cla_original', 'grupo_torii', 'status_original', 'chi_original'
-    Conferir (-not ($vis | Where-Object { -not (AcharNaRolagem $_).GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Current.IsSelected })) 'fundos e grupo de hoje por padrao'
+    $vis = 'fundo_equipe_tinta', 'fundo_inventario_tinta', 'fundo_personagem_tinta', 'fundo_cla_tinta', 'grupo_dragao', 'status_yakuza', 'chi_original'
+    Conferir (-not ($vis | Where-Object { -not (AcharNaRolagem $_).GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Current.IsSelected })) 'fundos, grupo e HP/MP da v1.3.0 por padrao'
     Selecionar 'RadOriginal'
     Start-Sleep -Milliseconds 500
     $t0 = Texto 'TxtPrevia'
@@ -136,7 +136,7 @@ try {
     Conferir ($null -eq (Achar 'BtnAplicar')) 'e nada fica pendente'
     Selecionar 'RadCompacto'
     Selecionar 'fundo_inventario_sombra'
-    Selecionar 'grupo_dragao'
+    Selecionar 'grupo_katanas'
     Selecionar 'chi_sakura'
     Selecionar 'AbaEfeitos'
     $null = Esperar { Achar 'RadAneis2' } 20
@@ -153,7 +153,7 @@ try {
     Conferir (-not $rs.Current.IsEnabled -and -not $yk.Current.IsEnabled -and $rs.Current.HelpText -match 'Termine ou descarte') "Resolução e Yokebones travadas com mudança pendente: $($rs.Current.HelpText)"
     $ts = Achar 'AbaTesouro'
     Conferir (-not $ts.Current.IsEnabled -and $ts.Current.HelpText -match 'Termine ou descarte') "Caça ao Tesouro travada com mudança pendente, como as outras: $($ts.Current.HelpText)"
-    Conferir ($m -match '^8 mudanças' -and $m -match 'Ícones de chi → Sakura' -and $m -match 'Fundo do inventário → Sombra' -and $m -match 'Imagem do grupo → Dragão') "barra lista as mudanças: $m"
+    Conferir ($m -match '^8 mudanças' -and $m -match 'Ícones de chi → Sakura' -and $m -match 'Fundo do inventário → Sombra' -and $m -match 'Imagem do grupo → Katanas') "barra lista as mudanças: $m"
     Clicar 'BtnAplicar'
     $t = Esperar { $x = Texto 'TxtResTitulo'; if ($x) { $x } } 120
     Conferir ($t -eq 'Opções aplicadas') "resultado: $t"
@@ -163,12 +163,51 @@ try {
     $null = Esperar { Achar 'BtnReparar' } 60
     $o = (Get-Content -Encoding UTF8 (Get-ChildItem "$estado\jogos\*\estado.json").FullName -Raw | ConvertFrom-Json).opcoes
     Conferir (($o.bestas -join ',') -eq '14887' -and ($o.gfx -join ',') -eq 'catapulta' -and $o.trees -eq $true -and $o.aneis -eq 2) 'uma besta, um efeito e as arvores, como marcado na tela'
-    Conferir ($o.fundo_inventario -eq 'sombra' -and $o.grupo -eq 'dragao' -and $o.chi -eq 'sakura' -and $o.status -eq 'original' -and $o.fundo_equipe -eq 'original' -and $o.minimapa -eq 'compacto') 'fundo do inventário, grupo e minimapa, como marcado'
+    Conferir ($o.fundo_inventario -eq 'sombra' -and $o.grupo -eq 'katanas' -and $o.chi -eq 'sakura' -and $o.status -eq 'yakuza' -and $o.fundo_equipe -eq 'tinta' -and $o.minimapa -eq 'compacto') 'fundo do inventário, grupo e minimapa, como marcado'
     Clicar 'BtnReparar'
     $t = Esperar { $x = Texto 'TxtResTitulo'; if ($x) { $x } } 120
     Conferir ($t -eq 'Interface reparada') "resultado: $t"
     Clicar 'BtnResVoltar'
     $null = Esperar { Achar 'BtnReparar' } 60
+    # versão pendente: o estado passa a dizer que o jogo está com uma versão anterior, e o programa é aberto de novo
+    $arqEstado = (Get-ChildItem "$estado\jogos\*\estado.json").FullName
+    function LerEstado { Get-Content -Encoding UTF8 $arqEstado -Raw | ConvertFrom-Json }
+    $versaoAtual = (LerEstado).versao
+    $opcoes0 = (LerEstado).opcoes | ConvertTo-Json -Compress -Depth 9
+    $null = $p.CloseMainWindow()
+    if (-not $p.WaitForExit(15000)) { throw 'o Configurador não fechou' }
+    $txt = [IO.File]::ReadAllText($arqEstado)
+    [IO.File]::WriteAllText($arqEstado, ($txt -replace '("versao":\s*)"[^"]*"', '$1"v1.0.0"'))
+    $p = Start-Process $exe -PassThru
+    $script:jan = Esperar { $p.Refresh(); if ($p.MainWindowHandle -ne 0) { $A::FromHandle($p.MainWindowHandle) } } 20
+    Conferir ($null -ne (Esperar { Achar 'BtnAtualizarAviso' } 60) -and (Texto 'BtnReparar') -eq 'Atualizar') 'versão anterior no jogo: Atualizar agora no aviso e Atualizar no rodapé'
+    Selecionar 'AbaEfeitos'
+    Alternar 'ChkTrees'
+    Selecionar 'AbaResumo'
+    Conferir ($null -ne (Esperar { if (-not (Achar 'BtnAtualizarAviso')) { 1 } } 10) -and (Achar 'BtnAplicar')) 'mudança pendente: o botão do aviso some'
+    Clicar 'BtnDescartar'
+    Conferir ($null -ne (Esperar { Achar 'BtnAtualizarAviso' } 10)) 'mudança descartada: o botão volta'
+    # jogo aberto: um programa inofensivo com o nome do jogo, na pasta de teste
+    Copy-Item "$prova\ElementClient.exe" "$base\ElementClient.guardado"
+    Copy-Item "$env:SystemRoot\System32\PING.EXE" "$prova\ElementClient.exe" -Force
+    $falso = Start-Process "$prova\ElementClient.exe" -ArgumentList '-n 600 127.0.0.1' -WindowStyle Hidden -PassThru
+    try {
+        Clicar 'BtnAtualizarAviso'
+        $t = Esperar { $x = Texto 'TxtResTitulo'; if ($x) { $x } } 60
+        Conferir ($t -eq 'Nada foi alterado' -and (LerEstado).versao -eq 'v1.0.0') "jogo aberto: $t"
+    } finally {
+        if (-not $falso.HasExited) { $falso.Kill(); $null = $falso.WaitForExit(5000) }
+        Copy-Item "$base\ElementClient.guardado" "$prova\ElementClient.exe" -Force
+    }
+    Clicar 'BtnResVoltar'
+    Conferir ($null -ne (Esperar { Achar 'BtnAtualizarAviso' } 60)) 'de volta ao painel, o aviso e o botão continuam'
+    Clicar 'BtnAtualizarAviso'
+    $t = Esperar { $x = Texto 'TxtResTitulo'; if ($x) { $x } } 120
+    Conferir ($t -eq 'Interface atualizada') "resultado: $t"
+    Clicar 'BtnResVoltar'
+    $null = Esperar { Achar 'BtnReparar' } 60
+    Conferir (-not (Achar 'BtnAtualizarAviso') -and (Texto 'BtnReparar') -eq 'Reparar') 'jogo atualizado: o aviso sumiu'
+    Conferir ((LerEstado).versao -eq $versaoAtual -and ((LerEstado).opcoes | ConvertTo-Json -Compress -Depth 9) -eq $opcoes0) 'opções mantidas'
     # skins: modo Avançado
     function Digitar($id, $txt) { (Achar $id).GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue($txt) }
     function PrimeiroDaLista($id) {
@@ -302,6 +341,12 @@ try {
         Selecionar 'AbaEfeitos'
         # baú 1.1.0 (formato 2): caixa para ligar e lista de tamanho (Grande (5x), Maior (7x), Enorme (10x))
         $idp = $priv.BaseName.Split('-')[0]
+        # a extensão diz para quais interfaces serve; fora delas, o programa a deixa desligada, sem as opções
+        Add-Type -AssemblyName System.IO.Compression.FileSystem
+        $zip = [IO.Compression.ZipFile]::OpenRead($priv.FullName)
+        $ler = New-Object IO.StreamReader($zip.GetEntry('extensao.json').Open(), [Text.Encoding]::UTF8)
+        $serve = @(($ler.ReadToEnd() | ConvertFrom-Json).interfaces) -contains $versaoAtual
+        $ler.Dispose(); $zip.Dispose()
         $chk = Esperar { AcharNaRolagem ('ChkExt_' + $idp + '.ligado') } 10
         $cmb = AcharNaRolagem ('CmbExt_' + $idp + '.tamanho')
         $nomes = @()
@@ -314,8 +359,9 @@ try {
             $cmb.GetCurrentPattern([System.Windows.Automation.ExpandCollapsePattern]::Pattern).Collapse()
         }
         $sel = if ($cmb) { @($cmb.GetCurrentPattern([System.Windows.Automation.SelectionPattern]::Pattern).Current.GetSelection())[0].Current.Name } else { '' }
-        Conferir ($rem -and $chk -and $chk.GetCurrentPattern([System.Windows.Automation.TogglePattern]::Pattern).Current.ToggleState -eq 'Off' -and
-                  ($nomes -join '|') -eq 'Grande (5x)|Maior (7x)|Enorme (10x)' -and $sel -eq 'Grande (5x)') "baú: caixa desligada e lista de tamanho na aba Efeitos ($($nomes -join ', '); escolhido: $sel)"
+        if (-not $serve) { Conferir ($rem -and -not $chk -and -not $cmb) "baú: não serve para a $versaoAtual e fica sem as opções" }
+        else { Conferir ($rem -and $chk -and $chk.GetCurrentPattern([System.Windows.Automation.TogglePattern]::Pattern).Current.ToggleState -eq 'Off' -and
+                  ($nomes -join '|') -eq 'Grande (5x)|Maior (7x)|Enorme (10x)' -and $sel -eq 'Grande (5x)') "baú: caixa desligada e lista de tamanho na aba Efeitos ($($nomes -join ', '); escolhido: $sel)" }
         try { (AcharNaRolagem 'SvEfeitos').GetCurrentPattern([System.Windows.Automation.ScrollPattern]::Pattern).SetScrollPercent(-1, 100) } catch { }
         Foto 'ext_bau_efeitos'
         Selecionar 'AbaResumo'
